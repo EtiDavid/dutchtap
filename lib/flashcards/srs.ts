@@ -73,25 +73,31 @@ export function dailyQueue<T extends {id:string;collection?:string}>(cards:reado
     return da.localeCompare(db);
   });
   const fresh=cards.filter(x=>!reviews[x.id]);
-  // Use one review queue across collections, rather than exhausting the
-  // Everyday deck before ever introducing Grammar, Workplace or DutchNova.
-  const groups=new Map<string,T[]>();
-  for(const card of fresh){
-    const category=card.collection??"all";
-    if(!groups.has(category))groups.set(category,[]);
-    groups.get(category)!.push(card);
-  }
-  const selected:T[]=[];
-  while(selected.length<newLimit && selected.length<fresh.length){
-    let moved=false;
-    for(const group of groups.values()){
-      if(selected.length>=newLimit)break;
-      const item=group.shift();
-      if(item){selected.push(item);moved=true;}
+  // Interleave distinct collections for both overdue and new cards.
+  // Within each collection the original due-date ordering is preserved.
+  // This avoids forcing a learner through hundreds of one collection before
+  // seeing the first DutchNova or Workplace review.
+  const interleave=(source:T[],limit:number):T[]=>{
+    const groups=new Map<string,T[]>();
+    for(const card of source){
+      const label=card.collection??"all";
+      if(!groups.has(label))groups.set(label,[]);
+      groups.get(label)!.push(card);
     }
-    if(!moved)break;
-  }
-  return {due:due.slice(0,reviewLimit), newCards:selected,dueTotal:due.length,newTotal:fresh.length};
+    const selected:T[]=[];
+    while(selected.length<limit && selected.length<source.length){
+      let moved=false;
+      for(const group of groups.values()){
+        if(selected.length>=limit)break;
+        const item=group.shift();
+        if(item){selected.push(item);moved=true;}
+      }
+      if(!moved)break;
+    }
+    return selected;
+  };
+  return {due:interleave(due,reviewLimit),newCards:interleave(fresh,newLimit),
+    dueTotal:due.length,newTotal:fresh.length};
 }
 export function estimatedRetention(reviews:ReadonlyArray<{srs?:SrsState}>, now = new Date()):number|null{
   const valid=reviews.flatMap(x=>x.srs?[x.srs]:[]);

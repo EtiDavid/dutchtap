@@ -4,7 +4,7 @@ import type { ProgressRecord } from "@/lib/mastery/types";
 import { isWeakConcept } from "@/lib/game/weakWords";
 
 export type ModeStats = {
-  mode: GameMode;
+  mode: GameMode | "past-tense";
   questionsAnswered: number;
   accuracy: number;
   masteredConcepts: number;
@@ -30,7 +30,7 @@ export type DetailedStats = {
   troubleList: TroubleItem[];
 };
 
-const MODES: GameMode[] = ["article", "demonstrative", "adjective"];
+const MODES: Array<GameMode | "past-tense"> = ["article", "demonstrative", "adjective", "past-tense"];
 const MIN_SEEN_FOR_TROUBLE_LIST = 3;
 const TROUBLE_LIST_SIZE = 10;
 

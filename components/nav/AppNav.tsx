@@ -8,14 +8,14 @@ import { useSavedLanguage } from "@/lib/lang/useLanguage";
 import { Icon, type IconName } from "@/components/ui/Icon";
 
 /**
- * Four places, each with one job: Today (where to go next), Practise (your sessions and skill labs),
- * Words (vocabulary and quick games) and Progress (levels, streak, stats and your account).
+ * Four places, each with one job: Today (where to go next), Sentences (your sessions and lessons),
+ * Games (quick grammar games and vocabulary) and Progress (levels, streak, stats and your account).
  * `match` lists the routes that belong to a tab, so the right one is highlighted on every page.
  */
 const TABS: readonly { href: string; label: string; icon: IconName; match: readonly string[]; session?: boolean }[] = [
   { href: "/", label: "Today", icon: "today", match: [] },
-  { href: "/flashcards", label: "Practise", icon: "practise", match: ["/flashcards", "/quiz", "/learn", "/sentences", "/grammar"], session: true },
-  { href: "/vocabulary", label: "Words", icon: "words", match: ["/vocabulary", "/game"] },
+  { href: "/flashcards", label: "Sentences", icon: "practise", match: ["/flashcards", "/quiz", "/learn", "/sentences", "/grammar"], session: true },
+  { href: "/games", label: "Games", icon: "words", match: ["/games", "/vocabulary", "/game"] },
   { href: "/stats", label: "Progress", icon: "progress", match: ["/stats", "/account"] },
 ];
 

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { celebrateCorrect } from '@/lib/practice/celebrate';
 import { NOUNS } from "@/data/nouns";
 import { ADJECTIVES } from "@/data/adjectives";
+import nounImageIds from "@/data/noun-image-ids.json";
 import type { GameMode, GrammarQuestion } from "@/lib/grammar/types";
 import { applyAnswer } from "@/lib/mastery/repetition";
 import type { ProgressRecord } from "@/lib/mastery/types";
@@ -17,6 +18,12 @@ const nounIndex = new Map(NOUNS.map((n) => [n.id, n]));
 // Do not exclude a valid noun just because no picture exists yet: all 558 nouns
 // are shared between the article, demonstrative and adjective practice pools.
 const allCandidates = buildAllCandidates(NOUNS);
+const imageIds = new Set<string>(nounImageIds);
+const firstQuestionCandidates = {
+  article: allCandidates.article.filter(item => imageIds.has(item.wordId)),
+  demonstrative: allCandidates.demonstrative.filter(item => imageIds.has(item.wordId)),
+  adjective: allCandidates.adjective.filter(item => imageIds.has(item.wordId)),
+};
 
 const ACCOUNT_SYNC_INTERVAL_MS = 4000;
 
@@ -98,7 +105,7 @@ export function useGameSession(mode: GameMode | "weak-review") {
           mode,
           nounIndex,
           adjectives: ADJECTIVES,
-          allCandidates,
+          allCandidates: questionIndexRef.current === 0 && mode !== "weak-review" ? firstQuestionCandidates : allCandidates,
           progressByKey,
           currentQuestionIndex: questionIndexRef.current,
           recentConceptKeys: recentConceptKeysRef.current,

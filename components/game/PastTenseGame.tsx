@@ -94,7 +94,9 @@ export function PastTenseGame() {
     const correct=normalizedWithoutPronoun===answer;
     if(correct)celebrateCorrect();
     // Use the indexed full conjugation, not an arbitrary device voice or an unrecorded distractor.
-    void listen({text:`${q.person} ${expected(q)}`,lang:"nl"});
+    const selectedForm=q.options.find(option=>clean(option)===normalizedWithoutPronoun);
+    const spoken=selectedForm && recordingFor(selectedForm,"nl") ? selectedForm : `${q.person} ${expected(q)}`;
+    void listen({text:spoken,lang:"nl"});
     const previous=recordsRef.current[q.key] ?? createInitialProgress({
       conceptKey:q.key,wordId:q.verb.lemma,mode:"past-tense",
     });

@@ -23,7 +23,7 @@ export interface ReviewRepo {
 export function applyLevelToReview(existing: Review | undefined, cardId: string, level: Level, at: string): Review {
   const base = existing ?? newReview(cardId, new Date(at));
   const newer = !existing || at >= existing.updatedAt; // an older offline rating must not undo a later one made elsewhere
-  return newer ? rateLevel(cardId, base, level, new Date(at)) : base;
+  return newer ? rateLevel(cardId, base, level, new Date(at)) : {...base,seen:base.seen+1,masteredCount:base.masteredCount+(level==="mastered"?1:0)};
 }
 
 /** Makes imported/created session state internally consistent before it is stored. */

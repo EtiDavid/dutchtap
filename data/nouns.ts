@@ -1,4 +1,5 @@
 import type { NounEntry } from "./types";
+import { EXTRA_NOUNS } from "./nouns-expanded";
 
 /**
  * Verified A1/A2 noun bank. See docs/CONTENT_AUDIT.md for the verification
@@ -297,4 +298,5 @@ export const NOUNS: NounEntry[] = [
   { id: "wandeling", singular: "wandeling", article: "de", plural: "wandelingen", englishSingular: "walk", englishPlural: "walks", category: "leisure", level: "A2" },
   { id: "theater", singular: "theater", article: "het", plural: "theaters", englishSingular: "theatre", englishPlural: "theatres", category: "leisure", level: "A2" },
   { id: "nieuws", singular: "nieuws", article: "het", plural: "nieuws", englishSingular: "news", englishPlural: "news", category: "leisure", level: "A2", tags: ["uncountable"] },
+  ...EXTRA_NOUNS,
 ];

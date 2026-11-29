@@ -1,5 +1,6 @@
 "use client";
 import { notesFor } from "@/lib/grammarNotes";
+import audit from "@/data/editorial/audit-corrections.json";
 import { DutchNovaGrammarNotes } from "./DutchNovaGrammarNotes";
 import type { Lang } from "@/lib/lang";
 import { breakdownFor, hasForms, patternOf } from "@/lib/grammarBreakdowns";
@@ -44,12 +45,36 @@ export function GrammarNotes({
   variation?: string;
   defaultOpen?: boolean;
 }) {
+  const revision = lang === "nl" ? (audit.cards as Record<string,{oldText:string;text:string;type?:string;issue?:string}>)[cardId] : undefined;
   const note = notesFor(cardId, lang);
   const breakdown = breakdownFor(cardId, lang);
   const variationEnglish =
     lang === "fr" ? cardFor(lang, cardId)?.variationEnglish : undefined;
   const { sound, listen, stop } = useCardAudio();
   if (cardId.startsWith('dutchnova1-')) return <DutchNovaGrammarNotes cardId={cardId} defaultOpen={defaultOpen} />;
+  // Existing deep analyses were written around the original sentence. Until
+  // rewritten, showing their old clause spans and "correct" examples would
+  // contradict the corrected card. Preserve the succinct verified correction
+  // instead of displaying stale instructional material.
+  if (revision) return (
+    <details open={defaultOpen} className="mt-6 rounded-2xl bg-surface-2/70 p-4" data-testid="grammar-notes">
+      <summary className="cursor-pointer text-sm font-bold">Why this wording?</summary>
+      <p className="mt-3 text-sm">This wording was updated after a content audit. The original form was {revision.type === "unnatural" ? "understandable but less natural in conversation" : "flagged as confusing or unsuitable for the intended situation"}.</p>
+      <p className="mt-3 text-sm text-muted">The model sentence to practise:</p>
+      <p lang="nl" className="mt-1 text-base font-semibold">{revision.text}</p>
+      <p className="mt-3 text-sm">
+        {cardId === "pat-nadat-36"
+          ? "Nadat means after an earlier completed event; sinds means since and continues to now. Keep the two meanings separate."
+          : cardId === "pat-exceptions-14"
+          ? "With the same subject, zonder ... te is usually shorter and more natural. Zonder dat can also be grammatical."
+          : cardId === "pat-zodra-19"
+          ? "Zodra means as soon as. Use zodra without pas to express immediate timing."
+          : revision.type === "unnatural"
+          ? "Prefer this everyday formulation when practising spoken Dutch."
+          : "Pay special attention to the pronouns, verb order, and intended meaning."}
+      </p>
+    </details>
+  );
   if (!note && !breakdown) return null;
   const words = HEADINGS[lang];
   return (

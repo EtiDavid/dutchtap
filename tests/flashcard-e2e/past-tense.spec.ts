@@ -17,3 +17,18 @@ test("past tense allows switching between options and typing without hiding the 
   await page.getByRole("button",{name:"Show options"}).click();
   await expect(page.getByTestId("past-tense-game").locator(".grid button")).toHaveCount(4);
 });
+
+test("past tense exposes recorded replay and audio controls before and after submission", async ({page}) => {
+  await guest(page);
+  await page.goto("/game/past");
+  await expect(page.getByTestId("past-tense-game")).toBeVisible();
+  await expect(page.getByRole("button",{name:"Autoplay: on"})).toHaveAttribute("aria-pressed","true");
+  await expect(page.getByRole("button",{name:"Play present tense",exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Listening first: off"}).click();
+  await expect(page.getByRole("button",{name:"Listening first: on"})).toHaveAttribute("aria-pressed","true");
+  await page.getByTestId("past-tense-game").locator(".grid button").first().click();
+  await expect(page.getByRole("button",{name:"Play full past tense"})).toBeVisible();
+  await page.getByRole("button",{name:"Play full past tense"}).click();
+  await page.getByRole("button",{name:"Next verb"}).click();
+  await expect(page.getByRole("button",{name:"Play full past tense"})).toHaveCount(0);
+});

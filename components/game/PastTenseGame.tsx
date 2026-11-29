@@ -83,7 +83,7 @@ export function PastTenseGame() {
     const answer=clean(expected(q));
     // Accept a complete typed answer ("ik ging") as well as "ging", and
     // ignore only casing, punctuation and whitespace. Spelling still counts.
-    const normalizedWithoutPronoun=normalized.replace(/^(ik|wij)\s+/,"");
+    const normalizedWithoutPronoun=normalized.replace(new RegExp(`^${q.person}\\s+`),"");
     const correct=normalizedWithoutPronoun===answer;
     if(correct)celebrateCorrect();
     const previous=recordsRef.current[q.key] ?? createInitialProgress({

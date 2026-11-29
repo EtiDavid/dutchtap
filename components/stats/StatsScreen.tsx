@@ -44,9 +44,19 @@ export function StatsScreen() {
   const sourceCards=cardsFor(lang);
   const levels = countByLevel(sourceCards, reviewsApi.reviews);
   const scheduled=Object.values(reviewsApi.reviews);
-  const recall=estimatedRetention(scheduled);
-  const due=scheduled.filter(r=>dueForReview(r)).length;
-  const upcoming=scheduled.filter(r=>r.srs && Date.parse(r.srs.due)>Date.now() && Date.parse(r.srs.due)<=Date.now()+7*86400000).length;
+  // Time advances from a timer outside React render. It refreshes due counts
+  // without triggering the React purity rule for Date.now().
+  const [clock,setClock]=useState(0);
+  useEffect(()=>{
+    const tick=()=>setClock(Date.now());
+    const start=setTimeout(tick,0);
+    const interval=setInterval(tick,60000);
+    return ()=>{clearTimeout(start);clearInterval(interval);};
+  },[]);
+  const at=new Date(clock);
+  const recall=clock?estimatedRetention(scheduled,at):null;
+  const due=clock?scheduled.filter(r=>dueForReview(r,at)).length:0;
+  const upcoming=clock?scheduled.filter(r=>r.srs && Date.parse(r.srs.due)>clock && Date.parse(r.srs.due)<=clock+7*86400000).length:0;
   const [stats, setStats] = useState<DetailedStats | null>(null);
 
   useEffect(() => {
@@ -82,7 +92,7 @@ export function StatsScreen() {
           <StatRow label="Scheduled in the next 7 days" value={upcoming} />
           <StatRow label="Estimated recall" value={recall===null?"Not enough dated reviews":`${recall}% (model estimate)`} />
         </div>
-        {lang === "nl" && <Link href="/today" className="btn btn-primary mt-3">Start today's due reviews</Link>}
+        {lang === "nl" && <Link href="/today" className="btn btn-primary mt-3" >Start today&apos;s due reviews</Link>}
         {lang === "nl" && <Link href="/reports" className="mt-3 block text-sm font-semibold text-accent">Export my flagged sentences →</Link>}
         {reviewsApi.guestAvailable && <button type="button" className={button} onClick={reviewsApi.copyGuest}>Copy my guest card levels to this account</button>}
       </Section>

@@ -1,5 +1,6 @@
 import {describe,expect,it} from "vitest";
 import {cardsFor,cardFor} from "@/lib/content/cards";
+import mixed from "@/data/grammar-mixed-challenges.json";
 import {SESSION_CARDS} from "@/lib/flashcards/engine";
 import {variationsFor,variationCard} from "@/lib/variations/content";
 import audit from "@/data/editorial/audit-corrections.json";
@@ -27,8 +28,10 @@ describe("Dutch editorial safety and audio-retake consistency",()=>{
     expect(card?.text,id).toBe(patch.text);
     expect(card?.audio,id).toBeUndefined(); // Never play old id-based recordings after changing words.
   }
-  for(const [id,patch] of Object.entries(audit.prompts))
-    expect(cardFor("nl",id)?.scenarioNl,id).toBe(patch.text);
+  for(const [id,patch] of Object.entries(audit.prompts)){
+    if(id.startsWith("mx-"))expect(mixed.items.find(c=>c.id===id)?.situationNl,id).toBe(patch.text);
+    else expect(cardFor("nl",id)?.scenarioNl,id).toBe(patch.text);
+  }
  });
  it("uses the corrected variation text and leaves the original source in provenance",()=>{
   for(const [id,patch] of Object.entries(audit.variations)){
@@ -53,8 +56,10 @@ describe("Dutch editorial safety and audio-retake consistency",()=>{
   }
  });
  it("marks the audited Flemish vocabulary without converting it into incorrect Dutch",()=>{
-  for(const id of Object.keys(audit.region))
-    expect(cardFor("nl",id)?.region,id).toBe("be");
+  for(const id of Object.keys(audit.region)){
+    const card=id.includes("~")?variationCard(id):cardFor("nl",id);
+    expect(card?.region,id).toBe("be");
+  }
   expect(cardsFor("nl").every(c=>!!c.cefr&&!!c.region)).toBe(true);
  });
 });

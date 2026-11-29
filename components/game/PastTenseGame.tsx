@@ -57,8 +57,6 @@ export function PastTenseGame() {
   },[]);
   useEffect(() => {
     let cancelled=false;
-    const savedMode=localStorage.getItem("dutchtap:past-mode");
-    if(savedMode==="type" || savedMode==="choices") setMode(savedMode);
     async function init(){
       let data=loadLocalProgress();
       let loggedIn=false;
@@ -67,6 +65,8 @@ export function PastTenseGame() {
         if(response.ok){ const server=await response.json();if(server && server.progressByKey) {data=server; loggedIn=true;} }
       } catch { /* guest fallback remains available */ }
       if(cancelled)return;
+      const savedMode=localStorage.getItem("dutchtap:past-mode");
+      if(savedMode==="type" || savedMode==="choices") setMode(savedMode);
       accountRef.current=loggedIn; setAccount(loggedIn);
       recordsRef.current=data.progressByKey??{};setRecords(recordsRef.current);
       totalsRef.current={lifetimeScore:data.lifetimeScore??0,totalCorrect:data.totalCorrect??0,totalWrong:data.totalWrong??0};

@@ -68,7 +68,7 @@ export function HomeScreen() {
 
   const resume = snapshot.lastOpened ? snapshot.sessions.find((s) => s.id === snapshot.lastOpened!.id && s.status === "active" && s.lang === lang) : undefined;
   const activeCount = snapshot.sessions.filter((s) => s.status === "active").length;
-  const todayQueue = dutch ? dailyQueue(cardsFor(lang).filter(card => card.collection !== "grammar" && (card.cefr === "A2" || card.cefr === "B1")), reviews) : null;
+  const todayQueue = dutch ? dailyQueue(cardsFor(lang).filter(card => card.cefr === "A2" || card.cefr === "B1"), reviews) : null;
   const recallEstimate = dutch ? estimatedRetention(Object.values(reviews)) : null;
 
   return (

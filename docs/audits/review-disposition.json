@@ -492,7 +492,7 @@
     "issue": "Main-clause-first rewrite broke the pronoun: \"zijn taken\" now comes before \"een collega\", so \"zijn\" points to nobody. Systemic: the auto-generated reversed als-pairs have this bug.",
     "suggested": "Ik neem de taken van een collega tijdelijk over als hij afwezig is.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-als-55",
@@ -503,7 +503,7 @@
     "issue": "Same reversal bug: \"die\" refers forward to \"een fout\" that hasn't been mentioned yet.",
     "suggested": "Ik verbeter een fout meteen als ik hem zie.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-als-65",
@@ -514,7 +514,7 @@
     "issue": "Same reversal bug: \"hem\" refers forward to \"de zin\".",
     "suggested": "Ik probeer de zin hardop te zeggen als ik hem begrijp.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-als-73",
@@ -525,7 +525,7 @@
     "issue": "\"vroeger\" stuck inside the als-clause sounds wrong; it belongs to the main clause.",
     "suggested": "Vroeger ging ik fietsen als ik vrij was.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-daar-17",
@@ -536,7 +536,7 @@
     "issue": "\"stel dat\" introduces a hypothetical, not a precaution. For \"in case\" Dutch uses \"voor het geval dat\".",
     "suggested": "Ik neem een paraplu mee, voor het geval dat het gaat regenen.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-daar-01",
@@ -590,8 +590,8 @@
     "current": "Zonder dat Omar de handleiding las, installeerde hij het programma.",
     "issue": "\"zonder dat\" needs a different subject; with the same subject (Omar…hij) Dutch uses \"zonder … te\". The English is also odd.",
     "suggested": "Zonder de handleiding te lezen, installeerde Omar het programma. (already card 22)",
-    "status": "corrected",
-    "note": "Adjusted fix to preserve intended grammar lesson/meaning."
+    "status": "retain-reviewed",
+    "note": "The original zonder dat is grammatical; this card explicitly teaches the connector, so substituting zonder te requires redesign of the whole authored analysis."
   },
   {
     "id": "pat-exceptions-18",
@@ -601,8 +601,8 @@
     "current": "Hij werkte de hele dag door zonder dat hij pauze nam.",
     "issue": "Same-subject \"zonder dat hij\" — marked; natives use \"zonder … te\".",
     "suggested": "Hij werkte de hele dag door zonder pauze te nemen.",
-    "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "status": "retain-reviewed",
+    "note": "Without + same subject is permitted. Preserve the authored connector contrast and explain the more conversational zonder ... te separately."
   },
   {
     "id": "pat-exceptions-26",
@@ -634,8 +634,8 @@
     "current": "Bel me, hoewel het laat is.",
     "issue": "\"hoewel\" after an imperative sounds wrong; speakers use \"ook al\".",
     "suggested": "Bel me, ook al is het laat.",
-    "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "status": "retain-reviewed",
+    "note": "Although/hoewel with an imperative is marked but grammatical. Keep lesson model and introduce ook al as an alternative later."
   },
   {
     "id": "pat-hoewel-25",
@@ -645,8 +645,8 @@
     "current": "Kom toch binnen, hoewel we niet open zijn.",
     "issue": "Same: imperative + hoewel.",
     "suggested": "Kom toch binnen, ook al zijn we niet open.",
-    "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "status": "retain-reviewed",
+    "note": "Keep although/hoewel and an imperative as contrastive usage; also teach more natural ook al separately."
   },
   {
     "id": "pat-nadat-36",
@@ -657,7 +657,7 @@
     "issue": "\"nadat\" means \"after (a single moment)\", not \"since (ongoing)\". The English \"since I became ill\" needs \"sinds\", and the tense combination is wrong.",
     "suggested": "Sinds ik ziek ben geworden, heb ik niets gegeten.",
     "status": "corrected",
-    "note": "Adjusted fix to preserve intended grammar lesson/meaning."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-inversion-35",
@@ -668,7 +668,7 @@
     "issue": "Fronting \"Altijd\" sounds odd in neutral speech; the inversion drill forces it.",
     "suggested": "Hij neemt altijd de trein van zeven uur. (or: 's Ochtends neemt hij altijd …)",
     "status": "corrected",
-    "note": "Adjusted fix to preserve intended grammar lesson/meaning."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-inversion-33",
@@ -679,7 +679,7 @@
     "issue": "Fronted \"Nog steeds\" is marked, and \"koppeling\" for \"connection\" is unclear.",
     "suggested": "De verbinding werkt nog steeds niet.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-inversion-43",
@@ -712,7 +712,7 @@
     "issue": "\"uitloggen\" is not reflexive — \"me\" doesn't belong (compare \"zich aanmelden\", which is).",
     "suggested": "Ik moet na het werk uitloggen.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-separable-141",
@@ -723,7 +723,7 @@
     "issue": "Wrong preposition: you don't \"uitschrijven voor\" a course. Natives say \"afmelden voor\" or \"uitschrijven bij/van\".",
     "suggested": "Ik meld me af voor de cursus.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-omdat-78",
@@ -755,8 +755,8 @@
     "current": "Iets wat ik nooit vergeet, is die dag.",
     "issue": "Grammatical, but a roundabout way to say it.",
     "suggested": "Die dag vergeet ik nooit.",
-    "status": "corrected",
-    "note": "Adjusted fix to preserve intended grammar lesson/meaning."
+    "status": "retain-reviewed",
+    "note": "Original is valid relative clause; proposed fix drops the relative clause and would break lesson objective."
   },
   {
     "id": "pat-separable-93",
@@ -767,7 +767,7 @@
     "issue": "\"proberen … uit te proberen\" — a word-for-word copy of the English \"trying to try out\"; sounds clumsy.",
     "suggested": "Ik wil de nieuwe functie uitproberen.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-tense-13",
@@ -778,7 +778,7 @@
     "issue": "Double \"al\" (al mijn = all my; al = already) in one short sentence is clumsy.",
     "suggested": "Ik heb alle opties al overwogen.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-terwijl-57",
@@ -789,7 +789,7 @@
     "issue": "Pluperfect \"had gemaakt\" with a terwijl-clause in the simple past mixes tenses; it needs a later reference point.",
     "suggested": "Ik heb mijn huiswerk gemaakt terwijl jij sliep.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-toen-41",
@@ -811,7 +811,7 @@
     "issue": "\"pas … zodra\" contradicts itself (only … as soon as). Natives use \"pas als\" / \"pas wanneer\". The English has the same problem.",
     "suggested": "Ik kan pas beginnen als je het bestand hebt gestuurd.",
     "status": "corrected",
-    "note": "Adjusted fix to preserve intended grammar lesson/meaning."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-zodra-23",
@@ -821,8 +821,8 @@
     "current": "Meteen bel ik de klant.",
     "issue": "Fronted \"Meteen\" with nothing before it is odd as a standalone sentence.",
     "suggested": "Ik bel de klant meteen.",
-    "status": "corrected",
-    "note": "Adjusted fix to preserve intended grammar lesson/meaning."
+    "status": "retain-reviewed",
+    "note": "Original fronted Meteen is permissible; proposed fix changes adverb grammar category into a dependent-clause construction."
   },
   {
     "id": "pat-wanneer-75",
@@ -833,7 +833,7 @@
     "issue": "Same as pat-als-73: \"vroeger\" belongs in the main clause.",
     "suggested": "Vroeger ging ik fietsen wanneer ik vrij was.",
     "status": "corrected",
-    "note": "Changed to a more natural or corrected Dutch sentence."
+    "note": "Rephrased while retaining the grammar objective; source analysis will be updated to match."
   },
   {
     "id": "pat-tot-48",

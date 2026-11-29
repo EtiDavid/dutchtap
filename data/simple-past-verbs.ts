@@ -1793,33 +1793,35 @@ export const PAST_VERBS: PastVerb[] = [
   },
   {
     "lemma": "aanmelden",
-    "english": "to register or sign in",
+    "english": "to sign in or register oneself",
     "present": {
-      "ik": "meld aan",
-      "hij": "meldt aan",
-      "wij": "melden aan"
+      "ik": "meld me aan",
+      "hij": "meldt zich aan",
+      "wij": "melden ons aan"
     },
     "past": {
-      "singular": "meldde aan",
-      "plural": "meldden aan"
+      "singular": "meldde me aan",
+      "plural": "meldden ons aan"
     },
     "perfect": "aangemeld",
-    "type": "separable"
+    "type": "separable",
+    "note": "Reflexive use: ik meld me aan; hij meldt zich aan; wij melden ons aan. Simple past: ik meldde me aan, hij meldde zich aan, wij meldden ons aan."
   },
   {
     "lemma": "afmelden",
-    "english": "to sign out or cancel",
+    "english": "to sign out or cancel one's registration",
     "present": {
-      "ik": "meld af",
-      "hij": "meldt af",
-      "wij": "melden af"
+      "ik": "meld me af",
+      "hij": "meldt zich af",
+      "wij": "melden ons af"
     },
     "past": {
-      "singular": "meldde af",
-      "plural": "meldden af"
+      "singular": "meldde me af",
+      "plural": "meldden ons af"
     },
     "perfect": "afgemeld",
-    "type": "separable"
+    "type": "separable",
+    "note": "Reflexive use: ik meld me af; hij meldt zich af; wij melden ons af. Simple past: ik meldde me af, hij meldde zich af, wij meldden ons af."
   },
   {
     "lemma": "uitloggen",

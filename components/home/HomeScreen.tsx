@@ -97,7 +97,7 @@ export function HomeScreen() {
           </h1>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/75">
             {dutch && todayQueue
-              ? `${todayQueue.dueTotal} reviews due · ${todayQueue.newTotal} new sentences available. Start with ${todayQueue.due.length} reviews and up to ${todayQueue.newCards.length} new cards.`
+              ? `${todayQueue.due.length} reviews · ${todayQueue.newCards.length} new today. A manageable daily round with older cards scheduled across days.`
               : resume
                 ? `Continue ${snapshot.lastOpened!.mode} — your place is saved.`
                 : activeCount > 0 ? `You have ${activeCount} active sessions.` : "Start a fixed session to learn and practise sentences."}

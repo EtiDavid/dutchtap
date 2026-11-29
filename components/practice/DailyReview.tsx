@@ -7,7 +7,6 @@ import { rateLevel, type Level } from "@/lib/flashcards/engine";
 import { dailyQueue, estimatedRetention } from "@/lib/flashcards/srs";
 import { cardsFor, type LCard } from "@/lib/content/cards";
 import { communicationFor, principalAnswers } from "@/lib/practice/communication";
-import { useSavedLanguage } from "@/lib/lang/useLanguage";
 import { DEFAULT_LANG, type Lang } from "@/lib/lang";
 type QueueItem={id:string;stage:"review"|"learn"|"recall"};
 const dailyCards=(lang:Lang):LCard[] => cardsFor(lang)
@@ -40,7 +39,6 @@ export function DailyReview({lang=DEFAULT_LANG}:{lang?:Lang}) {
   const accepted=card?principalAnswers(communicationFor(card)).map(x=>x.text):[];
   const matched=revealed&&!!draft.trim()&&accepted.some(ans=>same(ans)===same(draft));
   const close=revealed&&!!draft.trim()&&!matched&&accepted.some(ans=>near(same(ans),same(draft)));
-  const total=queue?.filter(x=>x.stage!=="learn").length??0;
   function begin(){
     const due=overview.due.map(c=>({id:c.id,stage:"review" as const}));
     const fresh=overview.newCards.map(c=>({id:c.id,stage:"learn" as const}));
@@ -77,7 +75,7 @@ export function DailyReview({lang=DEFAULT_LANG}:{lang?:Lang}) {
       <h2 className="text-xl font-bold">{overview.dueTotal} due · {overview.newTotal} new</h2>
       <p className="text-sm text-muted">This round: up to {overview.due.length} due reviews and {overview.newCards.length} new cards. Due reviews come first.</p>
       {retention!==null&&<p className="text-sm">Estimated recall today: <strong>{retention}%</strong> (model estimate, not a test result).</p>}
-      <button className="btn btn-primary min-h-14" onClick={begin} disabled={!overview.due.length&&!overview.newCards.length}>Start today's review →</button>
+      <button className="btn btn-primary min-h-14" onClick={begin} disabled={!overview.due.length&&!overview.newCards.length}>Start today&apos;s review →</button>
       {overview.due.length===0&&overview.newCards.length===0&&<p>All caught up! Come back when a review is due.</p>}
       <Link href="/flashcards" className="text-sm font-semibold text-accent">Custom sessions & all collections →</Link>
     </section>:complete?<section className="card p-6 text-center">
@@ -96,7 +94,7 @@ export function DailyReview({lang=DEFAULT_LANG}:{lang?:Lang}) {
       {item?.stage==="learn"? <>
         <p className="rounded-xl bg-surface-2 p-4 text-xl font-bold" lang={lang}>{card.text}</p>
         <p className="text-sm text-muted">{card.english}</p>
-        <button className="btn btn-primary min-h-12" type="button" onClick={learnt}>I've studied it · test me later</button>
+        <button className="btn btn-primary min-h-12" type="button" onClick={learnt}>I&apos;ve studied it · test me later</button>
       </>:<>
         <label className="text-sm font-semibold" htmlFor="daily-draft">Optional: type your answer before revealing</label>
         <textarea id="daily-draft" className="field min-h-24 p-3" value={draft} onChange={e=>setDraft(e.target.value)}

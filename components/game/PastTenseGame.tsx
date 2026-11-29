@@ -113,7 +113,7 @@ export function PastTenseGame() {
   const prompt=q ? `${q.person} ${q.verb.present[q.person]}` : "";
   const correctForm=q?expected(q):"";
   const accuracy=overall?Math.round(score.correct*100/overall):0;
-  const almost=answered && !answered.correct && clean(answered.answer).replace(/^(ik|wij)\s+/,"")!==clean(correctForm)
+  const almost=answered && !answered.correct && clean(answered.answer).replace(/^(ik|hij|wij)\s+/,"")!==clean(correctForm)
     ? "Pay attention to the exact past-tense spelling and any separable prefix." : "";
   return <main className="page-pad mx-auto flex min-h-dvh max-w-lg flex-col gap-5 px-5 pt-6">
     <div className="flex items-center justify-between gap-3">
@@ -122,7 +122,7 @@ export function PastTenseGame() {
     </div>
     <div>
       <h1 className="text-2xl font-bold">Present → Simple past</h1>
-      <p className="mt-1 text-sm text-muted">Practise forms like ga → ging, ben → was, and wij gaan → wij gingen. Wrong answers return sooner; mastered verbs appear less.</p>
+      <p className="mt-1 text-sm text-muted">Practise ga → ging, hij is → hij was, and wij gaan → wij gingen. Wrong answers return sooner; mastered verbs appear less.</p>
     </div>
     <div className="card-flat flex items-center justify-between p-3">
       <span className="text-sm font-semibold">This round: {score.correct} correct · {score.wrong} to review</span>

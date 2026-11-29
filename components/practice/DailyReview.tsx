@@ -10,7 +10,7 @@ import { communicationFor, principalAnswers } from "@/lib/practice/communication
 import { DEFAULT_LANG, type Lang } from "@/lib/lang";
 type QueueItem={id:string;stage:"review"|"learn"|"recall"};
 const dailyCards=(lang:Lang):LCard[] => cardsFor(lang)
-  .filter(c=>c.collection!=="grammar" && (lang!=="nl"||c.cefr==="A2"||c.cefr==="B1"));
+  .filter(c=>lang!=="nl"||c.cefr==="A2"||c.cefr==="B1");
 const same=(v:string)=>v.normalize("NFC").toLocaleLowerCase("nl-BE")
   .replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim();
 function near(a:string,b:string):boolean{

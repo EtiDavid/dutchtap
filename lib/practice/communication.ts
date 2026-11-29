@@ -135,7 +135,11 @@ export function communicationFor(card: PracticeSentence): CommunicationTask {
     revision
       ? { scenario: card.scenario.length > 40 ? card.scenario : (originalTask?.scenario??card.scenario),
           answers: [{id:"model",text:card.text,english:card.english,
-            explanation: "This was revised for the intended real-life situation. " + (revision.issue || "Choose the natural Dutch phrasing and pay attention to word order and context.")}] }
+            explanation: "This was revised for the intended real-life situation. " + (revision.issue || "Choose the natural Dutch phrasing and pay attention to word order and context.")},
+            ...(originalTask?.answers.filter(a=>a.id==="clause-order").map(answer=>{
+              const counterpart=Object.values(revisedCards).find(p=>p.oldText===answer.text);
+              return {...answer,text:counterpart?.text??answer.text,english:card.english};
+            })??[])] }
       : card.lang === "nl" && tasks[card.text]
       ? {
           scenario: tasks[card.text].scenario,
@@ -156,6 +160,7 @@ export function communicationFor(card: PracticeSentence): CommunicationTask {
   const contrast = analysisFor(card.id)?.contrast;
   if (
     contrast &&
+    !base.answers.some(answer=>answer.id==="clause-order") &&
     contrast.dutch !== card.text &&
     normalEnglish(contrast.english) === normalEnglish(card.english) &&
     !base.answers.some((answer) => answer.text === contrast.dutch)

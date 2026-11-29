@@ -75,7 +75,7 @@ const frenchById = new Map<string, FrenchCardRecord>(
 function dutchCard(card: Card): LCard {
   const nova = novaById.get(card.id);
   const patches = audit.cards as Record<string,{oldText:string;text:string}>;
-  const patch = patches[card.id] ?? (card.originCardId ? patches[card.originCardId] : undefined);
+  const patch = patches[card.id]; // Grammar aliases retain independent historical models and notes.
   const prompt = (audit.prompts as Record<string,{oldText:string;text:string}>)[card.id];
   const region = (audit.region as Record<string,"be"|"nl"|"both">)[card.id] ?? "both";
   const overrideLevel = (audit.cefr as Record<string,"A2"|"B1"|"B2"|"C1">)[card.id];

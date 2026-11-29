@@ -170,13 +170,13 @@
     },
     "pat-als-45": {
       "oldText": "Ik neem zijn taken tijdelijk over als een collega afwezig is.",
-      "text": "Ik neem de taken van een collega tijdelijk over als hij afwezig is.",
+      "text": "Ik neem tijdelijk extra taken over als een collega afwezig is.",
       "issue": "Main-clause-first rewrite broke the pronoun: \"zijn taken\" now comes before \"een collega\", so \"zijn\" points to nobody. Systemic: the auto-generated reversed als-pairs have this bug.",
       "type": "error"
     },
     "pat-als-55": {
       "oldText": "Ik verbeter die meteen als ik een fout maak.",
-      "text": "Ik verbeter een fout meteen als ik die opmerk.",
+      "text": "Ik verbeter een fout meteen als ik die maak.",
       "issue": "Same reversal bug: \"die\" refers forward to \"een fout\" that hasn't been mentioned yet.",
       "type": "error"
     },
@@ -263,6 +263,12 @@
       "text": "Ik heb hulp nodig bij het netwerk.",
       "issue": "\"hulp nodig met\" is an English calque; Dutch uses \"bij\".",
       "type": "unnatural"
+    },
+    "pat-als-44": {
+      "oldText": "Als een collega afwezig is, neem ik zijn taken tijdelijk over.",
+      "text": "Als een collega afwezig is, neem ik tijdelijk extra taken over.",
+      "issue": "Keep the paired ALS grammar patterns parallel after removing forward pronoun reference.",
+      "type": "pedagogy"
     }
   },
   "variations": {

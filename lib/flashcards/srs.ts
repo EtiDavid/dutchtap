@@ -65,7 +65,7 @@ export function dueForReview(review: {srs?:SrsState; updatedAt?:string}|undefine
   const parsed=Date.parse(review.srs.due);
   return !Number.isFinite(parsed)||parsed<=now.getTime();
 }
-export function dailyQueue<T extends {id:string}>(cards:readonly T[],
+export function dailyQueue<T extends {id:string;collection?:string}>(cards:readonly T[],
  reviews:Record<string,{srs?:SrsState;updatedAt?:string}>,newLimit=8,reviewLimit=20,now=new Date()) {
   const due=cards.filter(x=>dueForReview(reviews[x.id],now)).sort((a,b)=>{
     const da=reviews[a.id]?.srs?.due ?? "0000";
@@ -73,7 +73,25 @@ export function dailyQueue<T extends {id:string}>(cards:readonly T[],
     return da.localeCompare(db);
   });
   const fresh=cards.filter(x=>!reviews[x.id]);
-  return {due:due.slice(0,reviewLimit), newCards:fresh.slice(0,newLimit),dueTotal:due.length,newTotal:fresh.length};
+  // Use one review queue across collections, rather than exhausting the
+  // Everyday deck before ever introducing Grammar, Workplace or DutchNova.
+  const groups=new Map<string,T[]>();
+  for(const card of fresh){
+    const category=card.collection??"all";
+    if(!groups.has(category))groups.set(category,[]);
+    groups.get(category)!.push(card);
+  }
+  const selected:T[]=[];
+  while(selected.length<newLimit && selected.length<fresh.length){
+    let moved=false;
+    for(const group of groups.values()){
+      if(selected.length>=newLimit)break;
+      const item=group.shift();
+      if(item){selected.push(item);moved=true;}
+    }
+    if(!moved)break;
+  }
+  return {due:due.slice(0,reviewLimit), newCards:selected,dueTotal:due.length,newTotal:fresh.length};
 }
 export function estimatedRetention(reviews:ReadonlyArray<{srs?:SrsState}>, now = new Date()):number|null{
   const valid=reviews.flatMap(x=>x.srs?[x.srs]:[]);

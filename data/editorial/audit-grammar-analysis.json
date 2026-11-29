@@ -101,11 +101,11 @@
       },
       {
         "label": "object pronoun",
-        "text": "hem"
+        "text": "die"
       },
       {
         "label": "finite verb",
-        "text": "zie"
+        "text": "opmerk"
       }
     ],
     "clauses": [
@@ -118,9 +118,9 @@
         "why": "The finite form 'verbeter' belongs to the main clause 'Ik verbeter een fout meteen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
       },
       {
-        "text": "als ik hem zie",
+        "text": "als ik die opmerk",
         "subject": "ik",
-        "finite": "zie",
+        "finite": "opmerk",
         "kind": "bijzin",
         "role": "repeated condition",
         "why": "The finite form 'zie' belongs to the dependent clause 'als ik hem zie'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'ik' rather than a literal translation."
@@ -129,17 +129,17 @@
     "meaning": "When I spot an error, I correct it immediately.",
     "order": "The example 'pat-als-55' contrasts a main clause with the target construction. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first.",
     "forms": "In 'Ik verbeter een fout meteen', 'verbeter' is finite. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first.",
-    "compare": "English may permit a different order here. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "compare": "English may permit a different order here. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns. The object pronoun die refers back to the de-word fout and avoids an ambiguous person pronoun.",
     "mistakes": [
       {
-        "wrong": "Ik verbeter een fout meteen als ik zie hem.",
-        "right": "Ik verbeter een fout meteen als ik hem zie.",
+        "wrong": "Ik verbeter een fout meteen als ik opmerk die.",
+        "right": "Ik verbeter een fout meteen als ik die opmerk.",
         "why": "Compare the model with the incorrect word order or form. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first."
       }
     ],
     "contrast": {
-      "dutch": "Als ik een fout zie, verbeter ik hem meteen.",
-      "english": "When I spot an error, I correct it immediately.",
+      "dutch": "Als ik een fout opmerk, verbeter ik die meteen.",
+      "english": "When I notice a mistake, I correct it immediately.",
       "note": "The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first. The resulting form remains natural Dutch for the intended real-life situation."
     }
   },

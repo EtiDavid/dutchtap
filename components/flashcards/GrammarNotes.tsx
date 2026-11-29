@@ -51,12 +51,12 @@ export function GrammarNotes({
   const variationEnglish =
     lang === "fr" ? cardFor(lang, cardId)?.variationEnglish : undefined;
   const { sound, listen, stop } = useCardAudio();
-  if (cardId.startsWith('dutchnova1-')) return <DutchNovaGrammarNotes cardId={cardId} defaultOpen={defaultOpen} />;
+  if (cardId.startsWith('dutchnova1-') && !revision) return <DutchNovaGrammarNotes cardId={cardId} defaultOpen={defaultOpen} />;
   // Existing deep analyses were written around the original sentence. Until
   // rewritten, showing their old clause spans and "correct" examples would
   // contradict the corrected card. Preserve the succinct verified correction
   // instead of displaying stale instructional material.
-  if (revision) return (
+  if (revision && !cardId.startsWith("pat-")) return (
     <details open={defaultOpen} className="mt-6 rounded-2xl bg-surface-2/70 p-4" data-testid="grammar-notes">
       <summary className="cursor-pointer text-sm font-bold">Why this wording?</summary>
       <p className="mt-3 text-sm">This wording was updated after a content audit. The original form was {revision.type === "unnatural" ? "understandable but less natural in conversation" : "flagged as confusing or unsuitable for the intended situation"}.</p>

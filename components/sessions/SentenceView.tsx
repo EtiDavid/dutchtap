@@ -86,6 +86,7 @@ function Sentence({
               defaultOpen
             />
             {lang === "nl" && <GrammarTopicsHere card={card} />}
+            {lang === "nl" && <ReportSentence cardId={card.id} text={card.text} />}
           </div>
         </article>
       )}

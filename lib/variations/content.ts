@@ -169,6 +169,8 @@ export function variationCard(id: string): LCard | undefined {
         cue: v.scenario,
         variation: v.example.text,
         difficulty: "beginner",
+        cefr: "B1",
+        region: (audit.region as Record<string,"be"|"nl"|"both">)[v.id]??"both",
         vocabularyIds: [],
         image: "",
         audio: undefined,

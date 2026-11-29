@@ -1,4 +1,4 @@
-import { newReview, type Level, type Review } from '@/lib/flashcards/engine';
+import { newReview, rateLevel, type Level, type Review } from '@/lib/flashcards/engine';
 import { applyActions, isComplete, unfinished } from './engine';
 import type { Lang } from '@/lib/lang';
 import { MAX_ACTIONS_PER_REQUEST, MAX_ACTIVE_SESSIONS, actionSchema, newSessionSchema, type Action, type LevelEffect, type Rejection, type Session } from './types';
@@ -23,11 +23,7 @@ export interface ReviewRepo {
 export function applyLevelToReview(existing: Review | undefined, cardId: string, level: Level, at: string): Review {
   const base = existing ?? newReview(cardId, new Date(at));
   const newer = !existing || at >= existing.updatedAt; // an older offline rating must not undo a later one made elsewhere
-  return {
-    ...base, level: newer ? level : base.level, seen: base.seen + 1,
-    masteredCount: base.masteredCount + (level === 'mastered' ? 1 : 0),
-    updatedAt: newer ? at : base.updatedAt,
-  };
+  return newer ? rateLevel(cardId, base, level, new Date(at)) : base;
 }
 
 /** Makes imported/created session state internally consistent before it is stored. */

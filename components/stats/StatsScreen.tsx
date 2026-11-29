@@ -8,6 +8,7 @@ import { computeDetailedStats, type DetailedStats } from "@/lib/stats/detailed";
 import { useAccount } from "@/lib/auth/useAccount";
 import { MODE_TITLES } from "@/lib/game/modes";
 import { countByLevel } from "@/lib/flashcards/engine";
+import { dueForReview, estimatedRetention } from "@/lib/flashcards/srs";
 import { cardsFor } from "@/lib/content/cards";
 import { useReviews } from "@/lib/flashcards/useReviews";
 import { usePracticeStreak } from "@/lib/practice/usePracticeStreak";
@@ -40,7 +41,12 @@ export function StatsScreen() {
   const lang = saved.lang ?? DEFAULT_LANG;
   const reviewsApi = useReviews(lang);
   const { streak, practisedToday } = usePracticeStreak(lang);
-  const levels = countByLevel(cardsFor(lang), reviewsApi.reviews);
+  const sourceCards=cardsFor(lang);
+  const levels = countByLevel(sourceCards, reviewsApi.reviews);
+  const scheduled=Object.values(reviewsApi.reviews);
+  const recall=estimatedRetention(scheduled);
+  const due=scheduled.filter(r=>dueForReview(r)).length;
+  const upcoming=scheduled.filter(r=>r.srs && Date.parse(r.srs.due)>Date.now() && Date.parse(r.srs.due)<=Date.now()+7*86400000).length;
   const [stats, setStats] = useState<DetailedStats | null>(null);
 
   useEffect(() => {
@@ -70,7 +76,14 @@ export function StatsScreen() {
 
       <Section title={`Your ${LANG_INFO[lang].english} cards`} label="Card levels">
         <LevelBar counts={levels} />
-        <p className="text-xs leading-relaxed text-muted">Levels belong to the sentences, not to a session. They only change when you rate a card in Speaking. {reviewsApi.status}</p>
+        <p className="text-xs leading-relaxed text-muted">These four bars show the last self-rating; they are not proof of long-term mastery. Your calendar reviews now determine whether a sentence is due again. {reviewsApi.status}</p>
+        <div className="card-flat mt-3 px-4 py-1">
+          <StatRow label="Spaced reviews due (including legacy calibration)" value={due} />
+          <StatRow label="Scheduled in the next 7 days" value={upcoming} />
+          <StatRow label="Estimated recall" value={recall===null?"Not enough dated reviews":`${recall}% (model estimate)`} />
+        </div>
+        {lang === "nl" && <Link href="/today" className="btn btn-primary mt-3">Start today's due reviews</Link>}
+        {lang === "nl" && <Link href="/reports" className="mt-3 block text-sm font-semibold text-accent">Export my flagged sentences →</Link>
         {reviewsApi.guestAvailable && <button type="button" className={button} onClick={reviewsApi.copyGuest}>Copy my guest card levels to this account</button>}
       </Section>
 
@@ -108,7 +121,7 @@ export function StatsScreen() {
             <p className="eyebrow">Per mode</p>
             {stats.perMode.map((m) => (
               <div key={m.mode} className="card px-4 py-1">
-                <p className="px-0 pt-3 pb-1 text-sm font-semibold text-foreground">{MODE_TITLES[m.mode]}</p>
+                <p className="px-0 pt-3 pb-1 text-sm font-semibold text-foreground">{m.mode==="past-tense"?"Past tense":MODE_TITLES[m.mode]}</p>
                 <StatRow label="Questions answered" value={m.questionsAnswered} />
                 <StatRow label="Accuracy" value={`${m.accuracy}%`} />
                 <StatRow label="Mastered" value={m.masteredConcepts} />

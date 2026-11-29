@@ -12,7 +12,7 @@ export const PAST_VERBS: PastVerb[] = [
       "singular": "ging",
       "plural": "gingen"
     },
-    "perfect": "gingen",
+    "perfect": "gegaan",
     "type": "irregular vowel change"
   },
   {

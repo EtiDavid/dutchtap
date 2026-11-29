@@ -1,12 +1,16 @@
 "use client";
 
 import nova from "@/data/dutchnova-1-cards.json";
+import expansionA from "@/data/dutchnova-1-expansion-a.json";
+import expansionB from "@/data/dutchnova-1-expansion-b.json";
 import deepNotes from "@/data/dutchnova-1-deep-notes.json";
 import { variationsFor } from "@/lib/variations/content";
 import { useCardAudio } from "@/lib/flashcards/useCardAudio";
 import { recordingFor } from "@/lib/speech/recordings";
 
-const byId = new Map(nova.cards.map((card) => [card.id, card]));
+const allNova = [...nova.cards,...expansionA.cards,...expansionB.cards];
+const allDeep = { ...deepNotes, ...expansionA.deepNotes, ...expansionB.deepNotes };
+const byId = new Map(allNova.map((card) => [card.id, card]));
 const btn = "min-h-10 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-semibold";
 
 export function DutchNovaGrammarNotes({ cardId, defaultOpen = false }: {cardId:string; defaultOpen?:boolean}) {
@@ -14,12 +18,12 @@ export function DutchNovaGrammarNotes({ cardId, defaultOpen = false }: {cardId:s
   const { listen, stop, sound } = useCardAudio();
   if (!card) return null;
 
-  const deep = (deepNotes as Record<string, {meaning:string;parts:string[][];wordOrder:string;englishTrap:string;examples:string[][]}>)[cardId];
+  const deep = (allDeep as Record<string, {meaning:string;parts:string[][];wordOrder:string;englishTrap:string;examples:string[][]}>)[cardId];
   const authored = variationsFor(cardId);
-  const samePattern = nova.cards.filter((other) => other.id !== cardId && other.focus === card.focus);
+  const samePattern = allNova.filter((other) => other.id !== cardId && other.focus === card.focus);
   const related = samePattern.length >= 2 ? samePattern : [
     ...samePattern,
-    ...nova.cards.filter((other) => other.id !== cardId && other.setting === card.setting && other.focus !== card.focus),
+    ...allNova.filter((other) => other.id !== cardId && other.setting === card.setting && other.focus !== card.focus),
   ];
   const parallel = related
     .slice(0, 2)
@@ -72,7 +76,7 @@ export function DutchNovaGrammarNotes({ cardId, defaultOpen = false }: {cardId:s
           </li>)}
         </ul> : <p className="mt-2 text-muted">Additional examples are still being authored for this pattern.</p>}
       </section>
-      <p className="text-xs text-muted">These notes are AI-drafted and require a final Dutch language review. Recorded Dutch audio and independent variation examples are being added separately.</p>
+      <p className="text-xs text-muted">Content is AI-authored with sentence-specific examples. If you notice a more natural Flemish phrasing, use the correction to improve your practice. New audio will be added in a separate phase.</p>
       <button type="button" className={btn} onClick={stop}>Stop audio</button>
       {sound && <p className="text-xs text-muted" role="status">{sound}</p>}
     </div>

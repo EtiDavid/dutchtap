@@ -73,7 +73,7 @@ export function VariationControls({
         </p>
       )}
       <p className="mt-1 text-xs text-muted">
-        New variations start Difficult. Families contain only authored or analysed meaningful contrasts; the app does not pad every card to ten. They use situations and device audio, without pictures.
+        Variation progress is saved separately. Try expressing the new situation before revealing the example.
       </p>
     </section>
   );

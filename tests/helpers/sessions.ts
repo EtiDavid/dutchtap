@@ -1,3 +1,4 @@
+import { cardFor } from '@/lib/content/cards';
 import {
   CARDS,
   newReview,
@@ -56,7 +57,7 @@ export function run(session: Session, input: ActionInput) {
 }
 export const orderFor = (cardId: string) =>
   shuffledTokenOrder(
-    CARDS.find((c) => c.id === cardId)!.dutch,
+    cardFor("nl",cardId)!.text,
     seededRandom(cardId),
   );
 export const correctAnswer = (cardId: string) =>
@@ -111,7 +112,7 @@ export function answerQuiz(
     !correct &&
     answer.every(
       (id, i) =>
-        sentenceTokens(CARDS.find((c) => c.id === cur.cardId)!.dutch)[
+        sentenceTokens(cardFor("nl",cur.cardId)!.text)[
           Number(id.slice(1))
         ] === sentenceTokens(CARDS.find((c) => c.id === cur.cardId)!.dutch)[i],
     );

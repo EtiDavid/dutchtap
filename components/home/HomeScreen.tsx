@@ -10,6 +10,8 @@ import { sessionUrl } from "@/lib/sessions/nav";
 import { ModeCard, Tile } from "./ModeCard";
 import { PatternTiles } from "@/components/sessions/PatternTiles";
 import { useReviews } from "@/lib/flashcards/useReviews";
+import { cardsFor } from "@/lib/content/cards";
+import { dailyQueue, estimatedRetention } from "@/lib/flashcards/srs";
 import { usePracticeStreak } from "@/lib/practice/usePracticeStreak";
 import { streakMessage } from "@/lib/practice/streak";
 import { chooseLanguage, useSavedLanguage } from "@/lib/lang/useLanguage";
@@ -66,6 +68,8 @@ export function HomeScreen() {
 
   const resume = snapshot.lastOpened ? snapshot.sessions.find((s) => s.id === snapshot.lastOpened!.id && s.status === "active" && s.lang === lang) : undefined;
   const activeCount = snapshot.sessions.filter((s) => s.status === "active").length;
+  const todayQueue = dutch ? dailyQueue(cardsFor(lang).filter(card => card.collection !== "grammar" && (card.cefr === "A2" || card.cefr === "B1")), reviews) : null;
+  const recallEstimate = dutch ? estimatedRetention(Object.values(reviews)) : null;
 
   return (
     <main className="page-pad mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-7 px-5 pt-6" data-lang={lang}>
@@ -89,23 +93,23 @@ export function HomeScreen() {
         <div>
           <p className="eyebrow !text-white/60">{practisedToday ? "Nice work today" : "Today"}</p>
           <h1 className="mt-2 text-[1.75rem] font-bold leading-tight tracking-tight">
-            {resume ? resume.name : activeCount > 0 ? "Pick up where you left off" : "Ready to practise?"}
+            {dutch ? "Your Dutch practice for today" : resume ? resume.name : activeCount > 0 ? "Pick up where you left off" : "Ready to practise?"}
           </h1>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/75">
-            {resume
-              ? `Continue ${snapshot.lastOpened!.mode} — your place is saved.`
-              : activeCount > 0
-                ? `You have ${activeCount} active ${activeCount === 1 ? "session" : "sessions"}.`
-                : "A session is a fixed set of sentences you study, say from memory, and quiz yourself on."}
+            {dutch && todayQueue
+              ? `${todayQueue.dueTotal} reviews due · ${todayQueue.newTotal} new sentences available. Start with ${todayQueue.due.length} reviews and up to ${todayQueue.newCards.length} new cards.`
+              : resume
+                ? `Continue ${snapshot.lastOpened!.mode} — your place is saved.`
+                : activeCount > 0 ? `You have ${activeCount} active sessions.` : "Start a fixed session to learn and practise sentences."}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href={resume ? sessionUrl(resume.id, snapshot.lastOpened!.mode) : withLang("/flashcards", lang)}
+            href={dutch ? "/today" : resume ? sessionUrl(resume.id, snapshot.lastOpened!.mode) : withLang("/flashcards", lang)}
             className="btn btn-primary !min-h-12 !px-5 text-base"
             data-testid="today-primary"
           >
-            {resume ? "Continue" : activeCount > 0 ? "Open my sessions" : "Start a session"}
+            {dutch ? "Start today's reviews" : resume ? "Continue" : activeCount > 0 ? "Open my sessions" : "Start a session"}
             <Icon name="chevron" className="h-4 w-4" />
           </Link>
           <p data-testid="streak" className="flex items-center gap-2 text-sm text-white/80">
@@ -114,6 +118,10 @@ export function HomeScreen() {
           </p>
         </div>
       </section>
+
+      {dutch && recallEstimate !== null && <p className="text-center text-sm text-muted">Estimated recall: {recallEstimate}% · a model estimate, not a test score.</p>}
+
+      {dutch && resume && <Link href={sessionUrl(resume.id,snapshot.lastOpened!.mode)} className="text-center text-sm font-semibold text-accent">Resume your {snapshot.lastOpened!.mode} session →</Link>}
 
       {dutch && stats && stats.wordsSeen > 0 && (
         <dl className="grid grid-cols-3 gap-3 text-center" aria-label="Your numbers">

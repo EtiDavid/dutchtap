@@ -15,8 +15,10 @@ This branch expands DutchNova to **250 cards**, the de/het and demonstrative nou
 npm ci
 npm run audio:retakes
 node scripts/audit-all-learning-audio.mjs
-node scripts/export-learning-audio.mjs --size 50 --out audio-export/nov-2026
+npm run audio:release:plan
 ```
+
+The dedicated release audio planner creates `audio-export/release-nov2026/manifest.json`, 50-utterance text files and optional SSML files with explicit 3-second breaks. It excludes already indexed exact-text recordings and prints the **actual missing clip count and character budget**. Use **this release-specific manifest** before any paid generation instead of accidentally recording unrelated old app material. The `audio:retakes` command independently verifies all edited recorded content.
 
 The audio exporter includes:
 

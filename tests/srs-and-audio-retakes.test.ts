@@ -53,6 +53,8 @@ describe("content and audio safety",()=>{
   expect(forms("gaan").past.plural).toBe("gingen");
   expect(forms("opstaan").past.singular).toBe("stond op");
   expect(forms("uitloggen").past.singular).toBe("logde uit");
+  expect(forms("aanmelden").past.hij).toBe("meldde zich aan");
+  expect(forms("afmelden").present.ik).toBe("meld me af");
  });
  it("tracks every edited Dutch line and preserves old indexed recordings",()=>{
   const expected=[

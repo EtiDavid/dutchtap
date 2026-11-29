@@ -61,7 +61,7 @@ export const orderFor = (cardId: string) =>
     seededRandom(cardId),
   );
 export const correctAnswer = (cardId: string) =>
-  sentenceTokens(CARDS.find((c) => c.id === cardId)!.dutch).map((_, i) =>
+  sentenceTokens(cardFor("nl",cardId)!.text).map((_, i) =>
     tokenId(i),
   );
 
@@ -114,7 +114,7 @@ export function answerQuiz(
       (id, i) =>
         sentenceTokens(cardFor("nl",cur.cardId)!.text)[
           Number(id.slice(1))
-        ] === sentenceTokens(CARDS.find((c) => c.id === cur.cardId)!.dutch)[i],
+        ] === sentenceTokens(cardFor("nl",cur.cardId)!.text)[i],
     );
   if (wrongIsSame) throw new Error("test sentence is a palindrome");
   const submitted = run(s, {

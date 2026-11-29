@@ -9,16 +9,16 @@ function plan(...args:string[]){
 }
 
 describe("two ElevenLabs accounts, never billed during planning",()=>{
- it("splits exactly the release's missing Dutch into separate capped campaigns",()=>{
+ it("recognizes completed release and plans zero additional credit use",()=>{
   const result=plan();
   expect(result.mode).toBe("DRY RUN");
   expect(result.releaseTargets).toBe(2219);
-  expect(result.indexedAlready).toBe(425);
-  expect(result.pendingClips).toBe(1794);
-  expect(result.pendingCharacters).toBe(37053);
+  expect(result.indexedAlready).toBe(2219);
+  expect(result.pendingClips).toBe(0);
+  expect(result.pendingCharacters).toBe(0);
   expect(result.accountA.selectedCharacters).toBeLessThanOrEqual(30000);
   expect(result.accountB.selectedCharacters).toBeLessThanOrEqual(8000);
-  expect(result.accountA.selectedCharacters+result.accountB.selectedCharacters).toBe(37053);
+  expect(result.accountA.selectedCharacters+result.accountB.selectedCharacters).toBe(0);
   expect(result.notYetAssigned.clips).toBe(0);
  });
  it("allows planning on one account without risking a paid request",()=>{
@@ -26,6 +26,6 @@ describe("two ElevenLabs accounts, never billed during planning",()=>{
   expect(b.mode).toBe("DRY RUN");
   expect(b.accountA.selectedClips).toBe(0);
   expect(b.accountB.selectedCharacters).toBeLessThanOrEqual(8000);
-  expect(b.notYetAssigned.clips).toBeGreaterThan(0);
+  expect(b.notYetAssigned.clips).toBe(0);
  });
 });

@@ -171,24 +171,24 @@
     {
       "id": "dutchnova1-0172",
       "setting": "market",
-      "focus": "beleefde vraag met u",
-      "scenarioEn": "Ask a cashier politely if they collect loyalty stamps for this purchase.",
-      "text": "Spaart u zegeltjes bij deze aankoop?",
-      "explanation": "Spaart u is the polite question form of sparen; zegeltjes are loyalty stamps. De aankoop means the purchase.",
-      "commonMistake": "Spaart je zegeltjes bij dit aankoop?",
-      "contrast": "Wilt u de zegeltjes sparen? = Would you like to collect the loyalty stamps?",
+      "focus": "zegeltjes krijgen / beleefde vraag",
+      "scenarioEn": "At the checkout, ask whether you can get loyalty stamps with this purchase.",
+      "text": "Kan ik bij deze aankoop zegeltjes krijgen?",
+      "explanation": "Kan ik begins a polite yes/no question. Bij deze aankoop means with this purchase; zegeltjes krijgen means receive loyalty stamps. The infinitive krijgen stays at the end after kan.",
+      "commonMistake": "Ik kan bij deze aankoop zegeltjes krijgen?",
+      "contrast": "Mag ik bij deze aankoop ook zegeltjes krijgen? = May I also get loyalty stamps with this purchase?",
       "reviewStatus": "ai-draft",
       "audioStatus": "not-generated",
       "teaching": {
-        "communicationGoal": "Ask a cashier politely if they collect loyalty stamps for this purchase.",
-        "meaningAndUsage": "Spaart u is the polite question form of sparen; zegeltjes are loyalty stamps. De aankoop means the purchase.",
-        "grammarReason": "Spaart u is the polite question form of sparen; zegeltjes are loyalty stamps. De aankoop means the purchase. Compare the model with the incorrect word order or word choice; identify the role of 'beleefde vraag met u' in this exact situation.",
+        "communicationGoal": "At the checkout, ask whether you can get loyalty stamps with this purchase.",
+        "meaningAndUsage": "Kan ik begins a polite yes/no question. Bij deze aankoop means with this purchase; zegeltjes krijgen means receive loyalty stamps. The infinitive krijgen stays at the end after kan.",
+        "grammarReason": "Kan ik begins a polite yes/no question. Bij deze aankoop means with this purchase; zegeltjes krijgen means receive loyalty stamps. The infinitive krijgen stays at the end after kan. Focus on the modal question and the placement of the infinitive krijgen.",
         "commonError": {
-          "incorrect": "Spaart je zegeltjes bij dit aankoop?",
-          "correction": "Spaart u zegeltjes bij deze aankoop?",
-          "reason": "Spaart u is the polite question form of sparen; zegeltjes are loyalty stamps. De aankoop means the purchase."
+          "incorrect": "Ik kan bij deze aankoop zegeltjes krijgen?",
+          "correction": "Kan ik bij deze aankoop zegeltjes krijgen?",
+          "reason": "Kan ik begins a polite yes/no question. Bij deze aankoop means with this purchase; zegeltjes krijgen means receive loyalty stamps. The infinitive krijgen stays at the end after kan."
         },
-        "meaningfulContrast": "Wilt u de zegeltjes sparen? = Would you like to collect the loyalty stamps?",
+        "meaningfulContrast": "Mag ik bij deze aankoop ook zegeltjes krijgen? = May I also get loyalty stamps with this purchase?",
         "learnerInstruction": "Say the answer aloud before revealing it. Then explain why this word order communicates the situation naturally."
       }
     },
@@ -1294,31 +1294,35 @@
       ]
     },
     "dutchnova1-0172": {
-      "meaning": "Ask a cashier politely if they collect loyalty stamps for this purchase.",
+      "meaning": "At the checkout, ask whether you can get loyalty stamps with this purchase.",
       "parts": [
         [
-          "Spaart u",
-          "polite question: Do you collect"
-        ],
-        [
-          "zegeltjes",
-          "loyalty stamps"
+          "Kan ik",
+          "modal question: Can I"
         ],
         [
           "bij deze aankoop",
-          "with this purchase (de aankoop)"
-        ]
-      ],
-      "wordOrder": "Spaart u is the polite question form of sparen; zegeltjes are loyalty stamps. De aankoop means the purchase. Contrast this with: Wilt u de zegeltjes sparen?. The two sentences are not interchangeable in every context; pay attention to the exact intention and verb placement.",
-      "englishTrap": "A literal English translation can encourage the incorrect version 'Spaart je zegeltjes bij dit aankoop?'. Spaart u is the polite question form of sparen; zegeltjes are loyalty stamps. De aankoop means the purchase.",
-      "examples": [
-        [
-          "Spaart u punten met deze kaart?",
-          "Do you collect points with this card?"
+          "with this purchase"
         ],
         [
-          "Wilt u de zegeltjes sparen?",
-          "Would you like to collect the loyalty stamps?"
+          "zegeltjes",
+          "loyalty stamps; direct object"
+        ],
+        [
+          "krijgen",
+          "to receive; infinitive after kan"
+        ]
+      ],
+      "wordOrder": "Kan ik begins a polite yes/no question. Bij deze aankoop means with this purchase; zegeltjes krijgen means receive loyalty stamps. The infinitive krijgen stays at the end after kan. Compare this with the direct request 'Mag ik bij deze aankoop ook zegeltjes krijgen?'. Both express asking, but mag is closer to asking permission.",
+      "englishTrap": "English learners can copy subject-first word order and write 'Ik kan bij deze aankoop zegeltjes krijgen?' instead of inverting 'Kan ik'. Kan ik begins a polite yes/no question. Bij deze aankoop means with this purchase; zegeltjes krijgen means receive loyalty stamps. The infinitive krijgen stays at the end after kan.",
+      "examples": [
+        [
+          "Kan ik met deze kaart punten sparen?",
+          "Can I collect points with this card?"
+        ],
+        [
+          "Mag ik bij deze aankoop ook zegeltjes krijgen?",
+          "May I also get loyalty stamps with this purchase?"
         ]
       ]
     },
@@ -2541,14 +2545,14 @@
       {
         "id": "dutchnova1-0172~v01",
         "parentId": "dutchnova1-0172",
-        "text": "Spaart u punten met deze kaart?",
-        "english": "Do you collect points with this card?",
-        "scenario": "In a related everyday situation, express this in Dutch: Do you collect points with this card?",
-        "explanation": "Use the same pattern 'beleefde vraag met u' in a changed context. Spaart u is the polite question form of sparen; zegeltjes are loyalty stamps. De aankoop means the purchase.",
-        "focus": "beleefde vraag met u · transfer",
+        "text": "Kan ik met deze kaart punten sparen?",
+        "english": "Can I collect points with this card?",
+        "scenario": "You are paying with a loyalty card and want to ask if it earns points.",
+        "explanation": "Kan ik starts a modal question; punten sparen is the fixed expression for earning loyalty points. Met deze kaart means using this card.",
+        "focus": "zegeltjes krijgen / beleefde vraag · transfer",
         "example": {
-          "text": "Spaart u zegeltjes bij deze aankoop?",
-          "english": "Ask a cashier politely if they collect loyalty stamps for this purchase."
+          "text": "Kan ik bij deze aankoop zegeltjes krijgen?",
+          "english": "At the checkout, ask whether you can get loyalty stamps with this purchase."
         }
       }
     ],

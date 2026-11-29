@@ -152,6 +152,10 @@ export function inventory() {
   }
   for(const [id,prompt] of Object.entries(editorial.prompts))
     add(prompt.text,"corrected-situation:"+id,true);
+  // This includes shared Workplace variation-family records which may have
+  // been recorded under multiple IDs. Deduplication happens by exact audio hash.
+  for(const [id,revision] of Object.entries(editorial.variations))
+    add(revision.text,"corrected-variation:"+id,true);
   for (const children of Object.values(read("grammar-variation-families.json")))
     for (const child of children) add(child.text, "grammar-child");
   for (const lesson of Object.values(read("grammar-topic-lessons.json")))

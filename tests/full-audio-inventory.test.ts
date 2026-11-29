@@ -41,7 +41,7 @@ describe('Full audio inventory planning', () => {
     console.log('AUDIO INVENTORY AUDIT\n' + result);
     const report = JSON.parse(readFileSync('audio-export/full-coverage/audit.json', 'utf8'));
     expect(report.languages.nl.total.uniqueUtterances).toBeGreaterThan(10000);
-    expect(report.languages.nl.missing.uniqueUtterances).toBeGreaterThan(100);
+    expect(report.languages.nl.missing.uniqueUtterances).toBe(0);
     expect(report.languages.nl.batches).toBe(0);
     expect(Object.keys(report.languages)).toEqual(['nl']);
     expect(report.excludedLanguages).toEqual(['en', 'fr']);

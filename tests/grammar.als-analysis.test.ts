@@ -3,6 +3,7 @@ import { CARDS } from '@/lib/flashcards/engine';
 import { cardFor } from '@/lib/content/cards';
 import { breakdownFor } from '@/lib/grammarBreakdowns';
 import { ALS_ANALYSIS, analysisFor } from '@/lib/grammarAnalysis';
+import editorial from '@/data/editorial/audit-corrections.json';
 
 const words = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, ' ').replace(/’/g, "'").split(/\s+/).filter(Boolean);
 const ids = Object.keys(ALS_ANALYSIS);
@@ -129,7 +130,9 @@ describe('ALS per-sentence analysis (hand-authored, reviewed spans)', () => {
   it('keeps the original card ids and sentences untouched (analysis is an overlay)', () => {
     for (const id of ids) {
       const original = CARDS.find(c => c.id === id)!;
-      expect(cardFor('nl', id)!.text).toBe(original.dutch);
+      const patch=(editorial.cards as Record<string,{oldText:string;text:string}>)[id];
+      expect(cardFor('nl', id)!.text).toBe(patch?.text??original.dutch);
+      if(patch)expect(patch.oldText).toBe(original.dutch);
     }
     expect(alsCards.length).toBe(100);
   });

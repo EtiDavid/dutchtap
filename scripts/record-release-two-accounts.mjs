@@ -1,11 +1,12 @@
 // Resume-safe, RELEASE-ONLY DutchTap TTS generation across two separate ElevenLabs
 // Starter accounts. Never spends credits without --apply.
-// Use separate environment variables for the keys; never put keys on the CLI.
+// Use one ELEVENLABS_API_KEY at a time (or explicit _A/_B keys); never pass keys on CLI.
 //   node scripts/record-release-two-accounts.mjs
 //   node scripts/record-release-two-accounts.mjs --account b --sample 3 --apply
 //   node scripts/record-release-two-accounts.mjs --account b --apply
 //   node scripts/record-release-two-accounts.mjs --account a --apply
-// Requires ELEVENLABS_VOICE_ID, ELEVENLABS_API_KEY_A/B.
+// Requires ELEVENLABS_VOICE_ID and ELEVENLABS_API_KEY for one-account-at-a-time runs.
+// Named ELEVENLABS_API_KEY_A/B remain supported for preconfigured two-account runs.
 // Default character allowances based on the user's screenshots:
 // B: 8,000 of ~9,330 remaining; A: 30,000 of 40,000 remaining.
 // This is a character cap, NOT a provider-confirmed credit guarantee.
@@ -79,6 +80,16 @@ const pending=plan.missing.filter(row=>!installedOrGenerated(row));
 const assigned={a:[],b:[]};
 const leftovers=[];
 const order=account==="a"?["a"]:account==="b"?["b"]:["b","a"];
+function apiKeyFor(label){
+ const specific=process.env["ELEVENLABS_API_KEY_"+label.toUpperCase()];
+ const common=process.env.ELEVENLABS_API_KEY;
+ // For one-account-at-a-time use, one pre-existing key is enough.
+ // The account label still binds usage/checkpoints to a specific API key.
+ if(account!=="both" && specific && common && specific!==common)
+   throw Error("Both a general ElevenLabs key and an account-specific key are configured but differ. Resolve locally before spending credits.");
+ return specific || (account==="both" ? undefined : common);
+}
+
 for(const row of pending){
  const eligible=order.find(k=>remaining[k]>=row.text.length);
  if(!eligible){leftovers.push(row);continue;}
@@ -102,15 +113,15 @@ console.log(JSON.stringify(report,null,2));
 if(!apply)process.exit(0);
 if(!voice||!/^[a-zA-Z0-9_-]+$/.test(voice))throw Error("Set a Dutch-accessible ELEVENLABS_VOICE_ID in .env.local first.");
 for(const label of order){
- if(assigned[label].length && !process.env["ELEVENLABS_API_KEY_"+label.toUpperCase()])
-   throw Error("Set ELEVENLABS_API_KEY_"+label.toUpperCase()+" in .env.local. Never paste the API key into chat.");
+ if(assigned[label].length && !apiKeyFor(label))
+   throw Error("Set ELEVENLABS_API_KEY in .env.local (or ELEVENLABS_API_KEY_"+label.toUpperCase()+"). Never paste the API key into chat.");
 }
 if(account==="both" && leftovers.length && sampleCount===0)throw Error("Not enough combined character budget to cover the release. Review dry-run and adjust per-account limits deliberately.");
 mkdirSync(audioDir,{recursive:true});
 const fingerprint=key=>createHash("sha256").update(key).digest("hex");
 const bindings=readJSON(bindingPath,{});
 for(const label of order){
- const key=process.env["ELEVENLABS_API_KEY_"+label.toUpperCase()];
+ const key=apiKeyFor(label);
  if(!key)continue;
  const saved=bindings[label];
  if(saved && saved!==fingerprint(key))throw Error("Different API key for account "+label+" than previous campaign: investigate before proceeding.");
@@ -130,7 +141,7 @@ for(const label of order){
   version:1,language:"nl",approvedOnly:true,campaign:"release_nov2026_"+label,
   batches:[{id:"release-"+label,items:selected}]
  },null,2)+"\n");
- const key=process.env["ELEVENLABS_API_KEY_"+label.toUpperCase()];
+ const key=apiKeyFor(label);
  const env={...process.env,ELEVENLABS_API_KEY:key,ELEVENLABS_VOICE_ID:voice,ELEVENLABS_MODEL_ID:model};
  // The generator is intentionally sequential and never retries a potentially
  // charged POST. Existing checksummed MP3s can be reused after a partial run.

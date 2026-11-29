@@ -16,26 +16,33 @@ describe('Full audio inventory planning', () => {
       x.lang === 'nl' && x.approved && x.id === createHash('sha256').update('nl\0' + x.text).digest('hex').slice(0, 24)
     )).toBe(true);
   });
-  it('reports zero queued credits once every authored Dutch utterance is indexed', () => {
+  it('reports newly introduced audio targets instead of claiming they were recorded', () => {
     execFileSync('node', ['scripts/audit-all-learning-audio.mjs', '--index-only'], {
       cwd: process.cwd(), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
     });
     const report = JSON.parse(readFileSync('audio-export/full-coverage/audit.json', 'utf8'));
-    expect(report.languages.nl.missing.uniqueUtterances).toBe(0);
-    expect(report.languages.nl.missing.characters).toBe(0);
-    expect(report.languages.nl.total.uniqueUtterances).toBe(report.languages.nl.recorded.uniqueUtterances);
+    expect(report.languages.nl.missing.uniqueUtterances).toBeGreaterThan(100);
+    expect(report.languages.nl.missing.characters).toBeGreaterThan(100);
+    expect(report.languages.nl.total.uniqueUtterances).toBe(
+      report.languages.nl.recorded.uniqueUtterances + report.languages.nl.missing.uniqueUtterances);
     // This is a source-index completeness check. R2 availability is validated separately.
     expect(report.verificationSource).toContain('INDEX METADATA ONLY');
   });
-  it('builds deterministic, no-cost, Dutch-only recording batches', () => {
+  it('records replacements for changed sentences without reusing stale audio', () => {
+    const report=JSON.parse(execFileSync('node',['scripts/check-audio-retakes.mjs'],{
+      cwd:process.cwd(),encoding:'utf8'}));
+    expect(report.revised).toBeGreaterThan(40);
+    expect(report.replacementsNotYetRecorded).toBeGreaterThan(0);
+  });
+    it('builds deterministic, no-cost, Dutch-only recording batches', () => {
     const result = execFileSync('node', ['scripts/audit-all-learning-audio.mjs','--index-only'], {
       cwd: process.cwd(), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024
     });
     console.log('AUDIO INVENTORY AUDIT\n' + result);
     const report = JSON.parse(readFileSync('audio-export/full-coverage/audit.json', 'utf8'));
     expect(report.languages.nl.total.uniqueUtterances).toBeGreaterThan(10000);
-    expect(report.languages.nl.missing.uniqueUtterances).toBe(0);
-    expect(report.languages.nl.batches).toBe(0);
+    expect(report.languages.nl.missing.uniqueUtterances).toBeGreaterThan(100);
+    expect(report.languages.nl.batches).toBeGreaterThan(0);
     expect(Object.keys(report.languages)).toEqual(['nl']);
     expect(report.excludedLanguages).toEqual(['en', 'fr']);
     expect(existsSync('audio-export/full-coverage/missing-en.tsv')).toBe(false);

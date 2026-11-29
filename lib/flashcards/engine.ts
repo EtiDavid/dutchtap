@@ -1,4 +1,5 @@
 import rawCards from '@/data/flashcards.json';
+import audit from '@/data/editorial/audit-corrections.json';
 import { nextReview, type SrsState } from "./srs";
 import additions from '@/data/flashcard-additions.json';
 import moreAdditions from '@/data/flashcard-additions-2.json';
@@ -21,9 +22,14 @@ export type Card = typeof rawCards[number] & {
   quizMode?: string;
   quizBlank?: { index: number; acceptedAnswers: string[]; distractors: string[] };
 };
-export const EVERYDAY_CARDS: Card[] = [...rawCards, ...additions, ...moreAdditions];
+const legacyVariationPatches = audit.variations as Record<string,{oldText:string;text:string}>;
+const reviseLegacyVariation = (card:Card):Card => {
+  const patch = legacyVariationPatches[card.id + "~var"];
+  return patch && card.variation === patch.oldText ? {...card,variation:patch.text} : card;
+};
+export const EVERYDAY_CARDS: Card[] = ([...rawCards, ...additions, ...moreAdditions] as Card[]).map(reviseLegacyVariation);
 /** Everyday plus Dutch at Work: the 1,200 sentences that have breakdowns, families and model answers. */
-export const CORE_CARDS: Card[] = [...EVERYDAY_CARDS, ...workplace] as Card[];
+export const CORE_CARDS: Card[] = [...EVERYDAY_CARDS, ...(workplace as Card[]).map(reviseLegacyVariation)];
 /** Explicit, editorially checked cross-collection grammar links.
  * Each alias resolves its content from ONE original card; there is no second
  * copy of the translated sentence/audio/image in a generated content file.

@@ -101,7 +101,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "tags": []
   },
   {
-    "id": "IP-adres",
+    "id": "ip-adres",
     "singular": "IP-adres",
     "article": "het",
     "plural": "IP-adressen",
@@ -112,7 +112,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "tags": []
   },
   {
-    "id": "MAC-adres",
+    "id": "mac-adres",
     "singular": "MAC-adres",
     "article": "het",
     "plural": "MAC-adressen",

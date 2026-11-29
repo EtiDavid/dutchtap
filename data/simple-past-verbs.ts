@@ -1207,63 +1207,63 @@ export const PAST_VERBS: PastVerb[] = [
     "type": "irregular"
   },
   {
-    "lemma": "schijnen",
-    "english": "to shine",
+    "lemma": "ontdekken",
+    "english": "to discover",
     "present": {
-      "ik": "schijn",
-      "hij": "schijnt",
-      "wij": "schijnen"
+      "ik": "ontdek",
+      "hij": "ontdekt",
+      "wij": "ontdekken"
     },
     "past": {
-      "singular": "scheen",
-      "plural": "schenen"
+      "singular": "ontdekte",
+      "plural": "ontdekten"
     },
-    "perfect": "geschenen",
-    "type": "irregular"
-  },
-  {
-    "lemma": "regenen",
-    "english": "to rain",
-    "present": {
-      "ik": "regen",
-      "hij": "regent",
-      "wij": "regenen"
-    },
-    "past": {
-      "singular": "regende",
-      "plural": "regenden"
-    },
-    "perfect": "geregend",
+    "perfect": "ontdekt",
     "type": "regular"
   },
   {
-    "lemma": "sneeuwen",
-    "english": "to snow",
+    "lemma": "vergaderen",
+    "english": "to have a meeting",
     "present": {
-      "ik": "sneeuw",
-      "hij": "sneeuwt",
-      "wij": "sneeuwen"
+      "ik": "vergader",
+      "hij": "vergadert",
+      "wij": "vergaderen"
     },
     "past": {
-      "singular": "sneeuwde",
-      "plural": "sneeuwden"
+      "singular": "vergaderde",
+      "plural": "vergaderden"
     },
-    "perfect": "gesneeuwd",
+    "perfect": "vergaderd",
     "type": "regular"
   },
   {
-    "lemma": "stormen",
-    "english": "to storm",
+    "lemma": "repareren",
+    "english": "to repair",
     "present": {
-      "ik": "storm",
-      "hij": "stormt",
-      "wij": "stormen"
+      "ik": "repareer",
+      "hij": "repareert",
+      "wij": "repareren"
     },
     "past": {
-      "singular": "stormde",
-      "plural": "stormden"
+      "singular": "repareerde",
+      "plural": "repareerden"
     },
-    "perfect": "gestormd",
+    "perfect": "gerepareerd",
+    "type": "regular"
+  },
+  {
+    "lemma": "schilderen",
+    "english": "to paint",
+    "present": {
+      "ik": "schilder",
+      "hij": "schildert",
+      "wij": "schilderen"
+    },
+    "past": {
+      "singular": "schilderde",
+      "plural": "schilderden"
+    },
+    "perfect": "geschilderd",
     "type": "regular"
   },
   {

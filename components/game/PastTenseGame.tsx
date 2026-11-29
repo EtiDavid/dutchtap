@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PAST_VERBS, type PastVerb } from "@/data/simple-past-verbs";
 import { selectNextConcept } from "@/lib/mastery/selection";
@@ -36,7 +36,6 @@ function makeQuestion(candidate: Candidate): Question {
 }
 export function PastTenseGame() {
   const [records,setRecords] = useState<Record<string,ProgressRecord>>({});
-  const [totals,setTotals] = useState<Totals>({lifetimeScore:0,totalCorrect:0,totalWrong:0});
   const [account,setAccount] = useState(false);
   const [ready,setReady] = useState(false);
   const [q,setQ] = useState<Question|null>(null);
@@ -70,7 +69,7 @@ export function PastTenseGame() {
       if(cancelled)return;
       accountRef.current=loggedIn; setAccount(loggedIn);
       recordsRef.current=data.progressByKey??{};setRecords(recordsRef.current);
-      totalsRef.current={lifetimeScore:data.lifetimeScore??0,totalCorrect:data.totalCorrect??0,totalWrong:data.totalWrong??0};setTotals(totalsRef.current);
+      totalsRef.current={lifetimeScore:data.lifetimeScore??0,totalCorrect:data.totalCorrect??0,totalWrong:data.totalWrong??0};
       index.current=Object.entries(recordsRef.current).filter(([key])=>key.startsWith("past:")).reduce((n,[,r])=>n+r.seen,0);
       pick(recordsRef.current);setReady(true);
     }
@@ -94,7 +93,7 @@ export function PastTenseGame() {
     const next={...recordsRef.current,[q.key]:updated};
     const nextTotals={lifetimeScore:totalsRef.current.lifetimeScore+(correct?1:0),
       totalCorrect:totalsRef.current.totalCorrect+(correct?1:0),totalWrong:totalsRef.current.totalWrong+(correct?0:1)};
-    recordsRef.current=next;totalsRef.current=nextTotals;setRecords(next);setTotals(nextTotals);
+    recordsRef.current=next;totalsRef.current=nextTotals;setRecords(next);
     setScore(s=>({correct:s.correct+(correct?1:0),wrong:s.wrong+(correct?0:1)}));
     setAnswered({correct,answer:raw});recent.current=[...recent.current,q.key].slice(-2);index.current++;
     if(accountRef.current){

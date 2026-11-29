@@ -1,4 +1,5 @@
 import rawCards from '@/data/flashcards.json';
+import { nextReview, type SrsState } from "./srs";
 import additions from '@/data/flashcard-additions.json';
 import moreAdditions from '@/data/flashcard-additions-2.json';
 import workplace from '@/data/workplace-cards.json';
@@ -78,6 +79,8 @@ export const DEFAULT_LEVEL: Level = 'difficult';
 export type Review = {
   id: string; level: Level; masteredCount: number; seen: number;
   quizCorrect: number; quizWrong: number; quizStreak: number; updatedAt: string;
+  /** Optional for backward compatibility. Existing ratings are due for recalibration. */
+  srs?: SrsState;
 };
 export type Reviews = Record<string, Review>;
 
@@ -99,7 +102,8 @@ export function flashcardWeight(review?: Review): number {
 
 export function rateLevel(id: string, previous: Review | undefined, level: Level, now = new Date()): Review {
   const base = previous ?? newReview(id, now);
-  return { ...base, level, seen: base.seen + 1, masteredCount: base.masteredCount + (level === 'mastered' ? 1 : 0), updatedAt: now.toISOString() };
+  return { ...base, level, seen: base.seen + 1, masteredCount: base.masteredCount + (level === 'mastered' ? 1 : 0), updatedAt: now.toISOString(),
+    srs: nextReview(base.srs, level === "difficult"?"again":level === "medium"?"hard":level==="easy"?"good":"easy", now) };
 }
 
 // ---- Quiz: how often a card is drawn --------------------------------------

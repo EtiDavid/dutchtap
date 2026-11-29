@@ -25,9 +25,16 @@ const outputArg=()=>{
 };
 const xml=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 export function releaseAudioPlan(){
+ const edits=read("editorial/audit-corrections.json");
+ const obsolete=new Set([
+   ...Object.values(edits.cards).map(x=>x.oldText),
+   ...Object.values(edits.variations).map(x=>x.oldText),
+   ...Object.values(edits.prompts).map(x=>x.oldText),
+ ]);
  const items=new Map();
  function add(text,role){
    if(typeof text!=="string"||!text.trim())throw Error("Missing audio target: "+role);
+   if(obsolete.has(text))throw Error("Release planner encountered superseded audio text for "+role+": "+text);
    const id=audioId(text);
    const previous=items.get(id);
    if(previous){if(!previous.roles.includes(role))previous.roles.push(role);return;}
@@ -37,7 +44,7 @@ export function releaseAudioPlan(){
  const extensions=[read("dutchnova-1-expansion-a.json"),read("dutchnova-1-expansion-b.json")];
  const cards=[...original.cards,...extensions.flatMap(x=>x.cards)];
  if(cards.length!==250)throw Error("Expected precisely 250 DutchNova cards");
- for(const card of cards)add(card.text,"dutchnova-card:"+card.id);
+ for(const card of cards)add(edits.cards[card.id]?.text??card.text,"dutchnova-card:"+card.id);
  const children={
    ...read("dutchnova-1-variations.json"),
    ...extensions[0].variations,
@@ -45,7 +52,7 @@ export function releaseAudioPlan(){
  };
  const childRows=Object.values(children).flat();
  if(childRows.length!==266)throw Error("Expected 266 tracked DutchNova variations");
- for(const child of childRows)add(child.text,"dutchnova-variation:"+child.id);
+ for(const child of childRows)add(edits.variations[child.id]?.text??child.text,"dutchnova-variation:"+child.id);
  const nouns=parseEmbeddedJson("nouns-expanded.ts");
  if(nouns.length!==300)throw Error("Expected precisely 300 new nouns");
  for(const noun of nouns){

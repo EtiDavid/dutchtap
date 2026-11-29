@@ -15,13 +15,14 @@ import { loadLocalProgress, saveLocalProgress } from "@/lib/sync/localProgress";
 import { clearSessionState, loadSessionState, saveSessionState } from "./sessionState";
 
 const nounIndex = new Map(NOUNS.map((n) => [n.id, n]));
-const nounImageIdSet = new Set<string>(nounImageIds);
-const candidates = buildAllCandidates(NOUNS);
-const allCandidates = {
-  ...candidates,
-  article: candidates.article.filter((candidate) => nounImageIdSet.has(candidate.wordId)),
-  demonstrative: candidates.demonstrative.filter((candidate) => nounImageIdSet.has(candidate.wordId)),
-  adjective: candidates.adjective.filter((candidate) => nounImageIdSet.has(candidate.wordId)),
+// Do not exclude a valid noun just because no picture exists yet: all 558 nouns
+// are shared between the article, demonstrative and adjective practice pools.
+const allCandidates = buildAllCandidates(NOUNS);
+const imageIds = new Set<string>(nounImageIds);
+const firstQuestionCandidates = {
+  article: allCandidates.article.filter(item => imageIds.has(item.wordId)),
+  demonstrative: allCandidates.demonstrative.filter(item => imageIds.has(item.wordId)),
+  adjective: allCandidates.adjective.filter(item => imageIds.has(item.wordId)),
 };
 
 const ACCOUNT_SYNC_INTERVAL_MS = 4000;
@@ -104,7 +105,7 @@ export function useGameSession(mode: GameMode | "weak-review") {
           mode,
           nounIndex,
           adjectives: ADJECTIVES,
-          allCandidates,
+          allCandidates: questionIndexRef.current === 0 && mode !== "weak-review" ? firstQuestionCandidates : allCandidates,
           progressByKey,
           currentQuestionIndex: questionIndexRef.current,
           recentConceptKeys: recentConceptKeysRef.current,
@@ -129,10 +130,7 @@ export function useGameSession(mode: GameMode | "weak-review") {
     // of silently starting over — see lib/game/sessionState.ts.
     function resumeOrStart(progressByKey: Record<string, ProgressRecord>) {
       const persisted = loadSessionState(mode);
-      const persistedNounHasImage = persisted?.current
-        ? nounImageIdSet.has(persisted.current.question.noun.id)
-        : false;
-      if (persisted && persisted.current && (mode === "weak-review" || persistedNounHasImage)) {
+      if (persisted && persisted.current && nounIndex.has(persisted.current.question.noun.id)) {
         questionIndexRef.current = persisted.questionIndex;
         startedAtRef.current = persisted.startedAt;
         recentConceptKeysRef.current = persisted.recentConceptKeys;

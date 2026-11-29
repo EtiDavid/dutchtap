@@ -10,6 +10,8 @@ import { sessionUrl } from "@/lib/sessions/nav";
 import { ModeCard, Tile } from "./ModeCard";
 import { PatternTiles } from "@/components/sessions/PatternTiles";
 import { useReviews } from "@/lib/flashcards/useReviews";
+import { cardsFor } from "@/lib/content/cards";
+import { dailyQueue, estimatedRetention } from "@/lib/flashcards/srs";
 import { usePracticeStreak } from "@/lib/practice/usePracticeStreak";
 import { streakMessage } from "@/lib/practice/streak";
 import { chooseLanguage, useSavedLanguage } from "@/lib/lang/useLanguage";
@@ -66,6 +68,8 @@ export function HomeScreen() {
 
   const resume = snapshot.lastOpened ? snapshot.sessions.find((s) => s.id === snapshot.lastOpened!.id && s.status === "active" && s.lang === lang) : undefined;
   const activeCount = snapshot.sessions.filter((s) => s.status === "active").length;
+  const todayQueue = dutch ? dailyQueue(cardsFor(lang).filter(card => card.cefr === "A2" || card.cefr === "B1"), reviews) : null;
+  const recallEstimate = dutch ? estimatedRetention(Object.values(reviews)) : null;
 
   return (
     <main className="page-pad mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-7 px-5 pt-6" data-lang={lang}>
@@ -89,23 +93,23 @@ export function HomeScreen() {
         <div>
           <p className="eyebrow !text-white/60">{practisedToday ? "Nice work today" : "Today"}</p>
           <h1 className="mt-2 text-[1.75rem] font-bold leading-tight tracking-tight">
-            {resume ? resume.name : activeCount > 0 ? "Pick up where you left off" : "Ready to practise?"}
+            {dutch ? "Your Dutch practice for today" : resume ? resume.name : activeCount > 0 ? "Pick up where you left off" : "Ready to practise?"}
           </h1>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/75">
-            {resume
-              ? `Continue ${snapshot.lastOpened!.mode} — your place is saved.`
-              : activeCount > 0
-                ? `You have ${activeCount} active ${activeCount === 1 ? "session" : "sessions"}.`
-                : "A session is a fixed set of sentences you study, say from memory, and quiz yourself on."}
+            {dutch && todayQueue
+              ? `${todayQueue.due.length} reviews · ${todayQueue.newCards.length} new today. A manageable daily round with older cards scheduled across days.`
+              : resume
+                ? `Continue ${snapshot.lastOpened!.mode} — your place is saved.`
+                : activeCount > 0 ? `You have ${activeCount} active sessions.` : "Start a fixed session to learn and practise sentences."}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href={resume ? sessionUrl(resume.id, snapshot.lastOpened!.mode) : withLang("/flashcards", lang)}
+            href={dutch ? "/today" : resume ? sessionUrl(resume.id, snapshot.lastOpened!.mode) : withLang("/flashcards", lang)}
             className="btn btn-primary !min-h-12 !px-5 text-base"
             data-testid="today-primary"
           >
-            {resume ? "Continue" : activeCount > 0 ? "Open my sessions" : "Start a session"}
+            {dutch ? "Start today's reviews" : resume ? "Continue" : activeCount > 0 ? "Open my sessions" : "Start a session"}
             <Icon name="chevron" className="h-4 w-4" />
           </Link>
           <p data-testid="streak" className="flex items-center gap-2 text-sm text-white/80">
@@ -114,6 +118,10 @@ export function HomeScreen() {
           </p>
         </div>
       </section>
+
+      {dutch && recallEstimate !== null && <p className="text-center text-sm text-muted">Estimated recall: {recallEstimate}% · a model estimate, not a test score.</p>}
+
+      {dutch && resume && <Link href={sessionUrl(resume.id,snapshot.lastOpened!.mode)} className="text-center text-sm font-semibold text-accent">Resume your {snapshot.lastOpened!.mode} session →</Link>}
 
       {dutch && stats && stats.wordsSeen > 0 && (
         <dl className="grid grid-cols-3 gap-3 text-center" aria-label="Your numbers">
@@ -136,33 +144,38 @@ export function HomeScreen() {
         </Link>
       )}
 
-      <Section title="Practise">
+      <Section title="Learn sentences">
+        <p className="mb-3 text-sm text-muted">One place for your flashcard collections, fixed sessions, speaking, and word-order quizzes.</p>
         <div className="flex flex-col gap-3">
-          {dutch && <ModeCard href="/flashcards?new=dutchnova_1:all" icon="book" title="DutchNova_1 · Conversation mastery" subtitle="Practise the grammar we covered together in real-life situations." example="We moeten nog even naar de supermarkt." />}
-          <ModeCard href={withLang("/flashcards", lang)} icon="practise" title="Flashcards" subtitle="Study a fixed set, say it from memory, then quiz it." example={dutch ? "Kan ik met de kaart betalen?" : "Puis-je payer par carte ?"} />
-          <ModeCard href={withLang("/quiz", lang)} icon="puzzle" title="Quiz" subtitle="Put the words of your session sentences in order." example={dutch ? "kaart · betalen · ik · kan" : "carte · payer · je · puis"} />
-          <ModeCard href={withLang("/vocabulary", lang)} icon="book" title="Vocabulary" subtitle="Words and expressions from your sentence cards." example={dutch ? "op slot doen · to lock" : "payer · to pay"} />
+          {dutch && <ModeCard href="/flashcards?new=dutchnova_1:all" icon="book" title="DutchNova · Real conversations" subtitle="250 everyday and workplace situations with why-first grammar explanations." example="We moeten nog even naar de supermarkt." />}
+          <ModeCard href={withLang("/flashcards", lang)} icon="practise" title="My flashcard sessions" subtitle="Choose Everyday, Dutch at Work, DutchNova or Grammar, then Study → Speak → Quiz with the same cards." />
         </div>
       </Section>
 
-      {dutch ? (
-        <>
-          <Section title="Grammar patterns">
+      {dutch ? <>
+        <Section title="Quick grammar games">
+          <p className="mb-3 text-sm text-muted">Short adaptive games. Words you know come back less; mistakes return sooner.</p>
+          <div className="grid grid-cols-2 gap-3">
+            <Tile href="/game/article" icon="spark" title="De or Het" hint="558 everyday + work nouns" />
+            <Tile href="/game/demonstrative" icon="spark" title="Deze · Dit · Die · Dat" hint="same noun bank" />
+            <Tile href="/game/past" icon="spark" title="Past tense" hint="ga → ging · ben → was" />
+            <Tile href="/game/adjective" icon="spark" title="Adjective Ending" hint="-e / –" />
+          </div>
+        </Section>
+        <details className="card-flat rounded-2xl p-4">
+          <summary className="cursor-pointer text-base font-bold">More practice & grammar lessons</summary>
+          <p className="mt-2 text-sm text-muted">Open these when you want a specific grammar lesson, mixed practice, or a vocabulary reference.</p>
+          <div className="mt-4 flex flex-col gap-3">
             <PatternTiles reviews={reviews} />
-            <ModeCard href="/grammar/mixed" icon="puzzle" title="Mixed grammar" subtitle="Read a Dutch situation and choose the sentence that fits. No hints about the word you need." />
-            <ModeCard href="/learn?topic=mixed" icon="mic" title="Think in Dutch" subtitle="Mixed situations. Speak first; use English help when needed." />
-          </Section>
-          <Section title="Quick grammar games">
-            <div className="grid grid-cols-3 gap-3">
-              <Tile href="/game/article" icon="spark" title="De or Het" hint="het kantoor" />
-              <Tile href="/game/demonstrative" icon="spark" title="Deze · Dit · Die · Dat" hint="dit kantoor" />
-              <Tile href="/game/adjective" icon="spark" title="Adjective Ending" hint="-e / –" />
-            </div>
-          </Section>
-        </>
-      ) : (
-        <p className="card-flat px-4 py-3 text-sm text-muted" data-testid="dutch-games-note">The de/het, deze/dit and adjective-ending games are Dutch-only. Switch to Nederlands to play them.</p>
-      )}
+            <ModeCard href="/grammar/path" icon="book" title="A2 → B2 grammar path" subtitle="Follow the recommended stages while keeping advanced grammar unlocked." />
+            <ModeCard href="/dictation" icon="mic" title="Listening & dictation" subtitle="Hear a recorded sentence, type it, and get objective spelling feedback." />
+            <ModeCard href="/grammar/mixed" icon="puzzle" title="Mixed grammar" subtitle="Choose a natural sentence without a grammar hint." />
+            <ModeCard href="/learn?topic=mixed" icon="mic" title="Think in Dutch" subtitle="Speak or write a response to a real-life situation." />
+            <ModeCard href="/game/weak-review" icon="spark" title="Review weak words" subtitle="Revisit the noun patterns you found hard." />
+            <ModeCard href={withLang("/vocabulary",lang)} icon="book" title="Vocabulary" subtitle="Look up words from your sentence collections." />
+          </div>
+        </details>
+      </> : <ModeCard href={withLang("/vocabulary",lang)} icon="book" title="Vocabulary" subtitle="Explore useful words and phrases." />}
 
       <Link href={withLang("/stats", lang)} className="text-center text-sm font-semibold text-muted underline decoration-border underline-offset-4">
         View full stats

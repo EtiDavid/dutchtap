@@ -65,8 +65,8 @@ export function SessionView({ sessionId, lang, store, snapshot, reviews, reviews
     {notice && <p role="status" className="rounded-xl bg-accent-soft p-3 text-sm">{notice}</p>}
     {celebration && <p role="status" data-testid="milestone" className="flex items-start justify-between gap-3 rounded-2xl bg-success/15 px-4 py-3 text-sm font-semibold"><span>🏆 {celebration}</span><button type="button" aria-label="Dismiss" className="text-muted" onClick={onDismissCelebration}>✕</button></p>}
 
-    <nav aria-label="Session mode" className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1">
-      {tabs.map(tab => <button key={tab.mode} type="button" aria-current={mode === tab.mode ? 'page' : undefined} data-mode={tab.mode}
+    <nav aria-label="Session mode" role="tablist" className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1">
+      {tabs.map(tab => <button key={tab.mode} type="button" role="tab" aria-selected={mode === tab.mode} aria-current={mode === tab.mode ? "page" : undefined} aria-label={`${tab.label} mode`} data-mode={tab.mode}
         onClick={() => navigateTo(sessionUrl(session.id, tab.mode), true)}
         className={`${button} flex flex-col items-center !gap-0 px-1 py-2 leading-tight !shadow-none ${mode === tab.mode ? '!border-transparent !bg-surface !text-accent shadow-sm' : '!border-transparent !bg-transparent !text-muted'}`}>
         <span>{tab.label}{tab.done ? ' ✓' : ''}</span><span className="text-[11px] font-normal">{tab.detail}</span>

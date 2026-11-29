@@ -44,10 +44,17 @@ async function dutchtapFullAudioAudit() {
   const cap = 28000, maxItems = 1000;
   const out = path.join(root, 'audio-export/full-coverage');
   const collected = new Map();
+  const revisions=read("editorial/audit-corrections.json");
+  const retiredText=new Set([
+    ...Object.values(revisions.cards).map(x=>x.oldText),
+    ...Object.values(revisions.variations).map(x=>x.oldText),
+    ...Object.values(revisions.prompts).map(x=>x.oldText),
+  ]);
   const stats = { sourceOccurrences: 0, intentionallyWrongSentencesExcluded: 0, excludedNonSpeechTemplates: 0, dataFilesRead: [] };
   function add(value, role, lang='nl', approved=false, audio='') {
     if (typeof value !== 'string' || !value.trim()) return;
     const text = value.trim();
+    if (retiredText.has(text)) return; // Do not generate stale spoken text after an editorial correction.
     if (lang === 'en') return; // English text remains available; no English audio is planned.
     if (lang !== 'nl') throw Error('Unexpected language '+lang);
     stats.sourceOccurrences++;

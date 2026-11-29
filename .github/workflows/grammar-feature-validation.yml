@@ -29,8 +29,10 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm test
       - run: npm run content:learning-check
+      - name: Report release-only missing Dutch audio clips and character budget
+        run: npm run audio:release:plan
       - run: npm run build
       - name: Install Chromium for learning-flow browser tests
         run: npx playwright install --with-deps chromium
       - name: Check Grammar Mastery learning on a guest browser
-        run: npm run test:flashcards -- tests/flashcard-e2e/grammar-mastery.spec.ts tests/flashcard-e2e/grammar-patterns.spec.ts tests/flashcard-e2e/grammar-variation-persistence.spec.ts tests/flashcard-e2e/grammar-als-journey.spec.ts tests/flashcard-e2e/communication.spec.ts tests/flashcard-e2e/word-assets.spec.ts
+        run: npm run test:flashcards -- tests/flashcard-e2e/grammar-mastery.spec.ts tests/flashcard-e2e/grammar-patterns.spec.ts tests/flashcard-e2e/grammar-variation-persistence.spec.ts tests/flashcard-e2e/grammar-als-journey.spec.ts tests/flashcard-e2e/communication.spec.ts tests/flashcard-e2e/word-assets.spec.ts tests/flashcard-e2e/past-tense.spec.ts tests/flashcard-e2e/today-dictation.spec.ts

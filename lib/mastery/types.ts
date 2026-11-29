@@ -4,7 +4,7 @@ export type MasteryLevel = 0 | 1 | 2 | 3 | 4 | 5;
 
 export type ProgressRecord = {
   conceptKey: string;
-  mode: GameMode;
+  mode: GameMode | "past-tense";
   wordId: string;
   seen: number;
   correct: number;
@@ -21,7 +21,7 @@ export type ProgressRecord = {
 /** A concept the game could ask about, whether or not it has been seen yet. */
 export type Candidate = {
   conceptKey: string;
-  mode: GameMode;
+  mode: GameMode | "past-tense";
   wordId: string;
   frequencyRank?: number;
 };

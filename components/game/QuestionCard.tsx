@@ -5,10 +5,13 @@ import { AnswerButton, answerButtonState } from "./AnswerButton";
 import type { AnswerFeedback } from "@/lib/game/useGameSession";
 import { WordImage } from "@/components/words/WordImage";
 import { useCardAudio } from "@/lib/flashcards/useCardAudio";
+import { recordingFor } from "@/lib/speech/recordings";
 import { adjectiveSpeech, nounSpeech } from "@/lib/words/assets";
 import adjectiveImageIds from "@/data/adjective-image-ids.json";
+import nounImageIds from "@/data/noun-image-ids.json";
 
 const adjectiveImageIdSet = new Set<string>(adjectiveImageIds);
+const nounImageIdSet = new Set<string>(nounImageIds);
 
 function ModeLabel({ question }: { question: GrammarQuestion }) {
   if (question.mode === "article") return <span>DE OF HET</span>;
@@ -56,7 +59,7 @@ export function QuestionCard({
       </p>
 
       <div className="flex items-center justify-center gap-3">
-        <WordImage key={noun.id} kind="noun" id={noun.id} label={word} />
+        {nounImageIdSet.has(noun.id) && <WordImage key={noun.id} kind="noun" id={noun.id} label={word} />}
         {question.mode === "adjective" && adjectiveImageIdSet.has(question.adjective.id) && (
           <WordImage key={question.adjective.id} kind="adjective" id={question.adjective.id} label={question.adjective.base} />
         )}
@@ -97,9 +100,9 @@ export function QuestionCard({
       {feedback !== "idle" && (
         <div className="flex flex-col items-center gap-1">
           <div className="flex gap-2">
-            <button type="button" onClick={() => void listen(speech)} className="h-10 rounded-xl border border-border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            {recordingFor(speech.text, "nl") && <button type="button" onClick={() => void listen(speech)} className="h-10 rounded-xl border border-border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
               🔊 Listen
-            </button>
+            </button>}
             {question.mode === "adjective" && (
               <button
                 type="button"

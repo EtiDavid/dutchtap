@@ -1,0 +1,416 @@
+{
+  "cards": {
+    "administration-02": {
+      "oldText": "Laat het naar me opsturen.",
+      "text": "Kunt u het naar mij opsturen?",
+      "issue": "Imperative \"Laat het naar me opsturen\" sounds like an order and is odd to say to an office.",
+      "type": "unnatural"
+    },
+    "conversation-11": {
+      "oldText": "Hij maakt zich zorgen over het verliezen van zijn sleutels.",
+      "text": "Hij is bang dat hij zijn sleutels kwijtraakt.",
+      "issue": "\"zich zorgen maken over het verliezen van\" is a word-for-word English calque; heavy nominalisation.",
+      "type": "unnatural"
+    },
+    "conversation-16": {
+      "oldText": "Zul je hulp nodig hebben?",
+      "text": "Heb je straks hulp nodig?",
+      "issue": "Dutch rarely uses zullen for a simple future question; sounds translated.",
+      "type": "unnatural"
+    },
+    "conversation-26": {
+      "oldText": "Aan jou denken doet me glimlachen.",
+      "text": "Als ik aan je denk, moet ik glimlachen.",
+      "issue": "\"doet me glimlachen\" is an English calque (makes me smile).",
+      "type": "unnatural"
+    },
+    "shopping-13": {
+      "oldText": "Twee dozijn eieren.",
+      "text": "Twee doosjes eieren, alstublieft.",
+      "issue": "Not a sentence, and Dutch shoppers don't buy eggs \"per dozijn\" (eggs are sold per 6/10/12 in doosjes).",
+      "type": "unnatural"
+    },
+    "transport-16": {
+      "oldText": "Waar zult u verblijven?",
+      "text": "Waar verblijft u?",
+      "issue": "Stilted future with zullen.",
+      "type": "unnatural"
+    },
+    "transport-31": {
+      "oldText": "Wij passeerden de bank.",
+      "text": "We liepen langs de bank.",
+      "issue": "\"passeren\" is formal; for walking past people say \"langs ... lopen\".",
+      "type": "unnatural"
+    },
+    "weather-03": {
+      "oldText": "We zullen het weer controleren.",
+      "text": "We kijken even naar het weerbericht.",
+      "issue": "\"het weer controleren\" is a calque of \"check the weather\" and is ambiguous (weer = weather / again).",
+      "type": "unnatural"
+    },
+    "work-13": {
+      "oldText": "Ik ben gewend lange uren te werken.",
+      "text": "Ik ben gewend om lange dagen te maken.",
+      "issue": "\"lange uren werken\" is an English calque.",
+      "type": "unnatural"
+    },
+    "work-131": {
+      "oldText": "Het spijt me dat te horen.",
+      "text": "Dat is vervelend om te horen.",
+      "issue": "Calque of \"I'm sorry to hear that\"; natives say it differently.",
+      "type": "unnatural"
+    },
+    "work-134": {
+      "oldText": "Vind het antwoord in de handleiding.",
+      "text": "Zoek het antwoord op in de handleiding.",
+      "issue": "Imperative \"vind\" is odd — you can't order someone to find; Dutch uses opzoeken.",
+      "type": "unnatural"
+    },
+    "work-87": {
+      "oldText": "Vind de ontbrekende documenten.",
+      "text": "Zoek de ontbrekende documenten.",
+      "issue": "Same problem: \"Vind de ontbrekende documenten\" is a calque of \"Find the missing documents\".",
+      "type": "unnatural"
+    },
+    "work-173": {
+      "oldText": "Heb je me het nieuwe ontwerp laten zien?",
+      "text": "Kun je me het nieuwe ontwerp laten zien?",
+      "issue": "Asks the listener whether THEY showed YOU the design — something you would already know. Semantically broken.",
+      "type": "error-meaning"
+    },
+    "work-208": {
+      "oldText": "Draag alstublieft de mappen voor mij.",
+      "text": "Wilt u de mappen voor mij dragen?",
+      "issue": "Bare imperative + alstublieft is stiff/rude for a request.",
+      "type": "unnatural"
+    },
+    "work-240": {
+      "oldText": "Kunt u me erdoorheen leiden?",
+      "text": "Kunt u me stap voor stap uitleggen hoe het werkt?",
+      "issue": "\"iemand erdoorheen leiden\" is a calque of \"guide me through it\".",
+      "type": "unnatural"
+    },
+    "work-243": {
+      "oldText": "Koop de treinkaart voor hem.",
+      "text": "Koop een treinkaartje voor hem.",
+      "issue": "\"treinkaart\" is not the usual word.",
+      "type": "unnatural"
+    },
+    "work-318": {
+      "oldText": "Zal je volgende week vrij zijn om te verhuizen?",
+      "text": "Ben je volgende week vrij om te helpen verhuizen?",
+      "issue": "Stilted zullen-future.",
+      "type": "unnatural"
+    },
+    "work-320": {
+      "oldText": "Laten we kansen voor vrijwilligerswerk identificeren.",
+      "text": "Laten we kijken waar we vrijwilligerswerk kunnen doen.",
+      "issue": "\"kansen identificeren\" is management-English.",
+      "type": "unnatural"
+    },
+    "work-36": {
+      "oldText": "Laten we hun stemmen laten horen.",
+      "text": "Laten we naar hun mening luisteren.",
+      "issue": "\"Laten we hun stemmen laten horen\" — double laten, calque.",
+      "type": "unnatural"
+    },
+    "work-60": {
+      "oldText": "Kom opdagen.",
+      "text": "Kom je wel opdagen?",
+      "issue": "\"Kom opdagen.\" as a standalone imperative is not something people say.",
+      "type": "unnatural"
+    },
+    "work-62": {
+      "oldText": "Jij betaalt het haar.",
+      "text": "Jij betaalt haar het geld.",
+      "issue": "\"Jij betaalt het haar\" is unnatural and ambiguous (haar = her / hair).",
+      "type": "error-meaning"
+    },
+    "work-295": {
+      "oldText": "Je hebt geen verandering aangebracht.",
+      "text": "Je hebt niets veranderd.",
+      "issue": "\"verandering aanbrengen\" + odd meaning out of context.",
+      "type": "unnatural"
+    },
+    "work-217": {
+      "oldText": "Hij is bezig met het controleren van de tijd.",
+      "text": "Hij kijkt hoe laat het is.",
+      "issue": "\"bezig met het controleren van de tijd\" is an odd, translated way to say he checks the time.",
+      "type": "unnatural"
+    },
+    "career-meetings-013": {
+      "oldText": "We zijn met alle geplande controles klaargekomen.",
+      "text": "We zijn klaar met alle geplande controles.",
+      "issue": "\"klaarkomen\" also means \"to orgasm\" in everyday Dutch — colleagues WILL laugh. Never use it for finishing work.",
+      "type": "error-meaning"
+    },
+    "career-clarification-019": {
+      "oldText": "Ik heb de term nieuw als onbekend begrepen.",
+      "text": "Ik dacht dat 'nieuw' 'onbekend' betekende.",
+      "issue": "\"Ik heb de term nieuw als onbekend begrepen\" is confusing — it's unclear what is being said.",
+      "type": "error-meaning"
+    },
+    "career-changes-003": {
+      "oldText": "Een werkende aanmelding geeft niet automatisch toegang tot alle mappen.",
+      "text": "Je kunt inloggen, maar je hebt nog geen toegang tot alle mappen.",
+      "issue": "One of ~8 \"X is niet automatisch / is nog geen Y\" aphorisms (also changes-017, changes-055, clarification-016, clarification-047, incidents-030, incidents-054, incidents-060). Nobody says these at work; they are AI-written rules, abstract and B1+.",
+      "type": "unnatural"
+    },
+    "career-remote-018": {
+      "oldText": "Ik stuur een nieuwe koppeling als deze niet werkt.",
+      "text": "Ik stuur een nieuwe link als deze niet werkt.",
+      "issue": "\"koppeling\" for a URL is purist; Dutch IT staff just say \"link\" (also remote-023, remote-024).",
+      "type": "unnatural"
+    },
+    "career-troubleshooting-042": {
+      "oldText": "De timing bewijst een verband niet.",
+      "text": "De timing bewijst geen verband.",
+      "issue": "Negation placement: \"bewijst een verband niet\" sounds off; Dutch negates the indefinite object with \"geen\".",
+      "type": "unnatural"
+    },
+    "pat-als-45": {
+      "oldText": "Ik neem zijn taken tijdelijk over als een collega afwezig is.",
+      "text": "Ik neem tijdelijk extra taken over als een collega afwezig is.",
+      "issue": "Main-clause-first rewrite broke the pronoun: \"zijn taken\" now comes before \"een collega\", so \"zijn\" points to nobody. Systemic: the auto-generated reversed als-pairs have this bug.",
+      "type": "error"
+    },
+    "pat-als-55": {
+      "oldText": "Ik verbeter die meteen als ik een fout maak.",
+      "text": "Ik verbeter een fout meteen als ik die maak.",
+      "issue": "Same reversal bug: \"die\" refers forward to \"een fout\" that hasn't been mentioned yet.",
+      "type": "error"
+    },
+    "pat-als-65": {
+      "oldText": "Ik probeer hem hardop te zeggen als ik de zin begrijp.",
+      "text": "Ik probeer de zin hardop te zeggen als ik hem begrijp.",
+      "issue": "Same reversal bug: \"hem\" refers forward to \"de zin\".",
+      "type": "error"
+    },
+    "pat-als-73": {
+      "oldText": "Ik ging fietsen als ik vroeger vrij was.",
+      "text": "Vroeger ging ik fietsen als ik vrij was.",
+      "issue": "\"vroeger\" stuck inside the als-clause sounds wrong; it belongs to the main clause.",
+      "type": "unnatural"
+    },
+    "pat-daar-17": {
+      "oldText": "Ik neem een paraplu mee, stel dat het gaat regenen.",
+      "text": "Stel dat het gaat regenen, dan neem ik een paraplu mee.",
+      "issue": "\"stel dat\" introduces a hypothetical, not a precaution. For \"in case\" Dutch uses \"voor het geval dat\".",
+      "type": "error-meaning"
+    },
+    "pat-nadat-36": {
+      "oldText": "Ik heb niets gegeten nadat ik ziek was geworden.",
+      "text": "Nadat ik ziek was geworden, heb ik weinig gegeten.",
+      "issue": "\"nadat\" means \"after (a single moment)\", not \"since (ongoing)\". The English \"since I became ill\" needs \"sinds\", and the tense combination is wrong.",
+      "type": "error-meaning"
+    },
+    "pat-inversion-35": {
+      "oldText": "Altijd neemt hij de trein van zeven uur.",
+      "text": "'s Ochtends neemt hij altijd de trein van zeven uur.",
+      "issue": "Fronting \"Altijd\" sounds odd in neutral speech; the inversion drill forces it.",
+      "type": "unnatural"
+    },
+    "pat-inversion-33": {
+      "oldText": "Nog steeds werkt de koppeling niet.",
+      "text": "Vandaag werkt de verbinding nog steeds niet.",
+      "issue": "Fronted \"Nog steeds\" is marked, and \"koppeling\" for \"connection\" is unclear.",
+      "type": "unnatural"
+    },
+    "pat-separable-36": {
+      "oldText": "Ik moet me na het werk uitloggen.",
+      "text": "Ik moet na het werk uitloggen.",
+      "issue": "\"uitloggen\" is not reflexive — \"me\" doesn't belong (compare \"zich aanmelden\", which is).",
+      "type": "error"
+    },
+    "pat-separable-141": {
+      "oldText": "Ik schrijf me uit voor de cursus.",
+      "text": "Ik schrijf me uit bij de school.",
+      "issue": "Wrong preposition: you don't \"uitschrijven voor\" a course. Natives say \"afmelden voor\" or \"uitschrijven bij/van\".",
+      "type": "error"
+    },
+    "pat-separable-93": {
+      "oldText": "Ik probeer de nieuwe functie uit te proberen.",
+      "text": "Ik wil de nieuwe functie uitproberen.",
+      "issue": "\"proberen … uit te proberen\" — a word-for-word copy of the English \"trying to try out\"; sounds clumsy.",
+      "type": "unnatural"
+    },
+    "pat-tense-13": {
+      "oldText": "Ik heb al mijn opties al overwogen.",
+      "text": "Ik heb alle opties al overwogen.",
+      "issue": "Double \"al\" (al mijn = all my; al = already) in one short sentence is clumsy.",
+      "type": "unnatural"
+    },
+    "pat-terwijl-57": {
+      "oldText": "Ik had mijn huiswerk gemaakt terwijl jij sliep.",
+      "text": "Ik heb mijn huiswerk gemaakt terwijl jij sliep.",
+      "issue": "Pluperfect \"had gemaakt\" with a terwijl-clause in the simple past mixes tenses; it needs a later reference point.",
+      "type": "unnatural"
+    },
+    "pat-zodra-19": {
+      "oldText": "Ik kan pas beginnen zodra je het bestand hebt gestuurd.",
+      "text": "Ik kan beginnen zodra je het bestand hebt gestuurd.",
+      "issue": "\"pas … zodra\" contradicts itself (only … as soon as). Natives use \"pas als\" / \"pas wanneer\". The English has the same problem.",
+      "type": "error"
+    },
+    "pat-wanneer-75": {
+      "oldText": "Wanneer ik vroeger vrij was, ging ik fietsen.",
+      "text": "Vroeger ging ik fietsen wanneer ik vrij was.",
+      "issue": "Same as pat-als-73: \"vroeger\" belongs in the main clause.",
+      "type": "unnatural"
+    },
+    "dutchnova1-0063": {
+      "oldText": "Ik heb hulp nodig met het netwerk.",
+      "text": "Ik heb hulp nodig bij het netwerk.",
+      "issue": "\"hulp nodig met\" is an English calque; Dutch uses \"bij\".",
+      "type": "unnatural"
+    },
+    "pat-als-44": {
+      "oldText": "Als een collega afwezig is, neem ik zijn taken tijdelijk over.",
+      "text": "Als een collega afwezig is, neem ik tijdelijk extra taken over.",
+      "issue": "Keep the paired ALS grammar patterns parallel after removing forward pronoun reference.",
+      "type": "pedagogy"
+    }
+  },
+  "variations": {
+    "career-meetings-016~var": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "\"klaargekomen\" again (= to orgasm). This is the variation of career-meetings-016.",
+      "type": "error-meaning"
+    },
+    "work-60~var": {
+      "oldText": "Kom morgen op tijd opdagen.",
+      "text": "Zorg dat je morgen op tijd bent.",
+      "issue": "\"Kom morgen op tijd opdagen\" — inherits the odd parent card.",
+      "type": "unnatural"
+    },
+    "pat-als-72~v01": {
+      "oldText": "Ik ging vaak naar het strand als het vroeger warm was.",
+      "text": "Vroeger ging ik vaak naar het strand als het warm was.",
+      "issue": "\"als het vroeger warm was\" reads as \"when the weather used to be warm (back then)\" — climate, not habit.",
+      "type": "error-meaning"
+    },
+    "pat-als-01~v09": {
+      "oldText": "Als ik vroeger iets niet begreep, vroeg ik altijd om hulp.",
+      "text": "Vroeger vroeg ik altijd om hulp als ik iets niet begreep.",
+      "issue": "Systemic: about 10 variation sentences put \"vroeger\" inside the als-clause (pat-als-01~v09, 02~v10, 03~v09, 60~v07, 72~v02…v09). It's understandable, but natives put \"vroeger\" in the main clause or at the front.",
+      "type": "unnatural"
+    },
+    "career-meetings-011~v04": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "Workplace variation inherited a misleading klaarkomen construction through a shared source example.",
+      "type": "error"
+    },
+    "career-meetings-012~v03": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "Workplace variation inherited a misleading klaarkomen construction through a shared source example.",
+      "type": "error"
+    },
+    "career-meetings-013~v02": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "Workplace variation inherited a misleading klaarkomen construction through a shared source example.",
+      "type": "error"
+    },
+    "career-meetings-014~v01": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "Workplace variation inherited a misleading klaarkomen construction through a shared source example.",
+      "type": "error"
+    },
+    "career-meetings-017~v10": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "Workplace variation inherited a misleading klaarkomen construction through a shared source example.",
+      "type": "error"
+    },
+    "career-meetings-018~v09": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "Workplace variation inherited a misleading klaarkomen construction through a shared source example.",
+      "type": "error"
+    },
+    "career-meetings-019~v08": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "Workplace variation inherited a misleading klaarkomen construction through a shared source example.",
+      "type": "error"
+    },
+    "career-meetings-020~v07": {
+      "oldText": "Ik ben met de gebruikerslijst klaargekomen.",
+      "text": "Ik ben klaar met de gebruikerslijst.",
+      "issue": "Workplace variation inherited a misleading klaarkomen construction through a shared source example.",
+      "type": "error"
+    }
+  },
+  "prompts": {
+    "pat-separable-179": {
+      "oldText": "Een klant staat ratelloos bij een balie met een papier. Zeg hem wat hij met de lege vakjes moet doen.",
+      "text": "Een klant weet niet wat hij met het formulier moet doen."
+    },
+    "pat-dat-35": {
+      "oldText": "Op het station staan mensen te fluisteren over de afrijtijden. Een reiziger vraagt of je iets weet. Vertel wat er onder de wachtenden rondgaat.",
+      "text": "Op het perron praten reizigers over een vertraging. Iemand vraagt wat er over de trein wordt verteld."
+    },
+    "pat-connectors-33": {
+      "oldText": "Je spreekt een cursist toe die moeite heeft met een gevorderde cursus. Zeg eerlijk wat er met de moeilijkheid gebeurt gedurende de weg.",
+      "text": "Zeg dat de cursus steeds moeilijker wordt."
+    },
+    "pat-daar-16": {
+      "oldText": "Je praat met een vriend over een luchtkasteel en vraagt wat hij zou doen met een enorme geldprijs. Neem de gebeurtenis aan voor het gedachtespel.",
+      "text": "Vraag een vriend wat hij zou doen met veel geld."
+    },
+    "pat-exceptions-16": {
+      "oldText": "Je legt een collega een nieuw beveiligingssysteem uit. Zeg welke handeling mogelijk is, met het gevolg dat uitblijft.",
+      "text": "Je legt een collega het alarmsysteem uit. De deur mag open blijven en toch klinkt er geen alarm."
+    },
+    "mx-toen-single": {
+      "oldText": "Gisteren kwam je één keer thuis en op dat moment belde je een vriend. Vertel het als een gebeurtenis uit het verleden.",
+      "text": "Je vertelt een vriend over een telefoontje van gisteren. Je kwam thuis en belde die vriend precies op dat moment. Beschrijf het tijdstip van dat telefoontje."
+    },
+    "pat-inversion-04": {
+      "oldText": "Een toerist staat ratelloos bij een station. Hij vraagt waar je reisbewijzen verkrijgt. Wijs de plek aan en begin met de plaats.",
+      "text": "Een toerist zoekt een kaartjesautomaat in het station. Jij weet waar hij terechtkan. Zeg waar hij moet zijn."
+    },
+    "pat-wanneer-53": {
+      "oldText": "Je begeleidt iemand die net is begonnen. Vraag naar de startdag van de inwerpcursus voor beginners.",
+      "text": "Een nieuwe collega begint binnenkort met werken. Vraag op welke dag de introductietraining voor nieuwe medewerkers begint."
+    }
+  },
+  "cefr": {
+    "conversation-19": "B2",
+    "work-233": "B2",
+    "work-221": "B2",
+    "work-261": "B2",
+    "work-46": "B2",
+    "work-107": "B2",
+    "work-113": "B2",
+    "career-clarification-047": "B2",
+    "career-changes-009": "B2",
+    "pat-daar-01": "C1",
+    "pat-daar-09": "C1",
+    "pat-connectors-15": "C1",
+    "pat-inversion-43": "B2",
+    "pat-tot-46": "B2",
+    "pat-exceptions-07": "B2",
+    "pat-zodra-46": "B2",
+    "pat-dat-58": "B2",
+    "pat-inversion-30": "B2"
+  },
+  "region": {
+    "career-changes-049": "be",
+    "career-meetings-037": "be",
+    "career-meetings-057": "be",
+    "career-office-051": "be",
+    "career-remote-012": "be",
+    "career-remote-014": "be",
+    "pat-exceptions-26": "be",
+    "pat-of-21": "be",
+    "pat-omdat-78": "be",
+    "dutchnova1-0010": "be",
+    "dutchnova1-0052": "be",
+    "dutchnova1-0066~v01": "be"
+  }
+}

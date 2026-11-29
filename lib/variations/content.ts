@@ -1,8 +1,11 @@
 import { communicationFor, scenarioFor } from "@/lib/practice/communication";
 import { analysisFor } from "@/lib/grammarAnalysis";
 import workplaceFamilies from "@/data/workplace-families.json";
+import audit from "@/data/editorial/audit-corrections.json";
 import grammarVariationFamilies from "@/data/grammar-variation-families.json";
 import dutchNovaFamilies from "@/data/dutchnova-1-variations.json";
+import dutchNovaExpansionA from "@/data/dutchnova-1-expansion-a.json";
+import dutchNovaExpansionB from "@/data/dutchnova-1-expansion-b.json";
 import workplaceBank from "@/data/workplace-practice-bank.json";
 import references from "@/data/dutch-variations.json";
 import practiceBank from "@/data/dutch-practice-bank.json";
@@ -123,13 +126,23 @@ const analysedGrammarFamilies: Record<string, Variation[]> = Object.fromEntries(
   }),
 );
 
-export const FAMILIES: Record<string, Variation[]> = {
+const UNPATCHED_FAMILIES: Record<string, Variation[]> = {
   ...everydayFamilies,
   ...careerFamilies,
   ...analysedGrammarFamilies,
   ...authoredGrammarFamilies,
   ...(dutchNovaFamilies as Record<string, Variation[]>),
+  ...(dutchNovaExpansionA.variations as Record<string, Variation[]>),
+  ...(dutchNovaExpansionB.variations as Record<string, Variation[]>),
 };
+/** Keep child IDs stable and replace only the reviewed text, never user progress. */
+const variationPatches = audit.variations as Record<string,{oldText:string;text:string}>;
+export const FAMILIES: Record<string,Variation[]> = Object.fromEntries(
+  Object.entries(UNPATCHED_FAMILIES).map(([id,children])=>[id,children.map(child=>{
+    const patch=variationPatches[child.id];
+    return patch ? {...child,text:patch.text} : child;
+  })]),
+);
 const byId = new Map(
   Object.values(FAMILIES)
     .flat()
@@ -156,6 +169,8 @@ export function variationCard(id: string): LCard | undefined {
         cue: v.scenario,
         variation: v.example.text,
         difficulty: "beginner",
+        cefr: "B1",
+        region: (audit.region as Record<string,"be"|"nl"|"both">)[v.id]??"both",
         vocabularyIds: [],
         image: "",
         audio: undefined,

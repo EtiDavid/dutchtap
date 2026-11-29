@@ -1,7 +1,11 @@
 import { SESSION_CARDS, type Card } from "@/lib/flashcards/engine";
+import audit from "@/data/editorial/audit-corrections.json";
+import { inferredCefr } from "./learningTags";
 import { meaningFor, scenarioFor } from "@/lib/practice/communication";
 import frCards from "@/data/fr/cards.json";
 import dutchNova from "@/data/dutchnova-1-cards.json";
+import dutchNovaExpansionA from "@/data/dutchnova-1-expansion-a.json";
+import dutchNovaExpansionB from "@/data/dutchnova-1-expansion-b.json";
 import { DEFAULT_LANG, type Lang } from "@/lib/lang";
 import { situationEnFor, situationNlFor } from "@/lib/grammarAnalysis";
 
@@ -25,6 +29,9 @@ export type LCard = {
   /** The English meaning of the variation (French cards). */
   variationEnglish?: string;
   difficulty: string;
+  /** Editorial CEFR estimate: shown as guidance, not a certified assessment. */
+  cefr?: "A2" | "B1" | "B2" | "C1";
+  region?: "be" | "nl" | "both";
   vocabularyIds: string[];
   image: string;
   imageStatus?: string;
@@ -59,7 +66,7 @@ export type FrenchCardRecord = {
   difficulty?: string;
 };
 
-const novaById = new Map(dutchNova.cards.map((entry) => [entry.id, entry]));
+const novaById = new Map([...dutchNova.cards,...dutchNovaExpansionA.cards,...dutchNovaExpansionB.cards].map((entry) => [entry.id, entry]));
 const dutchById = new Map<string, Card>(SESSION_CARDS.map((card) => [card.id, card]));
 const frenchById = new Map<string, FrenchCardRecord>(
   (frCards as FrenchCardRecord[]).map((record) => [record.id, record]),
@@ -67,24 +74,36 @@ const frenchById = new Map<string, FrenchCardRecord>(
 
 function dutchCard(card: Card): LCard {
   const nova = novaById.get(card.id);
+  const patches = audit.cards as Record<string,{oldText:string;text:string}>;
+  const patch = patches[card.id]; // Grammar aliases retain independent historical models and notes.
+  const prompt = (audit.prompts as Record<string,{oldText:string;text:string}>)[card.id];
+  const region = (audit.region as Record<string,"be"|"nl"|"both">)[card.id] ?? "both";
+  const overrideLevel = (audit.cefr as Record<string,"A2"|"B1"|"B2"|"C1">)[card.id];
+  const cefr = overrideLevel ?? inferredCefr(card.collection ?? "everyday",card.category);
+  const audioNeedsUpdating = !!patch && patch.text !== card.dutch;
   return {
     id: card.id,
     lang: "nl",
     collection: card.collection ?? "everyday",
     category: card.category,
-    text: card.dutch,
-    english: nova ? nova.scenarioEn : meaningFor(card.dutch, card.english),
-    scenario: nova ? nova.scenarioEn : situationEnFor(card.id) ?? scenarioFor(card.dutch, card.scenario),
+    text: patch?.text ?? card.dutch,
+    english: ["pat-als-44","pat-als-45"].includes(card.id) ? "I temporarily take on extra duties if a colleague is absent." : card.id === "pat-nadat-36" ? "After I became ill, I ate very little."
+      : card.id === "work-173" ? "Could you show me the new design?"
+      : card.id === "work-62" ? "You pay her the money."
+      : card.id === "pat-als-55" ? "I correct a mistake as soon as I make it."
+      : nova ? nova.scenarioEn : meaningFor(card.dutch, card.english),
+    scenario: card.id === "pat-nadat-36" ? "You ate very little after becoming ill. Say it with nadat." : nova ? nova.scenarioEn : situationEnFor(card.id) ?? scenarioFor(card.dutch, card.scenario),
     // An authored Dutch-first situation wins over an older one that gave the conjunction away.
-    scenarioNl: situationNlFor(card.id) ?? card.scenarioNl,
+    scenarioNl: prompt?.text ?? situationNlFor(card.id) ?? card.scenarioNl,
     cue: card.cue === card.scenario ? (situationEnFor(card.id) ?? card.cue) : card.cue,
     variation: card.variation,
     difficulty: card.difficulty ?? "beginner",
+    cefr, region,
     vocabularyIds: card.vocabularyIds ?? [],
     image: card.image,
     imageStatus: card.imageStatus,
-    audio: card.audio || undefined,
-    audioStatus: card.audioStatus,
+    audio: audioNeedsUpdating ? undefined : card.audio || undefined,
+    audioStatus: audioNeedsUpdating ? "not-generated" : card.audioStatus,
     adapted: card.adapted,
     originCardId: card.originCardId,
   };

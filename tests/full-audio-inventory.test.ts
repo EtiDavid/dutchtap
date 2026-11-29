@@ -16,18 +16,25 @@ describe('Full audio inventory planning', () => {
       x.lang === 'nl' && x.approved && x.id === createHash('sha256').update('nl\0' + x.text).digest('hex').slice(0, 24)
     )).toBe(true);
   });
-  it('reports zero queued credits once every authored Dutch utterance is indexed', () => {
+  it('confirms all authored Dutch audio targets are indexed after the release upload', () => {
     execFileSync('node', ['scripts/audit-all-learning-audio.mjs', '--index-only'], {
       cwd: process.cwd(), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024,
     });
     const report = JSON.parse(readFileSync('audio-export/full-coverage/audit.json', 'utf8'));
     expect(report.languages.nl.missing.uniqueUtterances).toBe(0);
     expect(report.languages.nl.missing.characters).toBe(0);
-    expect(report.languages.nl.total.uniqueUtterances).toBe(report.languages.nl.recorded.uniqueUtterances);
+    expect(report.languages.nl.total.uniqueUtterances).toBe(
+      report.languages.nl.recorded.uniqueUtterances + report.languages.nl.missing.uniqueUtterances);
     // This is a source-index completeness check. R2 availability is validated separately.
     expect(report.verificationSource).toContain('INDEX METADATA ONLY');
   });
-  it('builds deterministic, no-cost, Dutch-only recording batches', () => {
+  it('records replacements for changed sentences without reusing stale audio', () => {
+    const report=JSON.parse(execFileSync('node',['scripts/check-audio-retakes.mjs'],{
+      cwd:process.cwd(),encoding:'utf8'}));
+    expect(report.revised).toBeGreaterThan(40);
+    expect(report.replacementsNotYetRecorded).toBe(0);
+  });
+  it('creates zero new paid batches once all indexed recordings are complete', () => {
     const result = execFileSync('node', ['scripts/audit-all-learning-audio.mjs','--index-only'], {
       cwd: process.cwd(), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024
     });

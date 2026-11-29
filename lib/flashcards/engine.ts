@@ -1,10 +1,14 @@
 import rawCards from '@/data/flashcards.json';
+import audit from '@/data/editorial/audit-corrections.json';
+import { nextReview, type SrsState } from "./srs";
 import additions from '@/data/flashcard-additions.json';
 import moreAdditions from '@/data/flashcard-additions-2.json';
 import workplace from '@/data/workplace-cards.json';
 import grammarPatterns from '@/data/grammar-pattern-cards.json';
 import grammarReuseLinks from '@/data/grammar-reuse-links.json';
 import dutchNova from '@/data/dutchnova-1-cards.json';
+import dutchNovaExpansionA from '@/data/dutchnova-1-expansion-a.json';
+import dutchNovaExpansionB from '@/data/dutchnova-1-expansion-b.json';
 export type Card = typeof rawCards[number] & {
   collection?: "everyday" | "workplace" | "grammar" | "dutchnova_1";
   difficulty?: string;
@@ -18,9 +22,14 @@ export type Card = typeof rawCards[number] & {
   quizMode?: string;
   quizBlank?: { index: number; acceptedAnswers: string[]; distractors: string[] };
 };
-export const EVERYDAY_CARDS: Card[] = [...rawCards, ...additions, ...moreAdditions];
+const legacyVariationPatches = audit.variations as Record<string,{oldText:string;text:string}>;
+const reviseLegacyVariation = (card:Card):Card => {
+  const patch = legacyVariationPatches[card.id + "~var"];
+  return patch && card.variation === patch.oldText ? {...card,variation:patch.text} : card;
+};
+export const EVERYDAY_CARDS: Card[] = ([...rawCards, ...additions, ...moreAdditions] as Card[]).map(reviseLegacyVariation);
 /** Everyday plus Dutch at Work: the 1,200 sentences that have breakdowns, families and model answers. */
-export const CORE_CARDS: Card[] = [...EVERYDAY_CARDS, ...workplace] as Card[];
+export const CORE_CARDS: Card[] = [...EVERYDAY_CARDS, ...(workplace as Card[]).map(reviseLegacyVariation)];
 /** Explicit, editorially checked cross-collection grammar links.
  * Each alias resolves its content from ONE original card; there is no second
  * copy of the translated sentence/audio/image in a generated content file.
@@ -43,7 +52,7 @@ export const GRAMMAR_REUSED_CARDS: Card[] = grammarReuseLinks.map(link => {
 });
 export const GRAMMAR_CARDS: Card[] = [...grammarPatterns, ...GRAMMAR_REUSED_CARDS] as Card[];
 /** An isolated learning collection built from real-life conversation cases. Its identifiers do not reuse prior card IDs. */
-export const DUTCHNOVA_CARDS: Card[] = dutchNova.cards.map((entry) => ({
+export const DUTCHNOVA_CARDS: Card[] = [...dutchNova.cards,...dutchNovaExpansionA.cards,...dutchNovaExpansionB.cards].map((entry) => ({
   id: entry.id,
   collection: "dutchnova_1",
   category: entry.setting,
@@ -76,6 +85,8 @@ export const DEFAULT_LEVEL: Level = 'difficult';
 export type Review = {
   id: string; level: Level; masteredCount: number; seen: number;
   quizCorrect: number; quizWrong: number; quizStreak: number; updatedAt: string;
+  /** Optional for backward compatibility. Existing ratings are due for recalibration. */
+  srs?: SrsState;
 };
 export type Reviews = Record<string, Review>;
 
@@ -97,7 +108,8 @@ export function flashcardWeight(review?: Review): number {
 
 export function rateLevel(id: string, previous: Review | undefined, level: Level, now = new Date()): Review {
   const base = previous ?? newReview(id, now);
-  return { ...base, level, seen: base.seen + 1, masteredCount: base.masteredCount + (level === 'mastered' ? 1 : 0), updatedAt: now.toISOString() };
+  return { ...base, level, seen: base.seen + 1, masteredCount: base.masteredCount + (level === 'mastered' ? 1 : 0), updatedAt: now.toISOString(),
+    srs: nextReview(base.srs, level === "difficult"?"again":level === "medium"?"hard":level==="easy"?"good":"easy", now) };
 }
 
 // ---- Quiz: how often a card is drawn --------------------------------------

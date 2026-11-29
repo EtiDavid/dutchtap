@@ -4,7 +4,7 @@ import type { ProgressRecord } from "@/lib/mastery/types";
 export const progressRecordSchema = z
   .object({
     conceptKey: z.string().min(1),
-    mode: z.enum(["article", "demonstrative", "adjective"]),
+    mode: z.enum(["article", "demonstrative", "adjective", "past-tense"]),
     wordId: z.string().min(1),
     seen: z.number().int().nonnegative(),
     correct: z.number().int().nonnegative(),
@@ -48,7 +48,7 @@ export const guestMergeSchema = z.object({
 });
 
 export const sessionSummarySchema = z.object({
-  mode: z.enum(["article", "demonstrative", "adjective", "weak-review"]),
+  mode: z.enum(["article", "demonstrative", "adjective", "weak-review", "past-tense"]),
   startedAt: z.string(),
   endedAt: z.string(),
   questions: z.number().int().nonnegative(),

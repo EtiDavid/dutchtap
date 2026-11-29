@@ -1,5 +1,6 @@
 import { describe,expect,it } from "vitest";
 import exp from "@/data/editorial/grammar-als-expansion.json";
+import audited from "@/data/editorial/audit-corrections.json";
 import { cardFor } from "@/lib/content/cards";
 import { GRAMMAR_CARDS } from "@/lib/flashcards/engine";
 import { analysisFor } from "@/lib/grammarAnalysis";
@@ -15,7 +16,9 @@ describe("ALS alternative clause orders",()=>{
     expect(models[0].id).toBe("model");
     expect(models[0].text).toBe(c.text);
     expect(models[1].id).toBe("clause-order");
-    expect(models[1].text).toBe(exp[i%2===0?i+1:i-1].dutch);
+    const otherId="pat-als-"+String(20+(i%2===0?i+1:i-1)).padStart(2,"0");
+    const replacement=(audited.cards as Record<string,{text:string}>)[otherId];
+    expect(models[1].text).toBe(replacement?.text??exp[i%2===0?i+1:i-1].dutch);
     expect(c.scenario).not.toMatch(/Start with/i);
     expect(c.scenarioNl).not.toMatch(/Begin met/i);
     expect(models.map(m=>m.english)).toEqual([c.english,c.english]);

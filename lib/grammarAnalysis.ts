@@ -1,4 +1,5 @@
 import analysis from "@/data/grammar-als-analysis.json";
+import auditedGrammar from "@/data/editorial/audit-grammar-analysis.json";
 import omdatAnalysis from "@/data/grammar-omdat-analysis.json";
 import datAnalysis from "@/data/grammar-dat-analysis.json";
 import toenAnalysis from "@/data/grammar-toen-analysis.json";
@@ -79,6 +80,30 @@ export const DAAR_ANALYSIS = daarAnalysis.cards as unknown as Record<string, Ana
 export const INDIRECT_ANALYSIS = indirectAnalysis.cards as unknown as Record<string, AnalysisRecord>;
 export const RELATIVE_ANALYSIS = relativeAnalysis.cards as unknown as Record<string, AnalysisRecord>;
 /** Every authored sentence analysis, whatever its topic. Ids are unique across topics. */
+// The original source analyses remain available for provenance. Editorial changes
+// are applied atomically to the same analysis objects used by tests and the UI:
+// corrected sentence, grammar spans, model correction, and contrast must agree.
+const sourceAnalyses: Record<string, AnalysisRecord> = {
+ ...ALS_ANALYSIS,...OMDAT_ANALYSIS,...DAT_ANALYSIS,...TOEN_ANALYSIS,...WANNEER_ANALYSIS,
+ ...INVERSION_ANALYSIS,...SEPARABLE_ANALYSIS,...TENSE_ANALYSIS,...VERBS_ANALYSIS,
+ ...TOT_ANALYSIS,...TERWIJL_ANALYSIS,...VOORDAT_ANALYSIS,...NADAT_ANALYSIS,...ZODRA_ANALYSIS,
+ ...OF_ANALYSIS,...HOEWEL_ANALYSIS,...INDIRECT_ANALYSIS,...RELATIVE_ANALYSIS,
+ ...CONNECTORS_ANALYSIS,...EXCEPTIONS_ANALYSIS,...DAAR_ANALYSIS
+};
+for(const [id,patch] of Object.entries(auditedGrammar)){
+ const source=sourceAnalyses[id];
+ if(!source)throw new Error("Editorial grammar patch refers to missing analysis: "+id);
+ Object.assign(source,patch);
+ if(id==="pat-separable-36")source.sense={label:"uitloggen = log out (not reflexive)",why:"Uitloggen is a separable verb; it needs no reflexive pronoun. After moet the infinitive remains one word."};
+ if(id==="pat-separable-141")source.sense={label:"uitschrijven = deregister (split particle uit)",why:"The separable verb uitschrijven keeps the particle uit after the finite verb in a main clause."};
+ if(id==="pat-separable-93")source.sense={label:"uitproberen = try out (joined infinitive)",why:"After modal wil, the infinitive uitproberen stays joined rather than splitting into probeer uit."};
+ if(id==="pat-zodra-19")source.sense={label:"zodra = as soon as",why:"The action begins immediately after the file is sent. The perfect tense inside the subordinate clause identifies the finished event."};
+ if(id==="pat-terwijl-57")source.sense={label:"terwijl = while (simultaneous events)",why:"The perfect tense describes finishing homework during the time another person slept."};
+ if(id==="pat-inversion-33")source.sense={label:"fronted time → verb second",why:"Vandaag occupies the first position and is followed by werkt, then the subject de verbinding."};
+ if(id==="pat-inversion-35")source.sense={label:"fronted time → verb second",why:"The time phrase 's ochtends fills position one and the finite verb neemt remains second."};
+ if(id==="pat-als-73")source.alsSenseWhy="Vroeger belongs in the main clause to describe a repeated habit; als ik vrij was states when cycling happened.";
+ if(id==="pat-wanneer-75")source.sense={label:"wanneer = whenever (repeated past)",why:"Vroeger describes the repeated past period while wanneer introduces the condition for cycling."};
+}
 export const GRAMMAR_ANALYSIS: Record<string, AnalysisRecord> = { ...ALS_ANALYSIS, ...OMDAT_ANALYSIS, ...DAT_ANALYSIS, ...TOEN_ANALYSIS, ...WANNEER_ANALYSIS, ...INVERSION_ANALYSIS, ...SEPARABLE_ANALYSIS, ...TENSE_ANALYSIS, ...VERBS_ANALYSIS, ...TOT_ANALYSIS, ...TERWIJL_ANALYSIS, ...VOORDAT_ANALYSIS, ...NADAT_ANALYSIS, ...ZODRA_ANALYSIS, ...OF_ANALYSIS, ...HOEWEL_ANALYSIS, ...INDIRECT_ANALYSIS, ...RELATIVE_ANALYSIS, ...CONNECTORS_ANALYSIS, ...EXCEPTIONS_ANALYSIS, ...DAAR_ANALYSIS };
 export const analysisFor = (cardId: string): AnalysisRecord | undefined => GRAMMAR_ANALYSIS[cardId];
 /** A Dutch-first situation for cards that were written before Dutch prompts existed (including linked Everyday/Work sentences). */

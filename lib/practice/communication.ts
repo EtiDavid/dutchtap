@@ -2,6 +2,7 @@ import workplace from "@/data/workplace-communication.json";
 import dutchNova from "@/data/dutchnova-1-cards.json";
 import catalogue from "@/data/dutch-communication.json";
 import corrections from "@/data/editorial/communication-corrections.json";
+import audited from "@/data/editorial/audit-corrections.json";
 import alsExpansion from "@/data/editorial/grammar-als-expansion.json";
 import type { Lang } from "@/lib/lang";
 import { analysisFor } from "@/lib/grammarAnalysis";
@@ -32,6 +33,9 @@ export type PracticeSentence = {
   lang: Lang;
 };
 const novaById = new Map(dutchNova.cards.map(card => [card.id, card]));
+const revisedCards: Record<string,{oldText:string;text:string;issue?:string;type?:string}> = audited.cards;
+const revisedVariations: Record<string,{oldText:string;text:string;issue?:string;type?:string}> = audited.variations;
+const revised = {...revisedCards,...revisedVariations};
 const tasks: Record<string, CommunicationTask> = Object.fromEntries(
   Object.entries({ ...catalogue, ...workplace }).map(([text, task]) => [
     text,
@@ -70,6 +74,15 @@ for (let i = 0; i < alsExpansion.length; i += 2) {
       ]
     };
   }
+}
+// When a paired als-model changes, update the corresponding alternative
+// wherever it is offered. The original source catalogue remains immutable.
+const reviewedByOldText = new Map(Object.values(revisedCards).map(p=>[p.oldText,p.text]));
+for(const task of Object.values(tasks)){
+ for(const answer of task.answers){
+   if(answer.id!=="model" && reviewedByOldText.has(answer.text))
+     answer.text=reviewedByOldText.get(answer.text)!;
+ }
 }
 const minorForm = (text: string) =>
   text
@@ -121,10 +134,22 @@ export function communicationFor(card: PracticeSentence): CommunicationTask {
   const nova = card.id ? novaById.get(card.id) : undefined;
   if (nova && card.lang === 'nl') return {
     scenario: nova.scenarioEn,
-    answers: [{ id: 'model', text: nova.text, english: nova.scenarioEn, explanation: `${nova.teaching.meaningAndUsage} ${nova.teaching.grammarReason}` }],
+    answers: [{ id: 'model', text: card.text, english: card.english, explanation: revised[card.id!]
+      ? "This wording was revised for natural Dutch use. " + (revised[card.id!].issue ?? nova.teaching.grammarReason)
+      : `${nova.teaching.meaningAndUsage} ${nova.teaching.grammarReason}` }],
   };
+  const revision = card.lang === "nl" && card.id ? revised[card.id] : undefined;
+  const originalTask = revision ? tasks[revision.oldText] : undefined;
   const base =
-    card.lang === "nl" && tasks[card.text]
+    revision
+      ? { scenario: card.scenario.length > 40 ? card.scenario : (originalTask?.scenario??card.scenario),
+          answers: [{id:"model",text:card.text,english:card.english,
+            explanation: "This was revised for the intended real-life situation. " + (revision.issue || "Choose the natural Dutch phrasing and pay attention to word order and context.")},
+            ...(originalTask?.answers.filter(a=>a.id==="clause-order").map(answer=>{
+              const counterpart=Object.values(revisedCards).find(p=>p.oldText===answer.text);
+              return {...answer,text:counterpart?.text??answer.text,english:card.english};
+            })??[])] }
+      : card.lang === "nl" && tasks[card.text]
       ? {
           scenario: tasks[card.text].scenario,
           answers: tasks[card.text].answers.map((answer) => ({ ...answer })),
@@ -144,6 +169,7 @@ export function communicationFor(card: PracticeSentence): CommunicationTask {
   const contrast = analysisFor(card.id)?.contrast;
   if (
     contrast &&
+    !base.answers.some(answer=>answer.id==="clause-order") &&
     contrast.dutch !== card.text &&
     normalEnglish(contrast.english) === normalEnglish(card.english) &&
     !base.answers.some((answer) => answer.text === contrast.dutch)

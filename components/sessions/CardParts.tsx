@@ -8,6 +8,7 @@ import { withLang } from "@/lib/lang";
 import type { Speakable } from "@/lib/flashcards/useCardAudio";
 import { button } from "../flashcards/styles";
 import { VoicePicker } from "./VoicePicker";
+import { ReportSentence } from "./ReportSentence";
 
 export function CardImage({
   card,
@@ -29,6 +30,7 @@ export function CardImage({
       alt={alt}
       width={1536}
       height={1024}
+      sizes="(max-width: 480px) 100vw, 480px"
       priority={priority}
       className="aspect-[3/2] w-full object-cover"
     />
@@ -57,6 +59,10 @@ export function AudioControls({
   const novaAudioPending = card.collection === 'dutchnova_1' && !hasRecording;
   return (
     <>
+      {card.lang === "nl" && <div className="mt-4 flex flex-wrap gap-2 text-xs" aria-label="Learning level and Dutch variety">
+        {card.cefr && <span className="rounded-full bg-surface-2 px-2.5 py-1 font-semibold">Approx. {card.cefr}</span>}
+        {card.region === "be" && <span className="rounded-full bg-accent-soft px-2.5 py-1 font-semibold">🇧🇪 Common in Belgium · NL wording may differ</span>}
+      </div>}
       {card.audioStatus === "awaiting-recording" && !hasRecording && !novaAudioPending ? (
         <p className="mt-4 text-sm text-muted">
           Diederik recording awaiting installation.
@@ -127,6 +133,7 @@ export function VocabLinks({ card }: { card: LCard }) {
           ))}
         </div>
       )}
+      {card.lang === "nl" && <ReportSentence cardId={card.id} text={card.text} />}
       <Link
         href={withLang(
           words.length ? `/vocabulary?card=${card.id}` : "/vocabulary",

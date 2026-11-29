@@ -25,7 +25,8 @@ export function DailyReview({lang=DEFAULT_LANG}:{lang?:Lang}) {
   const {reviews,ready,persist,status}=useReviews(lang);
   const items=useMemo(()=>dailyCards(lang),[lang]);
   const byId=useMemo(()=>new Map(items.map(c=>[c.id,c])),[items]);
-  const overview=useMemo(()=>dailyQueue(items,reviews,8,20),[items,reviews]);
+  const [newPerDay,setNewPerDay]=useState(8);
+  const overview=useMemo(()=>dailyQueue(items,reviews,newPerDay,20),[items,reviews,newPerDay]);
   const retention=useMemo(()=>estimatedRetention(Object.values(reviews)),[reviews]);
   const [queue,setQueue]=useState<QueueItem[]|null>(null);
   const [position,setPosition]=useState(0);
@@ -72,8 +73,13 @@ export function DailyReview({lang=DEFAULT_LANG}:{lang?:Lang}) {
     <div><h1 className="text-3xl font-bold">Daily Dutch review</h1>
       <p className="mt-2 text-sm text-muted">Recall first for due cards. New sentences are shown once, then tested after other cards. Your next review dates are saved with your progress.</p></div>
     {!queue?<section className="card flex flex-col gap-4 p-6" data-testid="today-queue">
-      <h2 className="text-xl font-bold">{overview.dueTotal} due · {overview.newTotal} new</h2>
-      <p className="text-sm text-muted">This round: up to {overview.due.length} due reviews and {overview.newCards.length} new cards. Due reviews come first.</p>
+      <h2 className="text-xl font-bold">{overview.due.length} reviews · {overview.newCards.length} new today</h2>
+      <div className="flex items-center justify-between gap-2 text-sm"><span>New sentences per day</span>
+      <div className="flex gap-2" role="group" aria-label="Daily new card limit">
+        {([5,8,15] as const).map(n=><button type="button" aria-pressed={newPerDay===n}
+          className={newPerDay===n?"btn btn-primary":"btn"} key={n} onClick={()=>setNewPerDay(n)}>{n}</button>)}
+      </div></div>
+      <p className="text-sm text-muted">Your next round draws up to {overview.due.length} due reviews and {overview.newCards.length} new cards. Due reviews come first. {overview.dueTotal>20?String(overview.dueTotal-20)+" more older cards remain in the backlog; you do not have to finish them all today.":""}</p>
       {retention!==null&&<p className="text-sm">Estimated recall today: <strong>{retention}%</strong> (model estimate, not a test result).</p>}
       <button className="btn btn-primary min-h-14" onClick={begin} disabled={!overview.due.length&&!overview.newCards.length}>Start today&apos;s review →</button>
       {overview.due.length===0&&overview.newCards.length===0&&<p>All caught up! Come back when a review is due.</p>}

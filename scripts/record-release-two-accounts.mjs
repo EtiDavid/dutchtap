@@ -105,7 +105,7 @@ for(const label of order){
  if(assigned[label].length && !process.env["ELEVENLABS_API_KEY_"+label.toUpperCase()])
    throw Error("Set ELEVENLABS_API_KEY_"+label.toUpperCase()+" in .env.local. Never paste the API key into chat.");
 }
-if(leftovers.length && sampleCount===0)throw Error("Not enough character budget to cover release. Review dry-run and adjust per-account limits deliberately.");
+if(account==="both" && leftovers.length && sampleCount===0)throw Error("Not enough combined character budget to cover the release. Review dry-run and adjust per-account limits deliberately.");
 mkdirSync(audioDir,{recursive:true});
 const fingerprint=key=>createHash("sha256").update(key).digest("hex");
 const bindings=readJSON(bindingPath,{});

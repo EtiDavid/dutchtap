@@ -9,6 +9,7 @@ import { LanguageGate } from "../lang/LanguageGate";
 import { LanguageSwitch } from "../lang/LanguageSwitch";
 import { AnswerModels } from "./AnswerModels";
 import { CardImage, AudioControls } from "./CardParts";
+import { ReportSentence } from "./ReportSentence";
 import { useCardAudio } from "@/lib/flashcards/useCardAudio";
 import { cardFor } from "@/lib/content/cards";
 import { wordsForCard } from "@/lib/vocabulary";

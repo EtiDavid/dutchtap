@@ -37,7 +37,8 @@
     "grammar:release-gate": "node scripts/check-grammar-acceptance.mjs",
     "grammar:recount": "node scripts/grammar-recount.mjs --check",
     "audio:retakes": "node scripts/check-audio-retakes.mjs",
-    "audio:release:plan": "node scripts/prepare-release-audio.mjs"
+    "audio:release:plan": "node scripts/prepare-release-audio.mjs",
+    "audio:release:two": "node scripts/record-release-two-accounts.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -5,6 +5,8 @@ import workplace from '@/data/workplace-cards.json';
 import grammarPatterns from '@/data/grammar-pattern-cards.json';
 import grammarReuseLinks from '@/data/grammar-reuse-links.json';
 import dutchNova from '@/data/dutchnova-1-cards.json';
+import dutchNovaExpansionA from '@/data/dutchnova-1-expansion-a.json';
+import dutchNovaExpansionB from '@/data/dutchnova-1-expansion-b.json';
 export type Card = typeof rawCards[number] & {
   collection?: "everyday" | "workplace" | "grammar" | "dutchnova_1";
   difficulty?: string;
@@ -43,7 +45,7 @@ export const GRAMMAR_REUSED_CARDS: Card[] = grammarReuseLinks.map(link => {
 });
 export const GRAMMAR_CARDS: Card[] = [...grammarPatterns, ...GRAMMAR_REUSED_CARDS] as Card[];
 /** An isolated learning collection built from real-life conversation cases. Its identifiers do not reuse prior card IDs. */
-export const DUTCHNOVA_CARDS: Card[] = dutchNova.cards.map((entry) => ({
+export const DUTCHNOVA_CARDS: Card[] = [...dutchNova.cards,...dutchNovaExpansionA.cards,...dutchNovaExpansionB.cards].map((entry) => ({
   id: entry.id,
   collection: "dutchnova_1",
   category: entry.setting,

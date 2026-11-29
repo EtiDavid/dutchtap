@@ -40,7 +40,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "switches",
     "englishSingular": "network switch",
-    "englishPlural": "network switchs",
+    "englishPlural": "network switches",
     "category": "technology",
     "level": "A2",
     "tags": []
@@ -106,7 +106,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "IP-adressen",
     "englishSingular": "IP address",
-    "englishPlural": "IP addresss",
+    "englishPlural": "IP addresses",
     "category": "technology",
     "level": "A2",
     "tags": []
@@ -117,7 +117,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "MAC-adressen",
     "englishSingular": "MAC address",
-    "englishPlural": "MAC addresss",
+    "englishPlural": "MAC addresses",
     "category": "technology",
     "level": "A2",
     "tags": []
@@ -271,7 +271,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "processen",
     "englishSingular": "process",
-    "englishPlural": "processs",
+    "englishPlural": "processes",
     "category": "technology",
     "level": "A2",
     "tags": []
@@ -535,7 +535,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "patches",
     "englishSingular": "patch",
-    "englishPlural": "patchs",
+    "englishPlural": "patches",
     "category": "technology",
     "level": "A2",
     "tags": []
@@ -755,7 +755,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "verdiepingen",
     "englishSingular": "floor of building",
-    "englishPlural": "floor of buildings",
+    "englishPlural": "floors of a building",
     "category": "home",
     "level": "A2",
     "tags": []
@@ -898,7 +898,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "matrassen",
     "englishSingular": "mattress",
-    "englishPlural": "mattresss",
+    "englishPlural": "mattresses",
     "category": "home",
     "level": "A2",
     "tags": []
@@ -1184,7 +1184,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "gerechten",
     "englishSingular": "dish",
-    "englishPlural": "dishs",
+    "englishPlural": "dishes",
     "category": "food",
     "level": "A2",
     "tags": []
@@ -1327,7 +1327,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "puinhopen",
     "englishSingular": "mess",
-    "englishPlural": "messs",
+    "englishPlural": "messes",
     "category": "home",
     "level": "A2",
     "tags": []
@@ -1404,7 +1404,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "verhalen",
     "englishSingular": "story",
-    "englishPlural": "storys",
+    "englishPlural": "stories",
     "category": "people",
     "level": "A2",
     "tags": []
@@ -1624,7 +1624,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "strategieën",
     "englishSingular": "strategy",
-    "englishPlural": "strategys",
+    "englishPlural": "strategies",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -1635,7 +1635,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "erfenissen",
     "englishSingular": "legacy",
-    "englishPlural": "legacys",
+    "englishPlural": "legacies",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -1888,7 +1888,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "reservebatterijen",
     "englishSingular": "spare battery",
-    "englishPlural": "spare batterys",
+    "englishPlural": "spare batteries",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2020,7 +2020,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "economieën",
     "englishSingular": "economy",
-    "englishPlural": "economys",
+    "englishPlural": "economies",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2075,7 +2075,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "kwaliteiten",
     "englishSingular": "quality",
-    "englishPlural": "qualitys",
+    "englishPlural": "qualities",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2097,7 +2097,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "diversiteiten",
     "englishSingular": "diversity",
-    "englishPlural": "diversitys",
+    "englishPlural": "diversities",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2130,7 +2130,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "verantwoordelijkheden",
     "englishSingular": "responsibility",
-    "englishPlural": "responsibilitys",
+    "englishPlural": "responsibilities",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2152,7 +2152,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "theorieën",
     "englishSingular": "theory",
-    "englishPlural": "theorys",
+    "englishPlural": "theories",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2218,7 +2218,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "aanpakken",
     "englishSingular": "approach",
-    "englishPlural": "approachs",
+    "englishPlural": "approaches",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2284,7 +2284,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "successen",
     "englishSingular": "success",
-    "englishPlural": "successs",
+    "englishPlural": "successes",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2394,7 +2394,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "laboratoria",
     "englishSingular": "laboratory",
-    "englishPlural": "laboratorys",
+    "englishPlural": "laboratories",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2581,7 +2581,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "het",
     "plural": "buurtfeesten",
     "englishSingular": "neighbourhood party",
-    "englishPlural": "neighbourhood partys",
+    "englishPlural": "neighbourhood parties",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -2647,7 +2647,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "statussen",
     "englishSingular": "status",
-    "englishPlural": "statuss",
+    "englishPlural": "status",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -3065,7 +3065,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "prioriteiten",
     "englishSingular": "priority",
-    "englishPlural": "prioritys",
+    "englishPlural": "priorities",
     "category": "work",
     "level": "A2",
     "tags": []
@@ -3098,7 +3098,7 @@ export const EXTRA_NOUNS: NounEntry[] = [
     "article": "de",
     "plural": "leveringen",
     "englishSingular": "delivery",
-    "englishPlural": "deliverys",
+    "englishPlural": "deliveries",
     "category": "work",
     "level": "A2",
     "tags": []

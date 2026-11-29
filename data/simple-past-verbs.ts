@@ -1,12 +1,13 @@
 /** Explicit, reviewed simple-past forms (not generated from weak-verb heuristics). */
-export type PastVerb = { lemma: string; english: string; present:{ik:string;wij:string}; past:{singular:string;plural:string}; perfect?:string;type:string; note?:string };
+export type PastVerb = { lemma: string; english: string; present:{ik:string;hij:string;wij:string}; past:{singular:string;plural:string}; perfect?:string;type:string; note?:string };
 export const PAST_VERBS: PastVerb[] = [
   {
     "lemma": "gaan",
     "english": "to go",
     "present": {
       "ik": "ga",
-      "wij": "gaan"
+      "wij": "gaan",
+      "hij": "gaat"
     },
     "past": {
       "singular": "ging",
@@ -20,7 +21,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to be",
     "present": {
       "ik": "ben",
-      "wij": "zijn"
+      "wij": "zijn",
+      "hij": "is"
     },
     "past": {
       "singular": "was",
@@ -34,7 +36,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to have",
     "present": {
       "ik": "heb",
-      "wij": "hebben"
+      "wij": "hebben",
+      "hij": "heeft"
     },
     "past": {
       "singular": "had",
@@ -48,7 +51,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to do",
     "present": {
       "ik": "doe",
-      "wij": "doen"
+      "wij": "doen",
+      "hij": "doet"
     },
     "past": {
       "singular": "deed",
@@ -62,7 +66,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to come",
     "present": {
       "ik": "kom",
-      "wij": "komen"
+      "wij": "komen",
+      "hij": "komt"
     },
     "past": {
       "singular": "kwam",
@@ -76,7 +81,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to see",
     "present": {
       "ik": "zie",
-      "wij": "zien"
+      "wij": "zien",
+      "hij": "ziet"
     },
     "past": {
       "singular": "zag",
@@ -90,7 +96,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to read",
     "present": {
       "ik": "lees",
-      "wij": "lezen"
+      "wij": "lezen",
+      "hij": "leest"
     },
     "past": {
       "singular": "las",
@@ -104,7 +111,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to write",
     "present": {
       "ik": "schrijf",
-      "wij": "schrijven"
+      "wij": "schrijven",
+      "hij": "schrijft"
     },
     "past": {
       "singular": "schreef",
@@ -118,7 +126,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to drink",
     "present": {
       "ik": "drink",
-      "wij": "drinken"
+      "wij": "drinken",
+      "hij": "drinkt"
     },
     "past": {
       "singular": "dronk",
@@ -132,7 +141,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to eat",
     "present": {
       "ik": "eet",
-      "wij": "eten"
+      "wij": "eten",
+      "hij": "eet"
     },
     "past": {
       "singular": "at",
@@ -146,7 +156,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to walk",
     "present": {
       "ik": "loop",
-      "wij": "lopen"
+      "wij": "lopen",
+      "hij": "loopt"
     },
     "past": {
       "singular": "liep",
@@ -160,7 +171,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to cycle",
     "present": {
       "ik": "fiets",
-      "wij": "fietsen"
+      "wij": "fietsen",
+      "hij": "fietst"
     },
     "past": {
       "singular": "fietste",
@@ -174,7 +186,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to ask",
     "present": {
       "ik": "vraag",
-      "wij": "vragen"
+      "wij": "vragen",
+      "hij": "vraagt"
     },
     "past": {
       "singular": "vroeg",
@@ -188,7 +201,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to say",
     "present": {
       "ik": "zeg",
-      "wij": "zeggen"
+      "wij": "zeggen",
+      "hij": "zegt"
     },
     "past": {
       "singular": "zei",
@@ -202,7 +216,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to think",
     "present": {
       "ik": "denk",
-      "wij": "denken"
+      "wij": "denken",
+      "hij": "denkt"
     },
     "past": {
       "singular": "dacht",
@@ -216,7 +231,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to bring",
     "present": {
       "ik": "breng",
-      "wij": "brengen"
+      "wij": "brengen",
+      "hij": "brengt"
     },
     "past": {
       "singular": "bracht",
@@ -230,7 +246,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to find",
     "present": {
       "ik": "vind",
-      "wij": "vinden"
+      "wij": "vinden",
+      "hij": "vindt"
     },
     "past": {
       "singular": "vond",
@@ -244,7 +261,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to give",
     "present": {
       "ik": "geef",
-      "wij": "geven"
+      "wij": "geven",
+      "hij": "geeft"
     },
     "past": {
       "singular": "gaf",
@@ -258,7 +276,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to take",
     "present": {
       "ik": "neem",
-      "wij": "nemen"
+      "wij": "nemen",
+      "hij": "neemt"
     },
     "past": {
       "singular": "nam",
@@ -272,7 +291,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to stand",
     "present": {
       "ik": "sta",
-      "wij": "staan"
+      "wij": "staan",
+      "hij": "staat"
     },
     "past": {
       "singular": "stond",
@@ -286,7 +306,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to lie",
     "present": {
       "ik": "lig",
-      "wij": "liggen"
+      "wij": "liggen",
+      "hij": "ligt"
     },
     "past": {
       "singular": "lag",
@@ -300,7 +321,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to stay",
     "present": {
       "ik": "blijf",
-      "wij": "blijven"
+      "wij": "blijven",
+      "hij": "blijft"
     },
     "past": {
       "singular": "bleef",
@@ -314,7 +336,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to drive",
     "present": {
       "ik": "rijd",
-      "wij": "rijden"
+      "wij": "rijden",
+      "hij": "rijdt"
     },
     "past": {
       "singular": "reed",
@@ -328,7 +351,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to know",
     "present": {
       "ik": "weet",
-      "wij": "weten"
+      "wij": "weten",
+      "hij": "weet"
     },
     "past": {
       "singular": "wist",
@@ -342,7 +366,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to begin",
     "present": {
       "ik": "begin",
-      "wij": "beginnen"
+      "wij": "beginnen",
+      "hij": "begint"
     },
     "past": {
       "singular": "begon",
@@ -356,7 +381,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to help",
     "present": {
       "ik": "help",
-      "wij": "helpen"
+      "wij": "helpen",
+      "hij": "helpt"
     },
     "past": {
       "singular": "hielp",
@@ -370,7 +396,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to call",
     "present": {
       "ik": "bel",
-      "wij": "bellen"
+      "wij": "bellen",
+      "hij": "belt"
     },
     "past": {
       "singular": "belde",
@@ -384,7 +411,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to play",
     "present": {
       "ik": "speel",
-      "wij": "spelen"
+      "wij": "spelen",
+      "hij": "speelt"
     },
     "past": {
       "singular": "speelde",
@@ -398,7 +426,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to visit",
     "present": {
       "ik": "bezoek",
-      "wij": "bezoeken"
+      "wij": "bezoeken",
+      "hij": "bezoekt"
     },
     "past": {
       "singular": "bezocht",
@@ -412,7 +441,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to depart",
     "present": {
       "ik": "vertrek",
-      "wij": "vertrekken"
+      "wij": "vertrekken",
+      "hij": "vertrekt"
     },
     "past": {
       "singular": "vertrok",
@@ -426,7 +456,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to walk",
     "present": {
       "ik": "wandel",
-      "wij": "wandelen"
+      "wij": "wandelen",
+      "hij": "wandelt"
     },
     "past": {
       "singular": "wandelde",
@@ -440,7 +471,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to kayak",
     "present": {
       "ik": "kajak",
-      "wij": "kajakken"
+      "wij": "kajakken",
+      "hij": "kajakt"
     },
     "past": {
       "singular": "kajakte",
@@ -454,7 +486,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to get",
     "present": {
       "ik": "krijg",
-      "wij": "krijgen"
+      "wij": "krijgen",
+      "hij": "krijgt"
     },
     "past": {
       "singular": "kreeg",
@@ -468,7 +501,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to lose",
     "present": {
       "ik": "verlies",
-      "wij": "verliezen"
+      "wij": "verliezen",
+      "hij": "verliest"
     },
     "past": {
       "singular": "verloor",
@@ -482,7 +516,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to hold/keep",
     "present": {
       "ik": "houd",
-      "wij": "houden"
+      "wij": "houden",
+      "hij": "houdt"
     },
     "past": {
       "singular": "hield",
@@ -496,7 +531,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "can",
     "present": {
       "ik": "kan",
-      "wij": "kunnen"
+      "wij": "kunnen",
+      "hij": "kan"
     },
     "past": {
       "singular": "kon",
@@ -510,7 +546,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "may",
     "present": {
       "ik": "mag",
-      "wij": "mogen"
+      "wij": "mogen",
+      "hij": "mag"
     },
     "past": {
       "singular": "mocht",
@@ -524,7 +561,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "must",
     "present": {
       "ik": "moet",
-      "wij": "moeten"
+      "wij": "moeten",
+      "hij": "moet"
     },
     "past": {
       "singular": "moest",
@@ -538,7 +576,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "want",
     "present": {
       "ik": "wil",
-      "wij": "willen"
+      "wij": "willen",
+      "hij": "wil"
     },
     "past": {
       "singular": "wilde",
@@ -552,7 +591,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "shall",
     "present": {
       "ik": "zal",
-      "wij": "zullen"
+      "wij": "zullen",
+      "hij": "zal"
     },
     "past": {
       "singular": "zou",
@@ -566,7 +606,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to live",
     "present": {
       "ik": "woon",
-      "wij": "wonen"
+      "wij": "wonen",
+      "hij": "woont"
     },
     "past": {
       "singular": "woonde",
@@ -580,7 +621,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to travel",
     "present": {
       "ik": "reis",
-      "wij": "reizen"
+      "wij": "reizen",
+      "hij": "reist"
     },
     "past": {
       "singular": "reisde",
@@ -594,7 +636,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to move home",
     "present": {
       "ik": "verhuis",
-      "wij": "verhuizen"
+      "wij": "verhuizen",
+      "hij": "verhuist"
     },
     "past": {
       "singular": "verhuisde",
@@ -608,7 +651,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to listen",
     "present": {
       "ik": "luister",
-      "wij": "luisteren"
+      "wij": "luisteren",
+      "hij": "luistert"
     },
     "past": {
       "singular": "luisterde",
@@ -622,7 +666,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to pay",
     "present": {
       "ik": "betaal",
-      "wij": "betalen"
+      "wij": "betalen",
+      "hij": "betaalt"
     },
     "past": {
       "singular": "betaalde",
@@ -636,7 +681,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to open",
     "present": {
       "ik": "open",
-      "wij": "openen"
+      "wij": "openen",
+      "hij": "opent"
     },
     "past": {
       "singular": "opende",
@@ -650,7 +696,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to close",
     "present": {
       "ik": "sluit",
-      "wij": "sluiten"
+      "wij": "sluiten",
+      "hij": "sluit"
     },
     "past": {
       "singular": "sloot",
@@ -664,7 +711,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to forget",
     "present": {
       "ik": "vergeet",
-      "wij": "vergeten"
+      "wij": "vergeten",
+      "hij": "vergeet"
     },
     "past": {
       "singular": "vergat",
@@ -678,7 +726,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to win",
     "present": {
       "ik": "win",
-      "wij": "winnen"
+      "wij": "winnen",
+      "hij": "wint"
     },
     "past": {
       "singular": "won",
@@ -692,7 +741,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to search",
     "present": {
       "ik": "zoek",
-      "wij": "zoeken"
+      "wij": "zoeken",
+      "hij": "zoekt"
     },
     "past": {
       "singular": "zocht",
@@ -706,7 +756,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to wait",
     "present": {
       "ik": "wacht",
-      "wij": "wachten"
+      "wij": "wachten",
+      "hij": "wacht"
     },
     "past": {
       "singular": "wachtte",
@@ -720,7 +771,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to try",
     "present": {
       "ik": "probeer",
-      "wij": "proberen"
+      "wij": "proberen",
+      "hij": "probeert"
     },
     "past": {
       "singular": "probeerde",
@@ -735,7 +787,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to consider",
     "present": {
       "ik": "overweeg",
-      "wij": "overwegen"
+      "wij": "overwegen",
+      "hij": "overweegt"
     },
     "past": {
       "singular": "overwoog",
@@ -750,7 +803,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to buy",
     "present": {
       "ik": "koop",
-      "wij": "kopen"
+      "wij": "kopen",
+      "hij": "koopt"
     },
     "past": {
       "singular": "kocht",
@@ -765,7 +819,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to choose",
     "present": {
       "ik": "kies",
-      "wij": "kiezen"
+      "wij": "kiezen",
+      "hij": "kiest"
     },
     "past": {
       "singular": "koos",
@@ -780,7 +835,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to learn",
     "present": {
       "ik": "leer",
-      "wij": "leren"
+      "wij": "leren",
+      "hij": "leert"
     },
     "past": {
       "singular": "leerde",
@@ -795,7 +851,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to work",
     "present": {
       "ik": "werk",
-      "wij": "werken"
+      "wij": "werken",
+      "hij": "werkt"
     },
     "past": {
       "singular": "werkte",
@@ -810,7 +867,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to plan",
     "present": {
       "ik": "plan",
-      "wij": "plannen"
+      "wij": "plannen",
+      "hij": "plant"
     },
     "past": {
       "singular": "plande",
@@ -825,7 +883,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to cook",
     "present": {
       "ik": "kook",
-      "wij": "koken"
+      "wij": "koken",
+      "hij": "kookt"
     },
     "past": {
       "singular": "kookte",
@@ -840,7 +899,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to call out",
     "present": {
       "ik": "roep",
-      "wij": "roepen"
+      "wij": "roepen",
+      "hij": "roept"
     },
     "past": {
       "singular": "riep",
@@ -855,7 +915,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to sit",
     "present": {
       "ik": "zit",
-      "wij": "zitten"
+      "wij": "zitten",
+      "hij": "zit"
     },
     "past": {
       "singular": "zat",
@@ -870,7 +931,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to sell",
     "present": {
       "ik": "verkoop",
-      "wij": "verkopen"
+      "wij": "verkopen",
+      "hij": "verkoopt"
     },
     "past": {
       "singular": "verkocht",
@@ -885,7 +947,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to understand",
     "present": {
       "ik": "begrijp",
-      "wij": "begrijpen"
+      "wij": "begrijpen",
+      "hij": "begrijpt"
     },
     "past": {
       "singular": "begreep",
@@ -900,7 +963,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to send off",
     "present": {
       "ik": "stuur op",
-      "wij": "sturen op"
+      "wij": "sturen op",
+      "hij": "stuurt op"
     },
     "past": {
       "singular": "stuurde op",
@@ -915,7 +979,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to fill in",
     "present": {
       "ik": "vul in",
-      "wij": "vullen in"
+      "wij": "vullen in",
+      "hij": "vult in"
     },
     "past": {
       "singular": "vulde in",
@@ -930,7 +995,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to apply for",
     "present": {
       "ik": "vraag aan",
-      "wij": "vragen aan"
+      "wij": "vragen aan",
+      "hij": "vraagt aan"
     },
     "past": {
       "singular": "vroeg aan",
@@ -945,7 +1011,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to tidy up",
     "present": {
       "ik": "ruim op",
-      "wij": "ruimen op"
+      "wij": "ruimen op",
+      "hij": "ruimt op"
     },
     "past": {
       "singular": "ruimde op",
@@ -960,7 +1027,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to finish",
     "present": {
       "ik": "maak af",
-      "wij": "maken af"
+      "wij": "maken af",
+      "hij": "maakt af"
     },
     "past": {
       "singular": "maakte af",
@@ -975,7 +1043,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to sign in",
     "present": {
       "ik": "log in",
-      "wij": "loggen in"
+      "wij": "loggen in",
+      "hij": "logt in"
     },
     "past": {
       "singular": "logde in",
@@ -990,7 +1059,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to arrive",
     "present": {
       "ik": "kom aan",
-      "wij": "komen aan"
+      "wij": "komen aan",
+      "hij": "komt aan"
     },
     "past": {
       "singular": "kwam aan",
@@ -1005,7 +1075,8 @@ export const PAST_VERBS: PastVerb[] = [
     "english": "to take along",
     "present": {
       "ik": "neem mee",
-      "wij": "nemen mee"
+      "wij": "nemen mee",
+      "hij": "neemt mee"
     },
     "past": {
       "singular": "nam mee",

@@ -46,6 +46,7 @@ export function PastTenseGame() {
   const [syncMessage,setSyncMessage] = useState("");
   const [ended,setEnded] = useState(false);
   const index = useRef(0);
+  const startedAt = useRef<string>(new Date().toISOString());
   const recent = useRef<string[]>([]);
   const recordsRef = useRef<Record<string,ProgressRecord>>({});
   const totalsRef = useRef<Totals>({lifetimeScore:0,totalCorrect:0,totalWrong:0});
@@ -108,6 +109,17 @@ export function PastTenseGame() {
         createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
     }
   }
+  function finishRound() {
+    setEnded(true);
+    const questions = score.correct + score.wrong;
+    if (!accountRef.current || questions === 0) return;
+    fetch("/api/sessions", {
+      method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
+      body:JSON.stringify({ mode:"past-tense",startedAt:startedAt.current,
+        endedAt:new Date().toISOString(),questions,correct:score.correct,wrong:score.wrong,
+        scoreEarned:score.correct,accuracy:Math.round(100*score.correct/questions) }),
+    }).catch(() => { /* progress records remain available even if session history fails */ });
+  }
   const level=q?(records[q.key]?.masteryLevel??0):0;
   const overall=score.correct+score.wrong;
   const prompt=q ? `${q.person} ${q.verb.present[q.person]}` : "";
@@ -134,7 +146,7 @@ export function PastTenseGame() {
         className={`min-h-11 flex-1 rounded-lg px-3 text-sm font-semibold ${mode===item?"bg-surface text-foreground shadow-sm":"text-muted"}`}>{item==="choices"?"Show options":"Type answer"}</button>)}
     </fieldset>
     {!ready?<p role="status">Loading your verb progress…</p>:ended?
-      <section className="card p-6 text-center"><h2 className="text-xl font-bold">Round complete</h2><p className="mt-2">You answered {overall} forms with {accuracy}% accuracy.</p><button className="btn btn-primary mt-4" onClick={()=>{setScore({correct:0,wrong:0});setEnded(false);pick(recordsRef.current);}}>Start another round</button></section>
+      <section className="card p-6 text-center"><h2 className="text-xl font-bold">Round complete</h2><p className="mt-2">You answered {overall} forms with {accuracy}% accuracy.</p><button className="btn btn-primary mt-4" onClick={()=>{setScore({correct:0,wrong:0});startedAt.current=new Date().toISOString();setEnded(false);pick(recordsRef.current);}}>Start another round</button></section>
     :q?<section className="card flex flex-col gap-5 p-5" data-testid="past-tense-game">
       <p className="text-center text-sm text-muted">{q.verb.english} · {q.verb.type}</p>
       <div className="text-center"><p className="text-sm text-muted">Present tense</p><p className="mt-2 text-3xl font-bold" lang="nl-BE">{prompt}</p><p className="mt-4 text-sm text-muted">How do you say this in the simple past?</p><p className="mt-1 text-xl font-bold">{q.person} ______</p></div>
@@ -157,7 +169,7 @@ export function PastTenseGame() {
         <button type="button" onClick={()=>pick(recordsRef.current)} className="btn btn-primary mt-4 w-full min-h-12">Next verb →</button>
       </div>}
       <div className="flex justify-center"><MasteryDots level={level} label="Verb mastery" /></div>
-      <button type="button" onClick={()=>setEnded(true)} className="text-sm text-muted underline underline-offset-2">Finish round</button>
+      <button type="button" onClick={finishRound} className="text-sm text-muted underline underline-offset-2">Finish round</button>
     </section>:<p>No verbs available.</p>}
     {account&&<p className="text-xs text-muted">Progress is synced to your DutchTap account.</p>}
     {syncMessage&&<p role="alert" className="text-sm text-error">{syncMessage}</p>}

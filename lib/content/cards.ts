@@ -87,7 +87,11 @@ function dutchCard(card: Card): LCard {
     collection: card.collection ?? "everyday",
     category: card.category,
     text: patch?.text ?? card.dutch,
-    english: card.id === "pat-nadat-36" ? "After I became ill, I ate very little." : nova ? nova.scenarioEn : meaningFor(card.dutch, card.english),
+    english: card.id === "pat-nadat-36" ? "After I became ill, I ate very little."
+      : card.id === "work-173" ? "Could you show me the new design?"
+      : card.id === "work-62" ? "You pay her the money."
+      : card.id === "pat-als-55" ? "I correct a mistake as soon as I notice it."
+      : nova ? nova.scenarioEn : meaningFor(card.dutch, card.english),
     scenario: card.id === "pat-nadat-36" ? "You ate very little after becoming ill. Say it with nadat." : nova ? nova.scenarioEn : situationEnFor(card.id) ?? scenarioFor(card.dutch, card.scenario),
     // An authored Dutch-first situation wins over an older one that gave the conjunction away.
     scenarioNl: prompt?.text ?? situationNlFor(card.id) ?? card.scenarioNl,

@@ -2,6 +2,8 @@ import { SESSION_CARDS, type Card } from "@/lib/flashcards/engine";
 import { meaningFor, scenarioFor } from "@/lib/practice/communication";
 import frCards from "@/data/fr/cards.json";
 import dutchNova from "@/data/dutchnova-1-cards.json";
+import dutchNovaExpansionA from "@/data/dutchnova-1-expansion-a.json";
+import dutchNovaExpansionB from "@/data/dutchnova-1-expansion-b.json";
 import { DEFAULT_LANG, type Lang } from "@/lib/lang";
 import { situationEnFor, situationNlFor } from "@/lib/grammarAnalysis";
 
@@ -59,7 +61,7 @@ export type FrenchCardRecord = {
   difficulty?: string;
 };
 
-const novaById = new Map(dutchNova.cards.map((entry) => [entry.id, entry]));
+const novaById = new Map([...dutchNova.cards,...dutchNovaExpansionA.cards,...dutchNovaExpansionB.cards].map((entry) => [entry.id, entry]));
 const dutchById = new Map<string, Card>(SESSION_CARDS.map((card) => [card.id, card]));
 const frenchById = new Map<string, FrenchCardRecord>(
   (frCards as FrenchCardRecord[]).map((record) => [record.id, record]),

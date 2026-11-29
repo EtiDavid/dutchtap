@@ -75,6 +75,15 @@ for (let i = 0; i < alsExpansion.length; i += 2) {
     };
   }
 }
+// When a paired als-model changes, update the corresponding alternative
+// wherever it is offered. The original source catalogue remains immutable.
+const reviewedByOldText = new Map(Object.values(revisedCards).map(p=>[p.oldText,p.text]));
+for(const task of Object.values(tasks)){
+ for(const answer of task.answers){
+   if(answer.id!=="model" && reviewedByOldText.has(answer.text))
+     answer.text=reviewedByOldText.get(answer.text)!;
+ }
+}
 const minorForm = (text: string) =>
   text
     .toLocaleLowerCase("nl")

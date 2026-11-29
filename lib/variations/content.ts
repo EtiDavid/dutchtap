@@ -3,6 +3,8 @@ import { analysisFor } from "@/lib/grammarAnalysis";
 import workplaceFamilies from "@/data/workplace-families.json";
 import grammarVariationFamilies from "@/data/grammar-variation-families.json";
 import dutchNovaFamilies from "@/data/dutchnova-1-variations.json";
+import dutchNovaExpansionA from "@/data/dutchnova-1-expansion-a.json";
+import dutchNovaExpansionB from "@/data/dutchnova-1-expansion-b.json";
 import workplaceBank from "@/data/workplace-practice-bank.json";
 import references from "@/data/dutch-variations.json";
 import practiceBank from "@/data/dutch-practice-bank.json";
@@ -129,6 +131,8 @@ export const FAMILIES: Record<string, Variation[]> = {
   ...analysedGrammarFamilies,
   ...authoredGrammarFamilies,
   ...(dutchNovaFamilies as Record<string, Variation[]>),
+  ...(dutchNovaExpansionA.variations as Record<string, Variation[]>),
+  ...(dutchNovaExpansionB.variations as Record<string, Variation[]>),
 };
 const byId = new Map(
   Object.values(FAMILIES)

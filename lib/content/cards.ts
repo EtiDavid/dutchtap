@@ -1,5 +1,6 @@
 import { SESSION_CARDS, type Card } from "@/lib/flashcards/engine";
 import audit from "@/data/editorial/audit-corrections.json";
+import { inferredCefr } from "./learningTags";
 import { meaningFor, scenarioFor } from "@/lib/practice/communication";
 import frCards from "@/data/fr/cards.json";
 import dutchNova from "@/data/dutchnova-1-cards.json";
@@ -78,7 +79,7 @@ function dutchCard(card: Card): LCard {
   const prompt = (audit.prompts as Record<string,{oldText:string;text:string}>)[card.id];
   const region = (audit.region as Record<string,"be"|"nl"|"both">)[card.id] ?? "both";
   const overrideLevel = (audit.cefr as Record<string,"A2"|"B1"|"B2"|"C1">)[card.id];
-  const cefr = overrideLevel ?? (card.collection === "workplace"?"B1":card.collection === "grammar"?"B1":card.collection === "dutchnova_1"?"B1":"A2");
+  const cefr = overrideLevel ?? inferredCefr(card.collection ?? "everyday",card.category);
   const audioNeedsUpdating = !!patch && patch.text !== card.dutch;
   return {
     id: card.id,

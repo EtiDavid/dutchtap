@@ -147,7 +147,7 @@ export function inventory() {
     add(v.lemma,"past-lemma:"+v.lemma,true);
     for(const [subject,form] of Object.entries(v.present))add(subject+" "+form,"past-present:"+v.lemma,true);
     add("ik "+v.past.singular,"past-form:"+v.lemma,true);
-    add("hij "+v.past.singular,"past-form:"+v.lemma,true);
+    add("hij "+(v.past.hij??v.past.singular),"past-form:"+v.lemma,true);
     add("wij "+v.past.plural,"past-form:"+v.lemma,true);
   }
   for(const [id,prompt] of Object.entries(editorial.prompts))

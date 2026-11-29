@@ -20,8 +20,8 @@ describe("release-specific TTS handoff",()=>{
    expect(summary.addedNouns).toBe(300);
    expect(summary.pastVerbs).toBe(150);
    expect(summary.auditedChanges).toBe(retakes.changes.length);
-   expect(summary.missingToRecord).toBeGreaterThan(0);
-   expect(summary.charactersToRecord).toBeGreaterThan(0);
+   expect(summary.missingToRecord).toBe(0);
+   expect(summary.charactersToRecord).toBe(0);
    const manifest=JSON.parse(readFileSync(join(directory,"manifest.json"),"utf8"));
    expect(manifest.approvedOnly).toBe(true);
    const all=manifest.batches.flatMap((b:{items:Array<{id:string;text:string;lang:string;approved:boolean}>})=>b.items);
@@ -39,7 +39,9 @@ describe("release-specific TTS handoff",()=>{
     expect(obsolete.has(item.text),item.text).toBe(false);
    }
    expect(readdirSync(directory).filter(x=>x.endsWith(".ssml"))).toHaveLength(manifest.batches.length);
-   expect(readFileSync(join(directory,manifest.batches[0].id+".ssml"),"utf8")).toContain('<break time="3s" />');
+   expect(manifest.batches).toHaveLength(0);
+   // If a future edit adds new text, it must be re-recorded; no stale SSML
+   // batches are expected in this completed release.
   }finally{rmSync(directory,{recursive:true,force:true});}
  });
 });

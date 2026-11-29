@@ -27,6 +27,7 @@ export default function GamesPage() {
       <h2 className="text-lg font-bold">Review & explore</h2>
       <Link href="/game/weak-review" className="btn !justify-between">Review weak words <span aria-hidden>→</span></Link>
       <Link href="/grammar/path" className="btn !justify-between">A2 → B2 grammar path <span aria-hidden>→</span></Link>
+      <Link href="/reports" className="btn !justify-between">My sentence reports <span aria-hidden>→</span></Link>
       <Link href="/vocabulary" className="btn !justify-between">Vocabulary dictionary <span aria-hidden>→</span></Link>
     </section>
     <AppNav lang="nl" />

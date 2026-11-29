@@ -15,11 +15,12 @@ Use the repository's `feature/dutchnova-250-words-past-ui` branch on your own PC
 In each ElevenLabs dashboard create a new, restricted API key with **Text-to-Speech** permission. Add the values to **`.env.local` on your PC** (ignored by Git). Do **not** paste these keys into ChatGPT, GitHub issues, commit them, or upload the env file.
 
 ```dotenv
-ELEVENLABS_API_KEY_A=your_first_account_api_key
-ELEVENLABS_API_KEY_B=your_second_account_api_key
+ELEVENLABS_API_KEY=your_current_account_api_key
 ELEVENLABS_VOICE_ID=your_preferred_Dutch_voice_id
 ELEVENLABS_MODEL_ID=eleven_multilingual_v2
 ```
+
+When account B is completed, replace only `ELEVENLABS_API_KEY` with the second account's key and use `--account a`. The labels `b` and `a` identify separate credit budgets and checkpoints; they do not require separately named environment variables. You may instead configure `ELEVENLABS_API_KEY_B` and `ELEVENLABS_API_KEY_A` together, but it is optional.
 
 Choose one **native-sounding Belgian Dutch** voice in ElevenLabs' voice library and confirm that **both accounts can use the same voice ID**. An American-accented Dutch voice is not suitable for this learning app. The recording script does not read passwords.
 

@@ -30,7 +30,7 @@ export type ProgressDocument = ProgressRecord & {
 export type SessionDocument = {
   _id: ObjectId;
   userId: ObjectId;
-  mode: GameMode | "weak-review";
+  mode: GameMode | "weak-review" | "past-tense";
   startedAt: Date;
   endedAt: Date;
   questions: number;

@@ -1,5 +1,5 @@
 /** Explicit, reviewed simple-past forms (not generated from weak-verb heuristics). */
-export type PastVerb = { lemma: string; english: string; present:{ik:string;hij:string;wij:string}; past:{singular:string;plural:string}; perfect?:string;type:string; note?:string };
+export type PastVerb = { lemma: string; english: string; present:{ik:string;hij:string;wij:string}; past:{singular:string;plural:string;hij?:string}; perfect?:string;type:string; note?:string };
 export const PAST_VERBS: PastVerb[] = [
   {
     "lemma": "gaan",
@@ -1801,7 +1801,8 @@ export const PAST_VERBS: PastVerb[] = [
     },
     "past": {
       "singular": "meldde me aan",
-      "plural": "meldden ons aan"
+      "plural": "meldden ons aan",
+      "hij": "meldde zich aan"
     },
     "perfect": "aangemeld",
     "type": "separable",
@@ -1817,7 +1818,8 @@ export const PAST_VERBS: PastVerb[] = [
     },
     "past": {
       "singular": "meldde me af",
-      "plural": "meldden ons af"
+      "plural": "meldden ons af",
+      "hij": "meldde zich af"
     },
     "perfect": "afgemeld",
     "type": "separable",

@@ -7,6 +7,7 @@ const games = [
   { href:"/game/demonstrative", title:"Deze · Dit · Die · Dat", description:"Choose this or that using the same noun collection.", example:"deze server · dit netwerk" },
   { href:"/game/past", title:"Past tense", description:"Convert the present into the simple past. Show options or type.", example:"ga → ging · is → was" },
   { href:"/game/adjective", title:"Adjective endings", description:"Practise whether an adjective needs -e.", example:"een nieuw huis · de nieuwe laptop" },
+  { href:"/dictation", title:"Dictation", description:"Listen to a real recording and type the exact Dutch sentence.", example:"Luister → typ → controleer" },
 ];
 export default function GamesPage() {
   return <main className="page-pad mx-auto flex min-h-dvh max-w-lg flex-col gap-6 px-5 pt-6">
@@ -25,6 +26,7 @@ export default function GamesPage() {
     <section className="card-flat flex flex-col gap-3 p-5">
       <h2 className="text-lg font-bold">Review & explore</h2>
       <Link href="/game/weak-review" className="btn !justify-between">Review weak words <span aria-hidden>→</span></Link>
+      <Link href="/grammar/path" className="btn !justify-between">A2 → B2 grammar path <span aria-hidden>→</span></Link>
       <Link href="/vocabulary" className="btn !justify-between">Vocabulary dictionary <span aria-hidden>→</span></Link>
     </section>
     <AppNav lang="nl" />

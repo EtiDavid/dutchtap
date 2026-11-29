@@ -167,6 +167,8 @@ export function HomeScreen() {
           <p className="mt-2 text-sm text-muted">Open these when you want a specific grammar lesson, mixed practice, or a vocabulary reference.</p>
           <div className="mt-4 flex flex-col gap-3">
             <PatternTiles reviews={reviews} />
+            <ModeCard href="/grammar/path" icon="book" title="A2 → B2 grammar path" subtitle="Follow the recommended stages while keeping advanced grammar unlocked." />
+            <ModeCard href="/dictation" icon="mic" title="Listening & dictation" subtitle="Hear a recorded sentence, type it, and get objective spelling feedback." />
             <ModeCard href="/grammar/mixed" icon="puzzle" title="Mixed grammar" subtitle="Choose a natural sentence without a grammar hint." />
             <ModeCard href="/learn?topic=mixed" icon="mic" title="Think in Dutch" subtitle="Speak or write a response to a real-life situation." />
             <ModeCard href="/game/weak-review" icon="spark" title="Review weak words" subtitle="Revisit the noun patterns you found hard." />

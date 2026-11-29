@@ -35,7 +35,8 @@
     "content:audit": "node scripts/audit-learning-content.mjs",
     "content:review-check": "node scripts/audit-learning-content.mjs --require-complete",
     "grammar:release-gate": "node scripts/check-grammar-acceptance.mjs",
-    "grammar:recount": "node scripts/grammar-recount.mjs --check"
+    "grammar:recount": "node scripts/grammar-recount.mjs --check",
+    "audio:retakes": "node scripts/check-audio-retakes.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

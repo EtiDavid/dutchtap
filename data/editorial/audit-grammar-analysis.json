@@ -1,0 +1,936 @@
+{
+  "pat-als-45": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb",
+        "text": "neem"
+      },
+      {
+        "label": "object",
+        "text": "de taken van een collega"
+      },
+      {
+        "label": "adverb",
+        "text": "tijdelijk"
+      },
+      {
+        "label": "separable particle",
+        "text": "over"
+      },
+      {
+        "label": "conjunction",
+        "text": "als"
+      },
+      {
+        "label": "subject",
+        "text": "hij"
+      },
+      {
+        "label": "predicate",
+        "text": "afwezig"
+      },
+      {
+        "label": "finite verb",
+        "text": "is"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik neem de taken van een collega tijdelijk over",
+        "subject": "Ik",
+        "finite": "neem",
+        "kind": "hoofdzin",
+        "role": "main action",
+        "why": "The finite form 'neem' belongs to the main clause 'Ik neem de taken van een collega tijdelijk over'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      },
+      {
+        "text": "als hij afwezig is",
+        "subject": "hij",
+        "finite": "is",
+        "kind": "bijzin",
+        "role": "condition",
+        "why": "The finite form 'is' belongs to the dependent clause 'als hij afwezig is'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'hij' rather than a literal translation."
+      }
+    ],
+    "meaning": "If a colleague is absent, I temporarily take over his duties.",
+    "order": "The example 'pat-als-45' contrasts a main clause with the target construction. A colleague is introduced explicitly before the pronoun 'hij' refers back to him; the alternative starts with the condition and has correct inversion. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. A colleague is introduced explicitly before the pronoun 'hij' refers back to him; the alternative starts with the condition and has correct inversion.",
+    "forms": "In 'Ik neem de taken van een collega tijdelijk over', 'neem' is finite. A colleague is introduced explicitly before the pronoun 'hij' refers back to him; the alternative starts with the condition and has correct inversion.",
+    "compare": "English may permit a different order here. A colleague is introduced explicitly before the pronoun 'hij' refers back to him; the alternative starts with the condition and has correct inversion. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik neem de taken van een collega tijdelijk over als hij is afwezig.",
+        "right": "Ik neem de taken van een collega tijdelijk over als hij afwezig is.",
+        "why": "Compare the model with the incorrect word order or form. A colleague is introduced explicitly before the pronoun 'hij' refers back to him; the alternative starts with the condition and has correct inversion."
+      }
+    ],
+    "contrast": {
+      "dutch": "Als een collega afwezig is, neem ik tijdelijk zijn taken over.",
+      "english": "If a colleague is absent, I temporarily take over his duties.",
+      "note": "A colleague is introduced explicitly before the pronoun 'hij' refers back to him; the alternative starts with the condition and has correct inversion. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-als-55": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb",
+        "text": "verbeter"
+      },
+      {
+        "label": "object",
+        "text": "een fout"
+      },
+      {
+        "label": "adverb",
+        "text": "meteen"
+      },
+      {
+        "label": "conjunction",
+        "text": "als"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "object pronoun",
+        "text": "hem"
+      },
+      {
+        "label": "finite verb",
+        "text": "zie"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik verbeter een fout meteen",
+        "subject": "Ik",
+        "finite": "verbeter",
+        "kind": "hoofdzin",
+        "role": "main action",
+        "why": "The finite form 'verbeter' belongs to the main clause 'Ik verbeter een fout meteen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      },
+      {
+        "text": "als ik hem zie",
+        "subject": "ik",
+        "finite": "zie",
+        "kind": "bijzin",
+        "role": "repeated condition",
+        "why": "The finite form 'zie' belongs to the dependent clause 'als ik hem zie'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "When I spot an error, I correct it immediately.",
+    "order": "The example 'pat-als-55' contrasts a main clause with the target construction. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first.",
+    "forms": "In 'Ik verbeter een fout meteen', 'verbeter' is finite. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first.",
+    "compare": "English may permit a different order here. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik verbeter een fout meteen als ik zie hem.",
+        "right": "Ik verbeter een fout meteen als ik hem zie.",
+        "why": "Compare the model with the incorrect word order or form. The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first."
+      }
+    ],
+    "contrast": {
+      "dutch": "Als ik een fout zie, verbeter ik hem meteen.",
+      "english": "When I spot an error, I correct it immediately.",
+      "note": "The error is introduced explicitly in the first clause, while the subordinate clause uses the pronoun hem; reversed clause order correctly uses the full noun first. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-als-65": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb",
+        "text": "probeer"
+      },
+      {
+        "label": "object",
+        "text": "de zin"
+      },
+      {
+        "label": "adverb",
+        "text": "hardop"
+      },
+      {
+        "label": "te-infinitive",
+        "text": "te zeggen"
+      },
+      {
+        "label": "conjunction",
+        "text": "als"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "object pronoun",
+        "text": "hem"
+      },
+      {
+        "label": "finite verb",
+        "text": "begrijp"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik probeer de zin hardop te zeggen",
+        "subject": "Ik",
+        "finite": "probeer",
+        "kind": "hoofdzin",
+        "role": "main action",
+        "why": "The finite form 'probeer' belongs to the main clause 'Ik probeer de zin hardop te zeggen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      },
+      {
+        "text": "als ik hem begrijp",
+        "subject": "ik",
+        "finite": "begrijp",
+        "kind": "bijzin",
+        "role": "condition",
+        "why": "The finite form 'begrijp' belongs to the dependent clause 'als ik hem begrijp'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "When I understand a sentence, I try to say it aloud.",
+    "order": "The example 'pat-als-65' contrasts a main clause with the target construction. The alternate introduces the noun een zin before the pronoun hem, and placing the als-clause first leads to inversion in the following main clause. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. The alternate introduces the noun een zin before the pronoun hem, and placing the als-clause first leads to inversion in the following main clause.",
+    "forms": "In 'Ik probeer de zin hardop te zeggen', 'probeer' is finite. The alternate introduces the noun een zin before the pronoun hem, and placing the als-clause first leads to inversion in the following main clause.",
+    "compare": "English may permit a different order here. The alternate introduces the noun een zin before the pronoun hem, and placing the als-clause first leads to inversion in the following main clause. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik probeer de zin hardop te zeggen als ik begrijp hem.",
+        "right": "Ik probeer de zin hardop te zeggen als ik hem begrijp.",
+        "why": "Compare the model with the incorrect word order or form. The alternate introduces the noun een zin before the pronoun hem, and placing the als-clause first leads to inversion in the following main clause."
+      }
+    ],
+    "contrast": {
+      "dutch": "Als ik een zin begrijp, probeer ik hem hardop te zeggen.",
+      "english": "When I understand a sentence, I try to say it aloud.",
+      "note": "The alternate introduces the noun een zin before the pronoun hem, and placing the als-clause first leads to inversion in the following main clause. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-als-73": {
+    "parts": [
+      {
+        "label": "fronted time phrase",
+        "text": "Vroeger"
+      },
+      {
+        "label": "finite verb (past)",
+        "text": "ging"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "infinitive",
+        "text": "fietsen"
+      },
+      {
+        "label": "conjunction",
+        "text": "als"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "predicate",
+        "text": "vrij"
+      },
+      {
+        "label": "finite verb (past)",
+        "text": "was"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Vroeger ging ik fietsen",
+        "subject": "ik",
+        "finite": "ging",
+        "kind": "hoofdzin",
+        "role": "past habit",
+        "why": "The finite form 'ging' belongs to the main clause 'Vroeger ging ik fietsen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      },
+      {
+        "text": "als ik vrij was",
+        "subject": "ik",
+        "finite": "was",
+        "kind": "bijzin",
+        "role": "repeated past condition",
+        "why": "The finite form 'was' belongs to the dependent clause 'als ik vrij was'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "When I was free, I usually went cycling.",
+    "order": "The example 'pat-als-73' contrasts a main clause with the target construction. The original places vroeger at the front to describe the past period as a whole; the alternative starts with the condition and uses main-clause inversion. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. The original places vroeger at the front to describe the past period as a whole; the alternative starts with the condition and uses main-clause inversion.",
+    "forms": "In 'Vroeger ging ik fietsen', 'ging' is finite. The original places vroeger at the front to describe the past period as a whole; the alternative starts with the condition and uses main-clause inversion.",
+    "compare": "English may permit a different order here. The original places vroeger at the front to describe the past period as a whole; the alternative starts with the condition and uses main-clause inversion. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Vroeger ik ging fietsen als ik vrij was.",
+        "right": "Vroeger ging ik fietsen als ik vrij was.",
+        "why": "Compare the model with the incorrect word order or form. The original places vroeger at the front to describe the past period as a whole; the alternative starts with the condition and uses main-clause inversion."
+      }
+    ],
+    "contrast": {
+      "dutch": "Als ik vrij was, ging ik meestal fietsen.",
+      "english": "When I was free, I usually went cycling.",
+      "note": "The original places vroeger at the front to describe the past period as a whole; the alternative starts with the condition and uses main-clause inversion. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-daar-17": {
+    "parts": [
+      {
+        "label": "conjunction group (suppose)",
+        "text": "Stel dat"
+      },
+      {
+        "label": "subject",
+        "text": "het"
+      },
+      {
+        "label": "finite modal",
+        "text": "gaat"
+      },
+      {
+        "label": "infinitive",
+        "text": "regenen"
+      },
+      {
+        "label": "main-clause connector",
+        "text": "dan"
+      },
+      {
+        "label": "finite verb",
+        "text": "neem"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "object",
+        "text": "een paraplu"
+      },
+      {
+        "label": "separable particle",
+        "text": "mee"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Stel dat het gaat regenen",
+        "subject": "het",
+        "finite": "gaat",
+        "kind": "bijzin",
+        "role": "hypothetical assumption",
+        "why": "The finite form 'gaat' belongs to the dependent clause 'Stel dat het gaat regenen'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'het' rather than a literal translation."
+      },
+      {
+        "text": "dan neem ik een paraplu mee",
+        "subject": "ik",
+        "finite": "neem",
+        "kind": "hoofdzin",
+        "role": "hypothetical response",
+        "why": "The finite form 'neem' belongs to the main clause 'dan neem ik een paraplu mee'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "I take an umbrella in case it starts to rain.",
+    "order": "The example 'pat-daar-17' contrasts a main clause with the target construction. Stel dat introduces a hypothetical situation; voor het geval dat expresses a practical precaution, so these two constructions are related but not identical. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. Stel dat introduces a hypothetical situation; voor het geval dat expresses a practical precaution, so these two constructions are related but not identical.",
+    "forms": "In 'Stel dat het gaat regenen', 'gaat' is finite. Stel dat introduces a hypothetical situation; voor het geval dat expresses a practical precaution, so these two constructions are related but not identical.",
+    "compare": "English may permit a different order here. Stel dat introduces a hypothetical situation; voor het geval dat expresses a practical precaution, so these two constructions are related but not identical. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Stel dat het gaat regenen, dan ik neem een paraplu mee.",
+        "right": "Stel dat het gaat regenen, dan neem ik een paraplu mee.",
+        "why": "Compare the model with the incorrect word order or form. Stel dat introduces a hypothetical situation; voor het geval dat expresses a practical precaution, so these two constructions are related but not identical."
+      }
+    ],
+    "contrast": {
+      "dutch": "Ik neem een paraplu mee voor het geval dat het gaat regenen.",
+      "english": "I take an umbrella in case it starts to rain.",
+      "note": "Stel dat introduces a hypothetical situation; voor het geval dat expresses a practical precaution, so these two constructions are related but not identical. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-nadat-36": {
+    "parts": [
+      {
+        "label": "conjunction (after)",
+        "text": "Nadat"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "predicate",
+        "text": "ziek"
+      },
+      {
+        "label": "finite auxiliary",
+        "text": "was"
+      },
+      {
+        "label": "past participle",
+        "text": "geworden"
+      },
+      {
+        "label": "finite auxiliary (inverted)",
+        "text": "heb"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "object",
+        "text": "weinig"
+      },
+      {
+        "label": "past participle",
+        "text": "gegeten"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Nadat ik ziek was geworden",
+        "subject": "ik",
+        "finite": "was",
+        "kind": "bijzin",
+        "role": "earlier illness",
+        "why": "The finite form 'was' belongs to the dependent clause 'Nadat ik ziek was geworden'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      },
+      {
+        "text": "heb ik weinig gegeten",
+        "subject": "ik",
+        "finite": "heb",
+        "kind": "hoofdzin",
+        "role": "later eating",
+        "why": "The finite form 'heb' belongs to the main clause 'heb ik weinig gegeten'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "I ate little after I became ill.",
+    "order": "The example 'pat-nadat-36' contrasts a main clause with the target construction. The subordinate nadat-clause expresses an earlier completed event. When it comes first, the finite verb heb precedes the subject ik in the main clause. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. The subordinate nadat-clause expresses an earlier completed event. When it comes first, the finite verb heb precedes the subject ik in the main clause.",
+    "forms": "In 'Nadat ik ziek was geworden', 'was' is finite. The subordinate nadat-clause expresses an earlier completed event. When it comes first, the finite verb heb precedes the subject ik in the main clause.",
+    "compare": "English may permit a different order here. The subordinate nadat-clause expresses an earlier completed event. When it comes first, the finite verb heb precedes the subject ik in the main clause. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Nadat ik ziek werd, ik heb weinig gegeten.",
+        "right": "Nadat ik ziek was geworden, heb ik weinig gegeten.",
+        "why": "Compare the model with the incorrect word order or form. The subordinate nadat-clause expresses an earlier completed event. When it comes first, the finite verb heb precedes the subject ik in the main clause."
+      }
+    ],
+    "contrast": {
+      "dutch": "Ik heb weinig gegeten nadat ik ziek was geworden.",
+      "english": "I ate little after I became ill.",
+      "note": "The subordinate nadat-clause expresses an earlier completed event. When it comes first, the finite verb heb precedes the subject ik in the main clause. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-inversion-35": {
+    "parts": [
+      {
+        "label": "fronted time phrase",
+        "text": "'s Ochtends"
+      },
+      {
+        "label": "finite verb",
+        "text": "neemt"
+      },
+      {
+        "label": "subject",
+        "text": "hij"
+      },
+      {
+        "label": "frequency adverb",
+        "text": "altijd"
+      },
+      {
+        "label": "object",
+        "text": "de trein van zeven uur"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "'s Ochtends neemt hij altijd de trein van zeven uur",
+        "subject": "hij",
+        "finite": "neemt",
+        "kind": "hoofdzin",
+        "role": "habit in the mornings",
+        "why": "The finite form 'neemt' belongs to the main clause ''s Ochtends neemt hij altijd de trein van zeven uur'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'hij' rather than a literal translation."
+      }
+    ],
+    "meaning": "He always takes the seven o'clock train in the morning.",
+    "order": "The example 'pat-inversion-35' contrasts a main clause with the target construction. Fronting 's ochtends is an everyday way of focusing on the morning; without this fronting, the regular subject–verb order also works. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. Fronting 's ochtends is an everyday way of focusing on the morning; without this fronting, the regular subject–verb order also works.",
+    "forms": "In ''s Ochtends neemt hij altijd de trein van zeven uur', 'neemt' is finite. Fronting 's ochtends is an everyday way of focusing on the morning; without this fronting, the regular subject–verb order also works.",
+    "compare": "English may permit a different order here. Fronting 's ochtends is an everyday way of focusing on the morning; without this fronting, the regular subject–verb order also works. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "'s Ochtends hij neemt altijd de trein van zeven uur.",
+        "right": "'s Ochtends neemt hij altijd de trein van zeven uur.",
+        "why": "Compare the model with the incorrect word order or form. Fronting 's ochtends is an everyday way of focusing on the morning; without this fronting, the regular subject–verb order also works."
+      }
+    ],
+    "contrast": {
+      "dutch": "Hij neemt 's ochtends altijd de trein van zeven uur.",
+      "english": "He always takes the seven o'clock train in the morning.",
+      "note": "Fronting 's ochtends is an everyday way of focusing on the morning; without this fronting, the regular subject–verb order also works. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-inversion-33": {
+    "parts": [
+      {
+        "label": "fronted time phrase",
+        "text": "Vandaag"
+      },
+      {
+        "label": "finite verb",
+        "text": "werkt"
+      },
+      {
+        "label": "subject",
+        "text": "de verbinding"
+      },
+      {
+        "label": "time adverb",
+        "text": "nog steeds"
+      },
+      {
+        "label": "negation",
+        "text": "niet"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Vandaag werkt de verbinding nog steeds niet",
+        "subject": "de verbinding",
+        "finite": "werkt",
+        "kind": "hoofdzin",
+        "role": "continued connection issue",
+        "why": "The finite form 'werkt' belongs to the main clause 'Vandaag werkt de verbinding nog steeds niet'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'de verbinding' rather than a literal translation."
+      }
+    ],
+    "meaning": "The connection is still not working today.",
+    "order": "The example 'pat-inversion-33' contrasts a main clause with the target construction. Starting with Vandaag creates a natural everyday inversion example. The verb werkt remains in second position while the subject de verbinding follows it. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. Starting with Vandaag creates a natural everyday inversion example. The verb werkt remains in second position while the subject de verbinding follows it.",
+    "forms": "In 'Vandaag werkt de verbinding nog steeds niet', 'werkt' is finite. Starting with Vandaag creates a natural everyday inversion example. The verb werkt remains in second position while the subject de verbinding follows it.",
+    "compare": "English may permit a different order here. Starting with Vandaag creates a natural everyday inversion example. The verb werkt remains in second position while the subject de verbinding follows it. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Vandaag de verbinding werkt nog steeds niet.",
+        "right": "Vandaag werkt de verbinding nog steeds niet.",
+        "why": "Compare the model with the incorrect word order or form. Starting with Vandaag creates a natural everyday inversion example. The verb werkt remains in second position while the subject de verbinding follows it."
+      }
+    ],
+    "contrast": {
+      "dutch": "De verbinding werkt vandaag nog steeds niet.",
+      "english": "The connection is still not working today.",
+      "note": "Starting with Vandaag creates a natural everyday inversion example. The verb werkt remains in second position while the subject de verbinding follows it. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-separable-36": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb (modal)",
+        "text": "moet"
+      },
+      {
+        "label": "time phrase",
+        "text": "na het werk"
+      },
+      {
+        "label": "infinitive (joined)",
+        "text": "uitloggen"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik moet na het werk uitloggen",
+        "subject": "Ik",
+        "finite": "moet",
+        "kind": "hoofdzin",
+        "role": "obligation to sign out",
+        "why": "The finite form 'moet' belongs to the main clause 'Ik moet na het werk uitloggen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "After work I log out.",
+    "order": "The example 'pat-separable-36' contrasts a main clause with the target construction. Uitloggen is not reflexive; no me is required. With moet, it stays whole as an infinitive, whereas log ik uit splits in the alternative main clause. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. Uitloggen is not reflexive; no me is required. With moet, it stays whole as an infinitive, whereas log ik uit splits in the alternative main clause.",
+    "forms": "In 'Ik moet na het werk uitloggen', 'moet' is finite. Uitloggen is not reflexive; no me is required. With moet, it stays whole as an infinitive, whereas log ik uit splits in the alternative main clause.",
+    "compare": "English may permit a different order here. Uitloggen is not reflexive; no me is required. With moet, it stays whole as an infinitive, whereas log ik uit splits in the alternative main clause. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik moet me na het werk uitloggen.",
+        "right": "Ik moet na het werk uitloggen.",
+        "why": "Compare the model with the incorrect word order or form. Uitloggen is not reflexive; no me is required. With moet, it stays whole as an infinitive, whereas log ik uit splits in the alternative main clause."
+      }
+    ],
+    "contrast": {
+      "dutch": "Na het werk log ik uit.",
+      "english": "After work I log out.",
+      "note": "Uitloggen is not reflexive; no me is required. With moet, it stays whole as an infinitive, whereas log ik uit splits in the alternative main clause. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-separable-141": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb",
+        "text": "schrijf"
+      },
+      {
+        "label": "reflexive pronoun",
+        "text": "me"
+      },
+      {
+        "label": "particle (split off)",
+        "text": "uit"
+      },
+      {
+        "label": "prepositional phrase",
+        "text": "bij de school"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik schrijf me uit bij de school",
+        "subject": "Ik",
+        "finite": "schrijf",
+        "kind": "hoofdzin",
+        "role": "deregistration",
+        "why": "The finite form 'schrijf' belongs to the main clause 'Ik schrijf me uit bij de school'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "I want to deregister from the school.",
+    "order": "The example 'pat-separable-141' contrasts a main clause with the target construction. Uitschrijven splits as schrijf ... uit in a finite main clause, but stays joined after the modal wil. In this example bij de school identifies the institution. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. Uitschrijven splits as schrijf ... uit in a finite main clause, but stays joined after the modal wil. In this example bij de school identifies the institution.",
+    "forms": "In 'Ik schrijf me uit bij de school', 'schrijf' is finite. Uitschrijven splits as schrijf ... uit in a finite main clause, but stays joined after the modal wil. In this example bij de school identifies the institution.",
+    "compare": "English may permit a different order here. Uitschrijven splits as schrijf ... uit in a finite main clause, but stays joined after the modal wil. In this example bij de school identifies the institution. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik uitschrijf me bij de school.",
+        "right": "Ik schrijf me uit bij de school.",
+        "why": "Compare the model with the incorrect word order or form. Uitschrijven splits as schrijf ... uit in a finite main clause, but stays joined after the modal wil. In this example bij de school identifies the institution."
+      }
+    ],
+    "contrast": {
+      "dutch": "Ik wil me bij de school uitschrijven.",
+      "english": "I want to deregister from the school.",
+      "note": "Uitschrijven splits as schrijf ... uit in a finite main clause, but stays joined after the modal wil. In this example bij de school identifies the institution. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-separable-93": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb (modal)",
+        "text": "wil"
+      },
+      {
+        "label": "object",
+        "text": "de nieuwe functie"
+      },
+      {
+        "label": "infinitive (joined)",
+        "text": "uitproberen"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik wil de nieuwe functie uitproberen",
+        "subject": "Ik",
+        "finite": "wil",
+        "kind": "hoofdzin",
+        "role": "intention to try a feature",
+        "why": "The finite form 'wil' belongs to the main clause 'Ik wil de nieuwe functie uitproberen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "I am trying out the new feature.",
+    "order": "The example 'pat-separable-93' contrasts a main clause with the target construction. Uitproberen stays joined after a modal such as wil, but splits into probeer ... uit when it is the finite verb in the contrasting present-tense clause. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. Uitproberen stays joined after a modal such as wil, but splits into probeer ... uit when it is the finite verb in the contrasting present-tense clause.",
+    "forms": "In 'Ik wil de nieuwe functie uitproberen', 'wil' is finite. Uitproberen stays joined after a modal such as wil, but splits into probeer ... uit when it is the finite verb in the contrasting present-tense clause.",
+    "compare": "English may permit a different order here. Uitproberen stays joined after a modal such as wil, but splits into probeer ... uit when it is the finite verb in the contrasting present-tense clause. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik wil de nieuwe functie probeer uit.",
+        "right": "Ik wil de nieuwe functie uitproberen.",
+        "why": "Compare the model with the incorrect word order or form. Uitproberen stays joined after a modal such as wil, but splits into probeer ... uit when it is the finite verb in the contrasting present-tense clause."
+      }
+    ],
+    "contrast": {
+      "dutch": "Ik probeer de nieuwe functie uit.",
+      "english": "I am trying out the new feature.",
+      "note": "Uitproberen stays joined after a modal such as wil, but splits into probeer ... uit when it is the finite verb in the contrasting present-tense clause. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-tense-13": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb (auxiliary)",
+        "text": "heb"
+      },
+      {
+        "label": "object",
+        "text": "alle opties"
+      },
+      {
+        "label": "adverb (already)",
+        "text": "al"
+      },
+      {
+        "label": "past participle",
+        "text": "overwogen"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik heb alle opties al overwogen",
+        "subject": "Ik",
+        "finite": "heb",
+        "kind": "hoofdzin",
+        "role": "completed consideration",
+        "why": "The finite form 'heb' belongs to the main clause 'Ik heb alle opties al overwogen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "I am considering all the options now.",
+    "order": "The example 'pat-tense-13' contrasts a main clause with the target construction. Heb overwogen is a completed perfect-tense action. The simpler present-tense alternative expresses consideration now rather than completed consideration. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. Heb overwogen is a completed perfect-tense action. The simpler present-tense alternative expresses consideration now rather than completed consideration.",
+    "forms": "In 'Ik heb alle opties al overwogen', 'heb' is finite. Heb overwogen is a completed perfect-tense action. The simpler present-tense alternative expresses consideration now rather than completed consideration.",
+    "compare": "English may permit a different order here. Heb overwogen is a completed perfect-tense action. The simpler present-tense alternative expresses consideration now rather than completed consideration. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik heb alle opties al overwegen.",
+        "right": "Ik heb alle opties al overwogen.",
+        "why": "Compare the model with the incorrect word order or form. Heb overwogen is a completed perfect-tense action. The simpler present-tense alternative expresses consideration now rather than completed consideration."
+      }
+    ],
+    "contrast": {
+      "dutch": "Ik overweeg nu alle opties.",
+      "english": "I am considering all the options now.",
+      "note": "Heb overwogen is a completed perfect-tense action. The simpler present-tense alternative expresses consideration now rather than completed consideration. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-terwijl-57": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb (auxiliary)",
+        "text": "heb"
+      },
+      {
+        "label": "object",
+        "text": "mijn huiswerk"
+      },
+      {
+        "label": "past participle",
+        "text": "gemaakt"
+      },
+      {
+        "label": "conjunction (while)",
+        "text": "terwijl"
+      },
+      {
+        "label": "subject",
+        "text": "jij"
+      },
+      {
+        "label": "finite past verb",
+        "text": "sliep"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik heb mijn huiswerk gemaakt",
+        "subject": "Ik",
+        "finite": "heb",
+        "kind": "hoofdzin",
+        "role": "completed homework",
+        "why": "The finite form 'heb' belongs to the main clause 'Ik heb mijn huiswerk gemaakt'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      },
+      {
+        "text": "terwijl jij sliep",
+        "subject": "jij",
+        "finite": "sliep",
+        "kind": "bijzin",
+        "role": "simultaneous sleeping",
+        "why": "The finite form 'sliep' belongs to the dependent clause 'terwijl jij sliep'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'jij' rather than a literal translation."
+      }
+    ],
+    "meaning": "While you slept, I did my homework.",
+    "order": "The example 'pat-terwijl-57' contrasts a main clause with the target construction. The alternative simply places the time clause first. The main clause then inverts to heb ik, but both versions place the finite form correctly. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. The alternative simply places the time clause first. The main clause then inverts to heb ik, but both versions place the finite form correctly.",
+    "forms": "In 'Ik heb mijn huiswerk gemaakt', 'heb' is finite. The alternative simply places the time clause first. The main clause then inverts to heb ik, but both versions place the finite form correctly.",
+    "compare": "English may permit a different order here. The alternative simply places the time clause first. The main clause then inverts to heb ik, but both versions place the finite form correctly. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik heb mijn huiswerk gemaakt terwijl jij slapen.",
+        "right": "Ik heb mijn huiswerk gemaakt terwijl jij sliep.",
+        "why": "Compare the model with the incorrect word order or form. The alternative simply places the time clause first. The main clause then inverts to heb ik, but both versions place the finite form correctly."
+      }
+    ],
+    "contrast": {
+      "dutch": "Terwijl jij sliep, heb ik mijn huiswerk gemaakt.",
+      "english": "While you slept, I did my homework.",
+      "note": "The alternative simply places the time clause first. The main clause then inverts to heb ik, but both versions place the finite form correctly. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-zodra-19": {
+    "parts": [
+      {
+        "label": "subject",
+        "text": "Ik"
+      },
+      {
+        "label": "finite verb (modal)",
+        "text": "kan"
+      },
+      {
+        "label": "infinitive",
+        "text": "beginnen"
+      },
+      {
+        "label": "conjunction (as soon as)",
+        "text": "zodra"
+      },
+      {
+        "label": "subject",
+        "text": "je"
+      },
+      {
+        "label": "object",
+        "text": "het bestand"
+      },
+      {
+        "label": "finite auxiliary",
+        "text": "hebt"
+      },
+      {
+        "label": "past participle",
+        "text": "gestuurd"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Ik kan beginnen",
+        "subject": "Ik",
+        "finite": "kan",
+        "kind": "hoofdzin",
+        "role": "action that can start",
+        "why": "The finite form 'kan' belongs to the main clause 'Ik kan beginnen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'Ik' rather than a literal translation."
+      },
+      {
+        "text": "zodra je het bestand hebt gestuurd",
+        "subject": "je",
+        "finite": "hebt",
+        "kind": "bijzin",
+        "role": "triggering event",
+        "why": "The finite form 'hebt' belongs to the dependent clause 'zodra je het bestand hebt gestuurd'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'je' rather than a literal translation."
+      }
+    ],
+    "meaning": "As soon as you have sent the file, I can begin.",
+    "order": "The example 'pat-zodra-19' contrasts a main clause with the target construction. The condition is the moment a file has been sent; starting with the dependent clause makes the main clause begin with kan ik (inversion). Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. The condition is the moment a file has been sent; starting with the dependent clause makes the main clause begin with kan ik (inversion).",
+    "forms": "In 'Ik kan beginnen', 'kan' is finite. The condition is the moment a file has been sent; starting with the dependent clause makes the main clause begin with kan ik (inversion).",
+    "compare": "English may permit a different order here. The condition is the moment a file has been sent; starting with the dependent clause makes the main clause begin with kan ik (inversion). Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Ik kan beginnen zodra je hebt gestuurd het bestand.",
+        "right": "Ik kan beginnen zodra je het bestand hebt gestuurd.",
+        "why": "Compare the model with the incorrect word order or form. The condition is the moment a file has been sent; starting with the dependent clause makes the main clause begin with kan ik (inversion)."
+      }
+    ],
+    "contrast": {
+      "dutch": "Zodra je het bestand hebt gestuurd, kan ik beginnen.",
+      "english": "As soon as you have sent the file, I can begin.",
+      "note": "The condition is the moment a file has been sent; starting with the dependent clause makes the main clause begin with kan ik (inversion). The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  },
+  "pat-wanneer-75": {
+    "parts": [
+      {
+        "label": "fronted time phrase",
+        "text": "Vroeger"
+      },
+      {
+        "label": "finite past verb",
+        "text": "ging"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "infinitive",
+        "text": "fietsen"
+      },
+      {
+        "label": "conjunction (whenever)",
+        "text": "wanneer"
+      },
+      {
+        "label": "subject",
+        "text": "ik"
+      },
+      {
+        "label": "predicate",
+        "text": "vrij"
+      },
+      {
+        "label": "finite past verb",
+        "text": "was"
+      }
+    ],
+    "clauses": [
+      {
+        "text": "Vroeger ging ik fietsen",
+        "subject": "ik",
+        "finite": "ging",
+        "kind": "hoofdzin",
+        "role": "past cycling habit",
+        "why": "The finite form 'ging' belongs to the main clause 'Vroeger ging ik fietsen'. The verb-second principle determines the position of this finite form in relation to the fronted phrase or subject. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      },
+      {
+        "text": "wanneer ik vrij was",
+        "subject": "ik",
+        "finite": "was",
+        "kind": "bijzin",
+        "role": "repeated free time",
+        "why": "The finite form 'was' belongs to the dependent clause 'wanneer ik vrij was'. Pay attention to the subordinate clause word order and how its subject appears before the verbal group. This particular example also needs the correct reference of 'ik' rather than a literal translation."
+      }
+    ],
+    "meaning": "Whenever I had free time, I usually went cycling.",
+    "order": "The example 'pat-wanneer-75' contrasts a main clause with the target construction. Vroeger anchors the repeated habit in the past while wanneer introduces the repeated condition. The alternative places the condition first and inverts the following clause. Its finite verb is positioned according to whether the clause is independent, a dependent condition, or an imperative. Vroeger anchors the repeated habit in the past while wanneer introduces the repeated condition. The alternative places the condition first and inverts the following clause.",
+    "forms": "In 'Vroeger ging ik fietsen', 'ging' is finite. Vroeger anchors the repeated habit in the past while wanneer introduces the repeated condition. The alternative places the condition first and inverts the following clause.",
+    "compare": "English may permit a different order here. Vroeger anchors the repeated habit in the past while wanneer introduces the repeated condition. The alternative places the condition first and inverts the following clause. Notice that Dutch main clauses obey the verb-second rule while subordinate clauses and modal verbs follow different patterns.",
+    "mistakes": [
+      {
+        "wrong": "Vroeger ik ging fietsen wanneer ik vrij was.",
+        "right": "Vroeger ging ik fietsen wanneer ik vrij was.",
+        "why": "Compare the model with the incorrect word order or form. Vroeger anchors the repeated habit in the past while wanneer introduces the repeated condition. The alternative places the condition first and inverts the following clause."
+      }
+    ],
+    "contrast": {
+      "dutch": "Wanneer ik vrij was, ging ik meestal fietsen.",
+      "english": "Whenever I had free time, I usually went cycling.",
+      "note": "Vroeger anchors the repeated habit in the past while wanneer introduces the repeated condition. The alternative places the condition first and inverts the following clause. The resulting form remains natural Dutch for the intended real-life situation."
+    }
+  }
+}

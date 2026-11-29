@@ -194,33 +194,9 @@
     },
     "pat-daar-17": {
       "oldText": "Ik neem een paraplu mee, stel dat het gaat regenen.",
-      "text": "Ik neem een paraplu mee, voor het geval dat het gaat regenen.",
+      "text": "Stel dat het gaat regenen, dan neem ik een paraplu mee.",
       "issue": "\"stel dat\" introduces a hypothetical, not a precaution. For \"in case\" Dutch uses \"voor het geval dat\".",
       "type": "error-meaning"
-    },
-    "pat-exceptions-14": {
-      "oldText": "Zonder dat Omar de handleiding las, installeerde hij het programma.",
-      "text": "Omar installeerde het programma zonder eerst de handleiding te lezen.",
-      "issue": "\"zonder dat\" needs a different subject; with the same subject (Omar…hij) Dutch uses \"zonder … te\". The English is also odd.",
-      "type": "error"
-    },
-    "pat-exceptions-18": {
-      "oldText": "Hij werkte de hele dag door zonder dat hij pauze nam.",
-      "text": "Hij werkte de hele dag door zonder pauze te nemen.",
-      "issue": "Same-subject \"zonder dat hij\" — marked; natives use \"zonder … te\".",
-      "type": "unnatural"
-    },
-    "pat-hoewel-24": {
-      "oldText": "Bel me, hoewel het laat is.",
-      "text": "Bel me, ook al is het laat.",
-      "issue": "\"hoewel\" after an imperative sounds wrong; speakers use \"ook al\".",
-      "type": "unnatural"
-    },
-    "pat-hoewel-25": {
-      "oldText": "Kom toch binnen, hoewel we niet open zijn.",
-      "text": "Kom toch binnen, ook al zijn we niet open.",
-      "issue": "Same: imperative + hoewel.",
-      "type": "unnatural"
     },
     "pat-nadat-36": {
       "oldText": "Ik heb niets gegeten nadat ik ziek was geworden.",
@@ -236,7 +212,7 @@
     },
     "pat-inversion-33": {
       "oldText": "Nog steeds werkt de koppeling niet.",
-      "text": "De verbinding werkt nog steeds niet.",
+      "text": "Vandaag werkt de verbinding nog steeds niet.",
       "issue": "Fronted \"Nog steeds\" is marked, and \"koppeling\" for \"connection\" is unclear.",
       "type": "unnatural"
     },
@@ -248,15 +224,9 @@
     },
     "pat-separable-141": {
       "oldText": "Ik schrijf me uit voor de cursus.",
-      "text": "Ik meld me af voor de cursus.",
+      "text": "Ik schrijf me uit bij de school.",
       "issue": "Wrong preposition: you don't \"uitschrijven voor\" a course. Natives say \"afmelden voor\" or \"uitschrijven bij/van\".",
       "type": "error"
-    },
-    "pat-relative-64": {
-      "oldText": "Iets wat ik nooit vergeet, is die dag.",
-      "text": "Die dag, die vergeet ik nooit.",
-      "issue": "Grammatical, but a roundabout way to say it.",
-      "type": "unnatural"
     },
     "pat-separable-93": {
       "oldText": "Ik probeer de nieuwe functie uit te proberen.",
@@ -281,12 +251,6 @@
       "text": "Ik kan beginnen zodra je het bestand hebt gestuurd.",
       "issue": "\"pas … zodra\" contradicts itself (only … as soon as). Natives use \"pas als\" / \"pas wanneer\". The English has the same problem.",
       "type": "error"
-    },
-    "pat-zodra-23": {
-      "oldText": "Meteen bel ik de klant.",
-      "text": "Zodra ik meer weet, bel ik de klant.",
-      "issue": "Fronted \"Meteen\" with nothing before it is odd as a standalone sentence.",
-      "type": "unnatural"
     },
     "pat-wanneer-75": {
       "oldText": "Wanneer ik vroeger vrij was, ging ik fietsen.",

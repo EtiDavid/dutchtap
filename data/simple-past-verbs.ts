@@ -1085,5 +1085,1190 @@ export const PAST_VERBS: PastVerb[] = [
     "perfect": "heb meegenomen",
     "type": "separable",
     "note": "Meenemen has irregular nam and meegenomen. Mee stays separate from the finite main verb."
+  },
+  {
+    "lemma": "slapen",
+    "english": "to sleep",
+    "present": {
+      "ik": "slaap",
+      "hij": "slaapt",
+      "wij": "slapen"
+    },
+    "past": {
+      "singular": "sliep",
+      "plural": "sliepen"
+    },
+    "perfect": "geslapen",
+    "type": "irregular"
+  },
+  {
+    "lemma": "opstaan",
+    "english": "to get up",
+    "present": {
+      "ik": "sta op",
+      "hij": "staat op",
+      "wij": "staan op"
+    },
+    "past": {
+      "singular": "stond op",
+      "plural": "stonden op"
+    },
+    "perfect": "opgestaan",
+    "type": "separable"
+  },
+  {
+    "lemma": "spreken",
+    "english": "to speak",
+    "present": {
+      "ik": "spreek",
+      "hij": "spreekt",
+      "wij": "spreken"
+    },
+    "past": {
+      "singular": "sprak",
+      "plural": "spraken"
+    },
+    "perfect": "gesproken",
+    "type": "irregular"
+  },
+  {
+    "lemma": "afspreken",
+    "english": "to arrange to meet",
+    "present": {
+      "ik": "spreek af",
+      "hij": "spreekt af",
+      "wij": "spreken af"
+    },
+    "past": {
+      "singular": "sprak af",
+      "plural": "spraken af"
+    },
+    "perfect": "afgesproken",
+    "type": "separable"
+  },
+  {
+    "lemma": "kijken",
+    "english": "to look or watch",
+    "present": {
+      "ik": "kijk",
+      "hij": "kijkt",
+      "wij": "kijken"
+    },
+    "past": {
+      "singular": "keek",
+      "plural": "keken"
+    },
+    "perfect": "gekeken",
+    "type": "irregular"
+  },
+  {
+    "lemma": "horen",
+    "english": "to hear",
+    "present": {
+      "ik": "hoor",
+      "hij": "hoort",
+      "wij": "horen"
+    },
+    "past": {
+      "singular": "hoorde",
+      "plural": "hoorden"
+    },
+    "perfect": "gehoord",
+    "type": "regular"
+  },
+  {
+    "lemma": "voelen",
+    "english": "to feel",
+    "present": {
+      "ik": "voel",
+      "hij": "voelt",
+      "wij": "voelen"
+    },
+    "past": {
+      "singular": "voelde",
+      "plural": "voelden"
+    },
+    "perfect": "gevoeld",
+    "type": "regular"
+  },
+  {
+    "lemma": "ruiken",
+    "english": "to smell",
+    "present": {
+      "ik": "ruik",
+      "hij": "ruikt",
+      "wij": "ruiken"
+    },
+    "past": {
+      "singular": "rook",
+      "plural": "roken"
+    },
+    "perfect": "geroken",
+    "type": "irregular"
+  },
+  {
+    "lemma": "schijnen",
+    "english": "to shine",
+    "present": {
+      "ik": "schijn",
+      "hij": "schijnt",
+      "wij": "schijnen"
+    },
+    "past": {
+      "singular": "scheen",
+      "plural": "schenen"
+    },
+    "perfect": "geschenen",
+    "type": "irregular"
+  },
+  {
+    "lemma": "regenen",
+    "english": "to rain",
+    "present": {
+      "ik": "regen",
+      "hij": "regent",
+      "wij": "regenen"
+    },
+    "past": {
+      "singular": "regende",
+      "plural": "regenden"
+    },
+    "perfect": "geregend",
+    "type": "regular"
+  },
+  {
+    "lemma": "sneeuwen",
+    "english": "to snow",
+    "present": {
+      "ik": "sneeuw",
+      "hij": "sneeuwt",
+      "wij": "sneeuwen"
+    },
+    "past": {
+      "singular": "sneeuwde",
+      "plural": "sneeuwden"
+    },
+    "perfect": "gesneeuwd",
+    "type": "regular"
+  },
+  {
+    "lemma": "stormen",
+    "english": "to storm",
+    "present": {
+      "ik": "storm",
+      "hij": "stormt",
+      "wij": "stormen"
+    },
+    "past": {
+      "singular": "stormde",
+      "plural": "stormden"
+    },
+    "perfect": "gestormd",
+    "type": "regular"
+  },
+  {
+    "lemma": "vallen",
+    "english": "to fall",
+    "present": {
+      "ik": "val",
+      "hij": "valt",
+      "wij": "vallen"
+    },
+    "past": {
+      "singular": "viel",
+      "plural": "vielen"
+    },
+    "perfect": "gevallen",
+    "type": "irregular"
+  },
+  {
+    "lemma": "opvallen",
+    "english": "to stand out",
+    "present": {
+      "ik": "val op",
+      "hij": "valt op",
+      "wij": "vallen op"
+    },
+    "past": {
+      "singular": "viel op",
+      "plural": "vielen op"
+    },
+    "perfect": "opgevallen",
+    "type": "separable"
+  },
+  {
+    "lemma": "onthouden",
+    "english": "to remember",
+    "present": {
+      "ik": "onthoud",
+      "hij": "onthoudt",
+      "wij": "onthouden"
+    },
+    "past": {
+      "singular": "onthield",
+      "plural": "onthielden"
+    },
+    "perfect": "onthouden",
+    "type": "irregular"
+  },
+  {
+    "lemma": "ontmoeten",
+    "english": "to meet",
+    "present": {
+      "ik": "ontmoet",
+      "hij": "ontmoet",
+      "wij": "ontmoeten"
+    },
+    "past": {
+      "singular": "ontmoette",
+      "plural": "ontmoetten"
+    },
+    "perfect": "ontmoet",
+    "type": "regular"
+  },
+  {
+    "lemma": "laten",
+    "english": "to let or allow",
+    "present": {
+      "ik": "laat",
+      "hij": "laat",
+      "wij": "laten"
+    },
+    "past": {
+      "singular": "liet",
+      "plural": "lieten"
+    },
+    "perfect": "gelaten",
+    "type": "irregular"
+  },
+  {
+    "lemma": "maken",
+    "english": "to make",
+    "present": {
+      "ik": "maak",
+      "hij": "maakt",
+      "wij": "maken"
+    },
+    "past": {
+      "singular": "maakte",
+      "plural": "maakten"
+    },
+    "perfect": "gemaakt",
+    "type": "regular"
+  },
+  {
+    "lemma": "bewegen",
+    "english": "to move",
+    "present": {
+      "ik": "beweeg",
+      "hij": "beweegt",
+      "wij": "bewegen"
+    },
+    "past": {
+      "singular": "bewoog",
+      "plural": "bewogen"
+    },
+    "perfect": "bewogen",
+    "type": "irregular"
+  },
+  {
+    "lemma": "gebruiken",
+    "english": "to use",
+    "present": {
+      "ik": "gebruik",
+      "hij": "gebruikt",
+      "wij": "gebruiken"
+    },
+    "past": {
+      "singular": "gebruikte",
+      "plural": "gebruikten"
+    },
+    "perfect": "gebruikt",
+    "type": "regular"
+  },
+  {
+    "lemma": "vertellen",
+    "english": "to tell",
+    "present": {
+      "ik": "vertel",
+      "hij": "vertelt",
+      "wij": "vertellen"
+    },
+    "past": {
+      "singular": "vertelde",
+      "plural": "vertelden"
+    },
+    "perfect": "verteld",
+    "type": "regular"
+  },
+  {
+    "lemma": "uitleggen",
+    "english": "to explain",
+    "present": {
+      "ik": "leg uit",
+      "hij": "legt uit",
+      "wij": "leggen uit"
+    },
+    "past": {
+      "singular": "legde uit",
+      "plural": "legden uit"
+    },
+    "perfect": "uitgelegd",
+    "type": "separable"
+  },
+  {
+    "lemma": "beantwoorden",
+    "english": "to answer a question",
+    "present": {
+      "ik": "beantwoord",
+      "hij": "beantwoordt",
+      "wij": "beantwoorden"
+    },
+    "past": {
+      "singular": "beantwoordde",
+      "plural": "beantwoordden"
+    },
+    "perfect": "beantwoord",
+    "type": "regular"
+  },
+  {
+    "lemma": "antwoorden",
+    "english": "to answer",
+    "present": {
+      "ik": "antwoord",
+      "hij": "antwoordt",
+      "wij": "antwoorden"
+    },
+    "past": {
+      "singular": "antwoordde",
+      "plural": "antwoordden"
+    },
+    "perfect": "geantwoord",
+    "type": "regular"
+  },
+  {
+    "lemma": "studeren",
+    "english": "to study",
+    "present": {
+      "ik": "studeer",
+      "hij": "studeert",
+      "wij": "studeren"
+    },
+    "past": {
+      "singular": "studeerde",
+      "plural": "studeerden"
+    },
+    "perfect": "gestudeerd",
+    "type": "regular"
+  },
+  {
+    "lemma": "oefenen",
+    "english": "to practise",
+    "present": {
+      "ik": "oefen",
+      "hij": "oefent",
+      "wij": "oefenen"
+    },
+    "past": {
+      "singular": "oefende",
+      "plural": "oefenden"
+    },
+    "perfect": "geoefend",
+    "type": "regular"
+  },
+  {
+    "lemma": "herhalen",
+    "english": "to repeat",
+    "present": {
+      "ik": "herhaal",
+      "hij": "herhaalt",
+      "wij": "herhalen"
+    },
+    "past": {
+      "singular": "herhaalde",
+      "plural": "herhaalden"
+    },
+    "perfect": "herhaald",
+    "type": "regular"
+  },
+  {
+    "lemma": "verbeteren",
+    "english": "to improve or correct",
+    "present": {
+      "ik": "verbeter",
+      "hij": "verbetert",
+      "wij": "verbeteren"
+    },
+    "past": {
+      "singular": "verbeterde",
+      "plural": "verbeterden"
+    },
+    "perfect": "verbeterd",
+    "type": "regular"
+  },
+  {
+    "lemma": "controleren",
+    "english": "to check",
+    "present": {
+      "ik": "controleer",
+      "hij": "controleert",
+      "wij": "controleren"
+    },
+    "past": {
+      "singular": "controleerde",
+      "plural": "controleerden"
+    },
+    "perfect": "gecontroleerd",
+    "type": "regular"
+  },
+  {
+    "lemma": "bestellen",
+    "english": "to order",
+    "present": {
+      "ik": "bestel",
+      "hij": "bestelt",
+      "wij": "bestellen"
+    },
+    "past": {
+      "singular": "bestelde",
+      "plural": "bestelden"
+    },
+    "perfect": "besteld",
+    "type": "regular"
+  },
+  {
+    "lemma": "bezorgen",
+    "english": "to deliver",
+    "present": {
+      "ik": "bezorg",
+      "hij": "bezorgt",
+      "wij": "bezorgen"
+    },
+    "past": {
+      "singular": "bezorgde",
+      "plural": "bezorgden"
+    },
+    "perfect": "bezorgd",
+    "type": "regular"
+  },
+  {
+    "lemma": "leveren",
+    "english": "to deliver or supply",
+    "present": {
+      "ik": "lever",
+      "hij": "levert",
+      "wij": "leveren"
+    },
+    "past": {
+      "singular": "leverde",
+      "plural": "leverden"
+    },
+    "perfect": "geleverd",
+    "type": "regular"
+  },
+  {
+    "lemma": "ontvangen",
+    "english": "to receive",
+    "present": {
+      "ik": "ontvang",
+      "hij": "ontvangt",
+      "wij": "ontvangen"
+    },
+    "past": {
+      "singular": "ontving",
+      "plural": "ontvingen"
+    },
+    "perfect": "ontvangen",
+    "type": "irregular"
+  },
+  {
+    "lemma": "sturen",
+    "english": "to send",
+    "present": {
+      "ik": "stuur",
+      "hij": "stuurt",
+      "wij": "sturen"
+    },
+    "past": {
+      "singular": "stuurde",
+      "plural": "stuurden"
+    },
+    "perfect": "gestuurd",
+    "type": "regular"
+  },
+  {
+    "lemma": "mailen",
+    "english": "to email",
+    "present": {
+      "ik": "mail",
+      "hij": "mailt",
+      "wij": "mailen"
+    },
+    "past": {
+      "singular": "mailde",
+      "plural": "mailden"
+    },
+    "perfect": "gemaild",
+    "type": "regular"
+  },
+  {
+    "lemma": "printen",
+    "english": "to print",
+    "present": {
+      "ik": "print",
+      "hij": "print",
+      "wij": "printen"
+    },
+    "past": {
+      "singular": "printte",
+      "plural": "printten"
+    },
+    "perfect": "geprint",
+    "type": "regular"
+  },
+  {
+    "lemma": "opslaan",
+    "english": "to save a file",
+    "present": {
+      "ik": "sla op",
+      "hij": "slaat op",
+      "wij": "slaan op"
+    },
+    "past": {
+      "singular": "sloeg op",
+      "plural": "sloegen op"
+    },
+    "perfect": "opgeslagen",
+    "type": "separable"
+  },
+  {
+    "lemma": "verwijderen",
+    "english": "to remove or delete",
+    "present": {
+      "ik": "verwijder",
+      "hij": "verwijdert",
+      "wij": "verwijderen"
+    },
+    "past": {
+      "singular": "verwijderde",
+      "plural": "verwijderden"
+    },
+    "perfect": "verwijderd",
+    "type": "regular"
+  },
+  {
+    "lemma": "downloaden",
+    "english": "to download",
+    "present": {
+      "ik": "download",
+      "hij": "downloadt",
+      "wij": "downloaden"
+    },
+    "past": {
+      "singular": "downloadde",
+      "plural": "downloadden"
+    },
+    "perfect": "gedownload",
+    "type": "regular"
+  },
+  {
+    "lemma": "uploaden",
+    "english": "to upload",
+    "present": {
+      "ik": "upload",
+      "hij": "uploadt",
+      "wij": "uploaden"
+    },
+    "past": {
+      "singular": "uploadde",
+      "plural": "uploadden"
+    },
+    "perfect": "geüpload",
+    "type": "regular"
+  },
+  {
+    "lemma": "installeren",
+    "english": "to install",
+    "present": {
+      "ik": "installeer",
+      "hij": "installeert",
+      "wij": "installeren"
+    },
+    "past": {
+      "singular": "installeerde",
+      "plural": "installeerden"
+    },
+    "perfect": "geïnstalleerd",
+    "type": "regular"
+  },
+  {
+    "lemma": "configureren",
+    "english": "to configure",
+    "present": {
+      "ik": "configureer",
+      "hij": "configureert",
+      "wij": "configureren"
+    },
+    "past": {
+      "singular": "configureerde",
+      "plural": "configureerden"
+    },
+    "perfect": "geconfigureerd",
+    "type": "regular"
+  },
+  {
+    "lemma": "testen",
+    "english": "to test",
+    "present": {
+      "ik": "test",
+      "hij": "test",
+      "wij": "testen"
+    },
+    "past": {
+      "singular": "testte",
+      "plural": "testten"
+    },
+    "perfect": "getest",
+    "type": "regular"
+  },
+  {
+    "lemma": "herstarten",
+    "english": "to restart",
+    "present": {
+      "ik": "herstart",
+      "hij": "herstart",
+      "wij": "herstarten"
+    },
+    "past": {
+      "singular": "herstartte",
+      "plural": "herstartten"
+    },
+    "perfect": "herstart",
+    "type": "regular"
+  },
+  {
+    "lemma": "opstarten",
+    "english": "to boot up",
+    "present": {
+      "ik": "start op",
+      "hij": "start op",
+      "wij": "starten op"
+    },
+    "past": {
+      "singular": "startte op",
+      "plural": "startten op"
+    },
+    "perfect": "opgestart",
+    "type": "separable"
+  },
+  {
+    "lemma": "uitzetten",
+    "english": "to turn off",
+    "present": {
+      "ik": "zet uit",
+      "hij": "zet uit",
+      "wij": "zetten uit"
+    },
+    "past": {
+      "singular": "zette uit",
+      "plural": "zetten uit"
+    },
+    "perfect": "uitgezet",
+    "type": "separable"
+  },
+  {
+    "lemma": "aanzetten",
+    "english": "to turn on",
+    "present": {
+      "ik": "zet aan",
+      "hij": "zet aan",
+      "wij": "zetten aan"
+    },
+    "past": {
+      "singular": "zette aan",
+      "plural": "zetten aan"
+    },
+    "perfect": "aangezet",
+    "type": "separable"
+  },
+  {
+    "lemma": "aanmelden",
+    "english": "to register or sign in",
+    "present": {
+      "ik": "meld aan",
+      "hij": "meldt aan",
+      "wij": "melden aan"
+    },
+    "past": {
+      "singular": "meldde aan",
+      "plural": "meldden aan"
+    },
+    "perfect": "aangemeld",
+    "type": "separable"
+  },
+  {
+    "lemma": "afmelden",
+    "english": "to sign out or cancel",
+    "present": {
+      "ik": "meld af",
+      "hij": "meldt af",
+      "wij": "melden af"
+    },
+    "past": {
+      "singular": "meldde af",
+      "plural": "meldden af"
+    },
+    "perfect": "afgemeld",
+    "type": "separable"
+  },
+  {
+    "lemma": "uitloggen",
+    "english": "to log out",
+    "present": {
+      "ik": "log uit",
+      "hij": "logt uit",
+      "wij": "loggen uit"
+    },
+    "past": {
+      "singular": "logde uit",
+      "plural": "logden uit"
+    },
+    "perfect": "uitgelogd",
+    "type": "separable"
+  },
+  {
+    "lemma": "verbinden",
+    "english": "to connect",
+    "present": {
+      "ik": "verbind",
+      "hij": "verbindt",
+      "wij": "verbinden"
+    },
+    "past": {
+      "singular": "verbond",
+      "plural": "verbonden"
+    },
+    "perfect": "verbonden",
+    "type": "irregular"
+  },
+  {
+    "lemma": "verbreken",
+    "english": "to break or disconnect",
+    "present": {
+      "ik": "verbreek",
+      "hij": "verbreekt",
+      "wij": "verbreken"
+    },
+    "past": {
+      "singular": "verbrak",
+      "plural": "verbraken"
+    },
+    "perfect": "verbroken",
+    "type": "irregular"
+  },
+  {
+    "lemma": "herstellen",
+    "english": "to restore",
+    "present": {
+      "ik": "herstel",
+      "hij": "herstelt",
+      "wij": "herstellen"
+    },
+    "past": {
+      "singular": "herstelde",
+      "plural": "herstelden"
+    },
+    "perfect": "hersteld",
+    "type": "regular"
+  },
+  {
+    "lemma": "oplossen",
+    "english": "to solve",
+    "present": {
+      "ik": "los op",
+      "hij": "lost op",
+      "wij": "lossen op"
+    },
+    "past": {
+      "singular": "loste op",
+      "plural": "losten op"
+    },
+    "perfect": "opgelost",
+    "type": "separable"
+  },
+  {
+    "lemma": "vastlopen",
+    "english": "to freeze or get stuck",
+    "present": {
+      "ik": "loop vast",
+      "hij": "loopt vast",
+      "wij": "lopen vast"
+    },
+    "past": {
+      "singular": "liep vast",
+      "plural": "liepen vast"
+    },
+    "perfect": "vastgelopen",
+    "type": "separable"
+  },
+  {
+    "lemma": "uitvallen",
+    "english": "to fail or drop out",
+    "present": {
+      "ik": "val uit",
+      "hij": "valt uit",
+      "wij": "vallen uit"
+    },
+    "past": {
+      "singular": "viel uit",
+      "plural": "vielen uit"
+    },
+    "perfect": "uitgevallen",
+    "type": "separable"
+  },
+  {
+    "lemma": "terugzetten",
+    "english": "to restore or put back",
+    "present": {
+      "ik": "zet terug",
+      "hij": "zet terug",
+      "wij": "zetten terug"
+    },
+    "past": {
+      "singular": "zette terug",
+      "plural": "zetten terug"
+    },
+    "perfect": "teruggezet",
+    "type": "separable"
+  },
+  {
+    "lemma": "bijwerken",
+    "english": "to update",
+    "present": {
+      "ik": "werk bij",
+      "hij": "werkt bij",
+      "wij": "werken bij"
+    },
+    "past": {
+      "singular": "werkte bij",
+      "plural": "werkten bij"
+    },
+    "perfect": "bijgewerkt",
+    "type": "separable"
+  },
+  {
+    "lemma": "uitvoeren",
+    "english": "to carry out",
+    "present": {
+      "ik": "voer uit",
+      "hij": "voert uit",
+      "wij": "voeren uit"
+    },
+    "past": {
+      "singular": "voerde uit",
+      "plural": "voerden uit"
+    },
+    "perfect": "uitgevoerd",
+    "type": "separable"
+  },
+  {
+    "lemma": "toestaan",
+    "english": "to allow",
+    "present": {
+      "ik": "sta toe",
+      "hij": "staat toe",
+      "wij": "staan toe"
+    },
+    "past": {
+      "singular": "stond toe",
+      "plural": "stonden toe"
+    },
+    "perfect": "toegestaan",
+    "type": "separable"
+  },
+  {
+    "lemma": "weigeren",
+    "english": "to refuse",
+    "present": {
+      "ik": "weiger",
+      "hij": "weigert",
+      "wij": "weigeren"
+    },
+    "past": {
+      "singular": "weigerde",
+      "plural": "weigerden"
+    },
+    "perfect": "geweigerd",
+    "type": "regular"
+  },
+  {
+    "lemma": "bevestigen",
+    "english": "to confirm",
+    "present": {
+      "ik": "bevestig",
+      "hij": "bevestigt",
+      "wij": "bevestigen"
+    },
+    "past": {
+      "singular": "bevestigde",
+      "plural": "bevestigden"
+    },
+    "perfect": "bevestigd",
+    "type": "regular"
+  },
+  {
+    "lemma": "wijzigen",
+    "english": "to change",
+    "present": {
+      "ik": "wijzig",
+      "hij": "wijzigt",
+      "wij": "wijzigen"
+    },
+    "past": {
+      "singular": "wijzigde",
+      "plural": "wijzigden"
+    },
+    "perfect": "gewijzigd",
+    "type": "regular"
+  },
+  {
+    "lemma": "aanpassen",
+    "english": "to adjust",
+    "present": {
+      "ik": "pas aan",
+      "hij": "past aan",
+      "wij": "passen aan"
+    },
+    "past": {
+      "singular": "paste aan",
+      "plural": "pasten aan"
+    },
+    "perfect": "aangepast",
+    "type": "separable"
+  },
+  {
+    "lemma": "toevoegen",
+    "english": "to add",
+    "present": {
+      "ik": "voeg toe",
+      "hij": "voegt toe",
+      "wij": "voegen toe"
+    },
+    "past": {
+      "singular": "voegde toe",
+      "plural": "voegden toe"
+    },
+    "perfect": "toegevoegd",
+    "type": "separable"
+  },
+  {
+    "lemma": "afdrukken",
+    "english": "to print out",
+    "present": {
+      "ik": "druk af",
+      "hij": "drukt af",
+      "wij": "drukken af"
+    },
+    "past": {
+      "singular": "drukte af",
+      "plural": "drukten af"
+    },
+    "perfect": "afgedrukt",
+    "type": "separable"
+  },
+  {
+    "lemma": "aansluiten",
+    "english": "to connect a device",
+    "present": {
+      "ik": "sluit aan",
+      "hij": "sluit aan",
+      "wij": "sluiten aan"
+    },
+    "past": {
+      "singular": "sloot aan",
+      "plural": "sloten aan"
+    },
+    "perfect": "aangesloten",
+    "type": "separable"
+  },
+  {
+    "lemma": "loskoppelen",
+    "english": "to disconnect",
+    "present": {
+      "ik": "koppel los",
+      "hij": "koppelt los",
+      "wij": "koppelen los"
+    },
+    "past": {
+      "singular": "koppelde los",
+      "plural": "koppelden los"
+    },
+    "perfect": "losgekoppeld",
+    "type": "separable"
+  },
+  {
+    "lemma": "nakijken",
+    "english": "to check over",
+    "present": {
+      "ik": "kijk na",
+      "hij": "kijkt na",
+      "wij": "kijken na"
+    },
+    "past": {
+      "singular": "keek na",
+      "plural": "keken na"
+    },
+    "perfect": "nagekeken",
+    "type": "separable"
+  },
+  {
+    "lemma": "overschrijven",
+    "english": "to overwrite",
+    "present": {
+      "ik": "schrijf over",
+      "hij": "schrijft over",
+      "wij": "schrijven over"
+    },
+    "past": {
+      "singular": "schreef over",
+      "plural": "schreven over"
+    },
+    "perfect": "overgeschreven",
+    "type": "separable"
+  },
+  {
+    "lemma": "afsluiten",
+    "english": "to close or shut down",
+    "present": {
+      "ik": "sluit af",
+      "hij": "sluit af",
+      "wij": "sluiten af"
+    },
+    "past": {
+      "singular": "sloot af",
+      "plural": "sloten af"
+    },
+    "perfect": "afgesloten",
+    "type": "separable"
+  },
+  {
+    "lemma": "invoeren",
+    "english": "to enter data",
+    "present": {
+      "ik": "voer in",
+      "hij": "voert in",
+      "wij": "voeren in"
+    },
+    "past": {
+      "singular": "voerde in",
+      "plural": "voerden in"
+    },
+    "perfect": "ingevoerd",
+    "type": "separable"
+  },
+  {
+    "lemma": "opzoeken",
+    "english": "to look up",
+    "present": {
+      "ik": "zoek op",
+      "hij": "zoekt op",
+      "wij": "zoeken op"
+    },
+    "past": {
+      "singular": "zocht op",
+      "plural": "zochten op"
+    },
+    "perfect": "opgezocht",
+    "type": "separable"
+  },
+  {
+    "lemma": "vergelijken",
+    "english": "to compare",
+    "present": {
+      "ik": "vergelijk",
+      "hij": "vergelijkt",
+      "wij": "vergelijken"
+    },
+    "past": {
+      "singular": "vergeleek",
+      "plural": "vergeleken"
+    },
+    "perfect": "vergeleken",
+    "type": "irregular"
+  },
+  {
+    "lemma": "bespreken",
+    "english": "to discuss",
+    "present": {
+      "ik": "bespreek",
+      "hij": "bespreekt",
+      "wij": "bespreken"
+    },
+    "past": {
+      "singular": "besprak",
+      "plural": "bespraken"
+    },
+    "perfect": "besproken",
+    "type": "irregular"
+  },
+  {
+    "lemma": "beslissen",
+    "english": "to decide",
+    "present": {
+      "ik": "beslis",
+      "hij": "beslist",
+      "wij": "beslissen"
+    },
+    "past": {
+      "singular": "besliste",
+      "plural": "beslisten"
+    },
+    "perfect": "beslist",
+    "type": "regular"
+  },
+  {
+    "lemma": "wensen",
+    "english": "to wish",
+    "present": {
+      "ik": "wens",
+      "hij": "wenst",
+      "wij": "wensen"
+    },
+    "past": {
+      "singular": "wenste",
+      "plural": "wensten"
+    },
+    "perfect": "gewenst",
+    "type": "regular"
+  },
+  {
+    "lemma": "hopen",
+    "english": "to hope",
+    "present": {
+      "ik": "hoop",
+      "hij": "hoopt",
+      "wij": "hopen"
+    },
+    "past": {
+      "singular": "hoopte",
+      "plural": "hoopten"
+    },
+    "perfect": "gehoopt",
+    "type": "regular"
+  },
+  {
+    "lemma": "durven",
+    "english": "to dare",
+    "present": {
+      "ik": "durf",
+      "hij": "durft",
+      "wij": "durven"
+    },
+    "past": {
+      "singular": "durfde",
+      "plural": "durfden"
+    },
+    "perfect": "gedurfd",
+    "type": "regular"
   }
 ];

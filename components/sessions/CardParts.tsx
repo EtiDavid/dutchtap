@@ -8,6 +8,7 @@ import { withLang } from "@/lib/lang";
 import type { Speakable } from "@/lib/flashcards/useCardAudio";
 import { button } from "../flashcards/styles";
 import { VoicePicker } from "./VoicePicker";
+import { ReportSentence } from "./ReportSentence";
 
 export function CardImage({
   card,
@@ -132,6 +133,7 @@ export function VocabLinks({ card }: { card: LCard }) {
           ))}
         </div>
       )}
+      {card.lang === "nl" && <ReportSentence cardId={card.id} text={card.text} />}
       <Link
         href={withLang(
           words.length ? `/vocabulary?card=${card.id}` : "/vocabulary",

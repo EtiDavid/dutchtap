@@ -83,7 +83,7 @@ export function StatsScreen() {
           <StatRow label="Estimated recall" value={recall===null?"Not enough dated reviews":`${recall}% (model estimate)`} />
         </div>
         {lang === "nl" && <Link href="/today" className="btn btn-primary mt-3">Start today's due reviews</Link>}
-        {lang === "nl" && <Link href="/reports" className="mt-3 block text-sm font-semibold text-accent">Export my flagged sentences →</Link>
+        {lang === "nl" && <Link href="/reports" className="mt-3 block text-sm font-semibold text-accent">Export my flagged sentences →</Link>}
         {reviewsApi.guestAvailable && <button type="button" className={button} onClick={reviewsApi.copyGuest}>Copy my guest card levels to this account</button>}
       </Section>
 

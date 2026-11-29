@@ -10,29 +10,29 @@ import { AppNav } from "@/components/nav/AppNav";
 import { MasteryDots } from "@/components/ui/MasteryDots";
 import { celebrateCorrect } from "@/lib/practice/celebrate";
 
-type Person = "ik" | "wij";
+type Person = "ik" | "hij" | "wij";
 type Question = { verb: PastVerb; person: Person; key: string; options: string[] };
 type Score = { correct:number; wrong:number };
 type Totals = { lifetimeScore:number; totalCorrect:number; totalWrong:number };
 const choices: Candidate[] = PAST_VERBS.flatMap((verb) =>
-  (["ik", "wij"] as const).map(person => ({
+  (["ik", "hij", "wij"] as const).map(person => ({
     conceptKey: `past:${verb.lemma}:${person}`, mode: "past-tense" as const, wordId: verb.lemma,
   })),
 );
 const byVerb = new Map(PAST_VERBS.map(verb => [verb.lemma, verb]));
 const clean = (value:string) => value.normalize("NFC").trim().toLocaleLowerCase("nl-BE")
   .replace(/[.!?]+$/g, "").replace(/\s+/g," ");
-function expected(q: Question) { return q.person === "ik" ? q.verb.past.singular : q.verb.past.plural; }
+function expected(q: Question) { return q.person === "wij" ? q.verb.past.plural : q.verb.past.singular; }
 function makeQuestion(candidate: Candidate): Question {
   const [, lemma, person] = candidate.conceptKey.split(":");
   const verb = byVerb.get(lemma);
   if (!verb) throw new Error("Missing past verb: " + lemma);
-  const target = person === "ik" ? verb.past.singular : verb.past.plural;
+  const target = person === "wij" ? verb.past.plural : verb.past.singular;
   const pool = PAST_VERBS.flatMap(v => [v.past.singular, v.past.plural])
-    .filter(x => x !== target && x !== (person === "ik" ? verb.present.ik : verb.present.wij));
+    .filter(x => x !== target && x !== (person === "wij" ? verb.present.wij : person === "hij" ? verb.present.hij : verb.present.ik));
   const distractors = Array.from(new Set(pool)).sort(() => Math.random() - .5).slice(0, 3);
   const options = [target, ...distractors].sort(() => Math.random() - .5);
-  return { verb, person: person === "wij" ? "wij" : "ik", key:candidate.conceptKey, options };
+  return { verb, person: person === "wij" ? "wij" : person === "hij" ? "hij" : "ik", key:candidate.conceptKey, options };
 }
 export function PastTenseGame() {
   const [records,setRecords] = useState<Record<string,ProgressRecord>>({});
@@ -110,7 +110,7 @@ export function PastTenseGame() {
   }
   const level=q?(records[q.key]?.masteryLevel??0):0;
   const overall=score.correct+score.wrong;
-  const prompt=q ? `${q.person} ${q.person==="ik"?q.verb.present.ik:q.verb.present.wij}` : "";
+  const prompt=q ? `${q.person} ${q.verb.present[q.person]}` : "";
   const correctForm=q?expected(q):"";
   const accuracy=overall?Math.round(score.correct*100/overall):0;
   const almost=answered && !answered.correct && clean(answered.answer).replace(/^(ik|wij)\s+/,"")!==clean(correctForm)
@@ -145,7 +145,7 @@ export function PastTenseGame() {
       : <form onSubmit={event=>{event.preventDefault();if(draft.trim())void submit(draft);}} className="flex flex-col gap-3">
         <label htmlFor="past-draft" className="text-sm font-medium">Type only the past form (or the full short answer)</label>
         <input id="past-draft" autoComplete="off" autoCapitalize="off" spellCheck={false} value={draft}
-          disabled={!!answered} onChange={event=>setDraft(event.target.value)} placeholder={q.person==="ik"?"e.g. ging":"e.g. gingen"}
+          disabled={!!answered} onChange={event=>setDraft(event.target.value)} placeholder={q.person==="wij"?"e.g. gingen":"e.g. ging"}
           className="min-h-12 rounded-xl border border-border bg-surface px-4" />
         {!answered&&<button type="submit" className="btn btn-primary min-h-12" disabled={!draft.trim()}>Check answer</button>}
       </form>}

@@ -13,7 +13,7 @@ export function audioId(text, lang = "nl") {
 export function inventory() {
   const items = new Map();
   function add(text, role, approved = false, existingAudio = "", lang = "nl") {
-    if (!text?.trim()) return;
+    if (!text?.trim() || (lang === "nl" && revisedOld.has(text))) return;
     const id = audioId(text, lang),
       old = items.get(id);
     if (old) {
@@ -25,6 +25,13 @@ export function inventory() {
     items.set(id, { id, lang, text, roles: [role], approved, existingAudio });
   }
   const corrections = read("editorial/communication-corrections.json");
+  const editorial = read("editorial/audit-corrections.json");
+  const revisedOld = new Set([
+    ...Object.values(editorial.cards).map(x=>x.oldText),
+    ...Object.values(editorial.variations).map(x=>x.oldText),
+    ...Object.values(editorial.prompts).map(x=>x.oldText),
+  ]);
+  const latestText = (cardId, text) => editorial.cards[cardId]?.text ?? text;
   for (const file of [
     "flashcards.json",
     "flashcard-additions.json",
@@ -33,12 +40,12 @@ export function inventory() {
   ])
     for (const card of read(file)) {
       add(
-        card.dutch,
+        latestText(card.id,card.dutch),
         `card:${card.id}`,
-        !!corrections[card.dutch],
-        card.audio || "",
+        true,
+        editorial.cards[card.id] ? "" : card.audio || "",
       );
-      add(card.variation, `card-example:${card.id}`);
+      add(editorial.variations[card.id+"~var"]?.text ?? card.variation, `card-example:${card.id}`);
     }
   for (const file of [
     "dutch-communication.json",
@@ -108,7 +115,43 @@ export function inventory() {
     add(match[2], `game-adjective:${match[1]}`, false, `/words/adjectives/${match[1]}.mp3`);
     add(match[3], `game-adjective:${match[1]}`);
   }
-  for (const card of read("grammar-pattern-cards.json")) add(card.dutch, "grammar-card");
+  for (const card of read("grammar-pattern-cards.json"))
+    add(latestText(card.id,card.dutch), "grammar-card", true);
+  // Newly authored DutchNova conversations (including their independently
+  // tracked child variations) are first-class audio targets.
+  for(const filename of ["dutchnova-1-cards.json","dutchnova-1-expansion-a.json","dutchnova-1-expansion-b.json"]){
+    const part=read(filename);
+    for(const card of part.cards||[]) add(latestText(card.id,card.text), "dutchnova-card:"+card.id,true);
+    for(const [parent,children] of Object.entries(part.variations||{}))
+      for(const child of children)add(editorial.variations[child.id]?.text??child.text,"dutchnova-child:"+parent,true);
+  }
+  for(const children of Object.values(read("dutchnova-1-variations.json")))
+    for(const child of children)add(editorial.variations[child.id]?.text??child.text,"dutchnova-child:"+child.parentId,true);
+  // Full game noun bank lives in TypeScript. The expansion is a JSON literal
+  // typed as TS, so read its exact checked-in values without executing TS.
+  const expanded=fs.readFileSync(path.join(root,"data/nouns-expanded.ts"),"utf8");
+  const start=expanded.indexOf("= [");
+  const end=expanded.lastIndexOf("];");
+  if(start<0||end<0)throw Error("Could not inspect expanded noun bank");
+  const extraNouns=JSON.parse(expanded.slice(start+2,end+1));
+  for(const noun of extraNouns){
+    add(noun.article+" "+noun.singular,"game-noun:"+noun.id,true);
+    add("de "+noun.plural,"game-plural:"+noun.id,true);
+  }
+  const pastSource=fs.readFileSync(path.join(root,"data/simple-past-verbs.ts"),"utf8");
+  const verbStart=pastSource.indexOf("= [");
+  const verbEnd=pastSource.lastIndexOf("];");
+  if(verbStart<0||verbEnd<0)throw Error("Could not inspect simple-past bank");
+  const pastVerbs=JSON.parse(pastSource.slice(verbStart+2,verbEnd+1));
+  for(const v of pastVerbs){
+    add(v.lemma,"past-lemma:"+v.lemma,true);
+    for(const [subject,form] of Object.entries(v.present))add(subject+" "+form,"past-present:"+v.lemma,true);
+    add("ik "+v.past.singular,"past-form:"+v.lemma,true);
+    add("hij "+v.past.singular,"past-form:"+v.lemma,true);
+    add("wij "+v.past.plural,"past-form:"+v.lemma,true);
+  }
+  for(const [id,prompt] of Object.entries(editorial.prompts))
+    add(prompt.text,"corrected-situation:"+id,true);
   for (const children of Object.values(read("grammar-variation-families.json")))
     for (const child of children) add(child.text, "grammar-child");
   for (const lesson of Object.values(read("grammar-topic-lessons.json")))

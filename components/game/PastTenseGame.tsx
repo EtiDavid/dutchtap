@@ -22,13 +22,13 @@ const choices: Candidate[] = PAST_VERBS.flatMap((verb) =>
 const byVerb = new Map(PAST_VERBS.map(verb => [verb.lemma, verb]));
 const clean = (value:string) => value.normalize("NFC").trim().toLocaleLowerCase("nl-BE")
   .replace(/[.!?]+$/g, "").replace(/\s+/g," ");
-function expected(q: Question) { return q.person === "wij" ? q.verb.past.plural : q.verb.past.singular; }
+function expected(q: Question) { return q.person === "wij" ? q.verb.past.plural : q.person === "hij" ? (q.verb.past.hij ?? q.verb.past.singular) : q.verb.past.singular; }
 function makeQuestion(candidate: Candidate): Question {
   const [, lemma, person] = candidate.conceptKey.split(":");
   const verb = byVerb.get(lemma);
   if (!verb) throw new Error("Missing past verb: " + lemma);
-  const target = person === "wij" ? verb.past.plural : verb.past.singular;
-  const pool = PAST_VERBS.flatMap(v => [v.past.singular, v.past.plural])
+  const target = person === "wij" ? verb.past.plural : person === "hij" ? (verb.past.hij ?? verb.past.singular) : verb.past.singular;
+  const pool = PAST_VERBS.flatMap(v => [v.past.singular, v.past.hij ?? v.past.singular, v.past.plural])
     .filter(x => x !== target && x !== (person === "wij" ? verb.present.wij : person === "hij" ? verb.present.hij : verb.present.ik));
   const distractors = Array.from(new Set(pool)).sort(() => Math.random() - .5).slice(0, 3);
   const options = [target, ...distractors].sort(() => Math.random() - .5);

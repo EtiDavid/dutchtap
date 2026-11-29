@@ -7,8 +7,10 @@ import { WordImage } from "@/components/words/WordImage";
 import { useCardAudio } from "@/lib/flashcards/useCardAudio";
 import { adjectiveSpeech, nounSpeech } from "@/lib/words/assets";
 import adjectiveImageIds from "@/data/adjective-image-ids.json";
+import nounImageIds from "@/data/noun-image-ids.json";
 
 const adjectiveImageIdSet = new Set<string>(adjectiveImageIds);
+const nounImageIdSet = new Set<string>(nounImageIds);
 
 function ModeLabel({ question }: { question: GrammarQuestion }) {
   if (question.mode === "article") return <span>DE OF HET</span>;
@@ -56,7 +58,7 @@ export function QuestionCard({
       </p>
 
       <div className="flex items-center justify-center gap-3">
-        <WordImage key={noun.id} kind="noun" id={noun.id} label={word} />
+        {nounImageIdSet.has(noun.id) && <WordImage key={noun.id} kind="noun" id={noun.id} label={word} />}
         {question.mode === "adjective" && adjectiveImageIdSet.has(question.adjective.id) && (
           <WordImage key={question.adjective.id} kind="adjective" id={question.adjective.id} label={question.adjective.base} />
         )}
